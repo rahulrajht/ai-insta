@@ -27,6 +27,7 @@ on:
       - "projects/**/src/shots.js"
       - "projects/**/src/core/**"
       - "projects/**/tools/mix.py"
+      - "styles/night-file/example/**"
       - "scripts/validate_scene_project.py"
       - ".github/workflows/render-cinematic-project.yml"
 

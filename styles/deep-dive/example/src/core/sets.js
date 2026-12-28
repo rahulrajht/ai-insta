@@ -27,10 +27,10 @@ export function kitchen(E) {
   const kettle = sdfMesh((p) => smin(ellipsoid(p, [0, 0.12, 0], [0.11, 0.12, 0.11]), capsule(p, [0.09, 0.12, 0], [0.17, 0.2, 0], 0.018), 0.03), [[-0.15, -0.02, -0.15], [0.22, 0.28, 0.15]], 0.008, new THREE.MeshPhysicalMaterial({ color: '#D9534F', roughness: 0.3, clearcoat: 1 })); kettle.position.set(-0.9, 0.95, -1.7); scene.add(kettle);
   const pot = sdfMesh((p) => capsule(p, [0, 0, 0], [0, 0.16, 0], 0.09, 0.11), [[-0.13, -0.1, -0.13], [0.13, 0.28, 0.13]], 0.01, std('#C8734A', 0.6)); pot.position.set(1.5, 1.04, -1.7); scene.add(pot);
   for (let i = 0; i < 9; i++) { const l = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), std('#5E9A50', 0.6))); l.scale.set(0.6, 1.6, 0.4); l.position.set(1.5 + Math.sin(i * 2.4) * 0.08, 1.33 + (i % 3) * 0.04, -1.7 + Math.cos(i * 2.4) * 0.08); l.rotation.z = Math.sin(i * 2.4) * 0.7; scene.add(l); }
-  const L = lightRig(scene, { key: '#FFD2A0', keyI: 4.8, keyPos: [2.6, 3.2, -4], target: [0.3, 0.8, 0], rimCol: '#B9D7FF', rimI: 1.45, hemiI: 0.58, shadowBox: 3.2 });
+  const L = lightRig(scene, { key: '#FFD2A0', keyI: 3.4, keyPos: [2.6, 3.2, -4], target: [0.3, 0.8, 0], rimCol: '#B9D7FF', rimI: 1.0, hemiI: 0.42, shadowBox: 3.2 });
   // A focused warm source through the window gives the subject directional shape;
   // the broad key/fill rig remains gentle so the scene does not wash out.
-  const windowKey = new THREE.SpotLight('#FFD3A2', 42, 8, 0.48, 0.82, 2);
+  const windowKey = new THREE.SpotLight('#FFD3A2', 9, 8, 0.48, 0.82, 2);
   windowKey.position.set(1.3, 2.15, -1.82);
   windowKey.target.position.set(0.05, 1.0, 0.55);
   windowKey.castShadow = true;
@@ -40,8 +40,8 @@ export function kitchen(E) {
   windowKey.shadow.radius = 8;
   scene.add(windowKey, windowKey.target);
   // Low-level cool bounce separates the shadow side without flattening the key.
-  const fill = new THREE.DirectionalLight('#D8E6FF', 0.42); fill.position.set(-2.5, 2.2, 3.5); scene.add(fill);
-  const practical = new THREE.PointLight('#FFB66F', 5.5, 2.8, 2);
+  const fill = new THREE.DirectionalLight('#D8E6FF', 0.28); fill.position.set(-2.5, 2.2, 3.5); scene.add(fill);
+  const practical = new THREE.PointLight('#FFB66F', 1.4, 2.8, 2);
   practical.position.set(-0.9, 1.25, -1.45); scene.add(practical);
   return { scene, lights: L, windowKey, practical, update() {} };
 }

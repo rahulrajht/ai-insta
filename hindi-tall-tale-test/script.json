@@ -1,0 +1,57 @@
+{
+  "title": "उन्नीस सौ चौदह में जब एक बेटी को डाक से भेजा गया",
+  "voice": "hf_alpha",
+  "lang": "hi",
+  "speed": 1.08,
+  "lead": 0.25,
+  "outro": 0.9,
+  "gap": 0.16,
+  "music": "bounce",
+  "sources": [
+    "History.com, 'When Americans Mailed Their Children' (parcel post began January 1, 1913; in February 1914 May Pierstorff, nearly six, was mailed 73 miles from Grangeville to her grandparents in Lewiston, Idaho, for 53 cents in stamps attached to her coat; the Postmaster General then banned accepting people as mail)",
+    "Wikipedia, 'Charlotte May Pierstorff' (48.5 pounds; under the 50-pound parcel post limit effective January 1, 1914)"
+  ],
+  "lines": [
+    {
+      "text": "उन्नीस सौ चौदह में",
+      "caps": "1914 mein",
+      "capAt": [0]
+    },
+    {
+      "text": "एक परिवार ने अपनी बेटी को डाक से भेज दिया!",
+      "caps": "Ek parivaar ne | apni beti ko | post se | bhej diya!",
+      "capAt": [0, 3, 6, 8]
+    },
+    {
+      "text": "ट्रेन का टिकट महँगा था,",
+      "caps": "Train ka | ticket | mehanga tha,",
+      "capAt": [0, 2, 3]
+    },
+    {
+      "text": "पर पचास पाउंड तक पार्सल सस्ता था।",
+      "caps": "Par 50 | pound tak | parcel sasta tha.",
+      "capAt": [0, 2, 4]
+    },
+    {
+      "text": "बेटी का वज़न निकला साढ़े अड़तालीस पाउंड!",
+      "caps": "Beti ka weight | nikla | 48.5 pound!",
+      "capAt": [0, 3, 4]
+    },
+    {
+      "text": "तो टिकट चिपकाए और ट्रेन से भेज दिया।",
+      "caps": "Toh ticket chipkaye | aur train se | bhej diya.",
+      "capAt": [0, 3, 6]
+    },
+    {
+      "text": "वह सही सलामत दादी के घर पहुँच गई।",
+      "caps": "Woh sahi | salamat | dadi ke ghar | pahunch gayi.",
+      "capAt": [0, 2, 3, 6]
+    },
+    {
+      "text": "फिर इंसानों की डाक बंद हो गई!",
+      "caps": "Phir insaanon ki | post | band ho gayi!",
+      "capAt": [0, 3, 4],
+      "gap": 0.25
+    }
+  ]
+}

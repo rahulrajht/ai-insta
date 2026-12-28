@@ -1,0 +1,43 @@
+duration 35.95 s
+S01     0.00 →   2.42  (2.42 s)  room, gum to mouth, gulp, shock
+S02     2.42 →   6.23  (3.81 s)  x-ray body, gum travels mouth to stomach
+S03     6.23 →   8.66  (2.43 s)  inside stomach, acid bubbles, sizzle on "work"
+S04     8.66 →  14.03  (5.37 s)  sugar specks fly off, GUM BASE tag on "base"
+S05    14.03 →  18.16  (4.13 s)  enzyme chompers bounce off stretchy gum
+S06    18.16 →  22.28  (4.12 s)  calendar 7 YEARS drops, red X slams on "myth"
+S07    22.28 →  24.72  (2.44 s)  gum travels the whole x-ray intestine
+S08    24.72 →  27.30  (2.58 s)  stopwatch spins DAY 1-3, gum zips out on "out"
+S09    27.30 →  30.16  (2.87 s)  many gums rain into the x-ray stomach
+S10    30.16 →  33.14  (2.97 s)  gum clump blocks the gut, warning pulses
+S11    33.14 →  35.95  (2.82 s)  hero wags his finger at camera
+captions:
+    0.35–0.85   WHAT *HAPPENS
+    0.85–1.55   IF YOU *SWALLOW
+    1.55–2.45   YOUR *GUM?
+    2.45–3.23   WELL, IT *SLIDES
+    3.23–4.77   DOWN YOUR *THROAT
+    4.77–6.26   RIGHT IN YOUR *STOMACH
+    6.26–7.33   WHERE STRONG *ACID
+    7.33–8.70   GETS TO *WORK
+    8.70–11.05  SUGAR *DISSOLVES
+   11.05–12.49  BUT THE *BASE
+   12.49–14.06  IS *DIFFERENT
+   14.06–15.81  RUBBERY *POLYMER
+   15.81–17.19  YOUR BODY *CAN'T
+   17.19–18.19  BREAK IT *DOWN
+   18.19–20.49  STAY 7 *YEARS?
+   20.49–21.33  *NOPE
+   21.33–22.31  TOTAL *MYTH
+   22.31–22.99  YOUR *GUT
+   22.99–24.75  KEEPS IT *MOVING
+   24.75–25.67  A FEW *DAYS
+   25.67–27.32  IT'S *OUT
+   27.32–27.67  BUT *IF...
+   27.67–28.99  SWALLOW A *LOT
+   28.99–30.20  ALL AT *ONCE
+   30.20–31.17  IT CAN *CLUMP
+   31.17–32.35  AND *BLOCK
+   32.35–33.17  YOUR *GUT
+   33.17–34.01  SO *MAYBE...
+   34.01–35.95  SPIT IT *OUT
+CHECK OK

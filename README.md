@@ -26,6 +26,8 @@ voice and Whisper models. Automated scripts install what's missing.
 and `bash scripts/selftest.sh` (prints "SELFTEST PASSED"). Start a session and prompt:
 "Make a Deep Dive 3D short: what happens if you crack your knuckles?"
 
+**Cinematic Engine v2 (experimental):** the `codex-access-check` branch adds reusable motion primitives and optional Three.js effects (procedural textures, dust, art-directed light shafts, flow materials, fractal branches, displacement, alpha masks and soft contact shadows). The Deep Dive kitchen shots now use deterministic dust and a soft light shaft. See `CINEMATIC_ENGINE.md` for implemented vs planned techniques and quality tiers. Run `node scripts/cinematic-selftest.mjs` to test the motion primitives.
+
 **Layout:** `SKILL.md` (the core skill specification) · `scripts/` (setup, selftest, new_video, voice, words, estimate) ·
 `styles/<style>/` (`style-sheet.png`, `STYLE.md`, `example/` = a complete project that renders as-is).
 

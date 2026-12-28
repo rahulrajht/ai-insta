@@ -1,6 +1,6 @@
 import bpy, math, random, os
 from mathutils import Vector
-random.seed(7); bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
+random.seed(7)  # deterministic Blender scene for repeatable QA; bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=12;s.cycles.use_denoising=True;s.render.resolution_x=540;s.render.resolution_y=960;s.render.fps=18;s.frame_end=360
 def M(n,c):
  m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True;m.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(*c,1);return m

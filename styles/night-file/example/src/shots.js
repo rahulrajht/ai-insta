@@ -12,7 +12,7 @@ const LOOK={exposure:0.92,bloom:0.32,bloomThreshold:0.72,vignette:0.72,grain:0.0
 export function buildShots(E){
  const S=[],CUES=[],add=o=>(S.push(o),o),cue=(t,type,o={})=>CUES.push({t:+t.toFixed(3),type,...o});
  const cut=i=>i===0?0:L(i)-0.12,cam=camera(42),room=SETS.darkRoom(),forest=SETS.forestTemple();
- const girl=new Human({face:false,skin:'#17191D',shirt:'#101319',pants:'#090C11',shoes:'#05070A',scale:1.02});
+ const girl=new Human({face:true,skin:'#9B705C',shirt:'#211B26',pants:'#151923',shoes:'#090B10',hair:'#171216',iris:'#3B241B',scale:1.02});
  
  girl.group.position.set(-0.8,0,-7.4);girl.group.rotation.y=Math.PI*.9;forest.scene.add(girl.group);
  // Separate tapered locks: each lock is a real 3D strand, animated with delayed wind follow-through.

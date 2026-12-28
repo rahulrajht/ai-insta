@@ -2,6 +2,13 @@ name: Render Hinglish Cinematic Sample
 
 on:
   workflow_dispatch:
+  push:
+    branches: [codex-access-check]
+    paths:
+      - ".github/workflows/render-hinglish-cinematic.yml"
+      - "styles/deep-dive/example/**"
+      - "scripts/voice.py"
+      - "scripts/words.py"
 
 permissions:
   contents: read

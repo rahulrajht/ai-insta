@@ -1,0 +1,103 @@
+name: Render Cinematic Project (Reusable)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Project folder containing script.json, src/shots.js and tools/mix.py"
+        required: true
+        default: "styles/night-file/example"
+        type: string
+      fps:
+        description: "Render FPS"
+        required: true
+        default: "24"
+        type: choice
+        options: ["18", "24", "30"]
+      draft:
+        description: "Use faster draft encoding"
+        required: true
+        default: true
+        type: boolean
+  push:
+    branches: [codex-access-check]
+    paths:
+      - "projects/**/script.json"
+      - "projects/**/src/shots.js"
+      - "projects/**/src/core/**"
+      - "projects/**/tools/mix.py"
+      - "scripts/validate_scene_project.py"
+      - ".github/workflows/render-cinematic-project.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PROJECT_DIR: ${{ inputs.project_dir || 'styles/night-file/example' }}
+      FPS: ${{ inputs.fps || '24' }}
+      SOFTWARE_GL: "1"
+      QS: "&res=0.55&aa=0&shadow=768"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install render dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy kokoro-onnx faster-whisper
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Validate project contract and sound cues
+        run: |
+          test -d "$PROJECT_DIR"
+          python scripts/validate_scene_project.py "$PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          for file in src/*.js src/core/*.js; do node --input-type=module --check < "$file"; done
+      - name: Generate narration and captions
+        run: |
+          python scripts/voice.py "$PROJECT_DIR" --voice hm_omega --speed 0.96
+          python scripts/words.py "$PROJECT_DIR" --lang hi
+          test -s "$PROJECT_DIR/data/narration.wav"
+          test -s "$PROJECT_DIR/data/words.json"
+      - name: Render, mix and review
+        working-directory: ${{ github.workspace }}
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          cd "$PROJECT_DIR"
+          node tools/capture.mjs check
+          node tools/capture.mjs cues
+          python tools/mix.py .
+          node tools/capture.mjs frames review/keyframes "1,4,8,13,18,23,28,33"
+          if [ "${{ inputs.draft }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
+            node tools/capture.mjs video renders/cinematic.mp4 --draft
+          else
+            node tools/capture.mjs video renders/cinematic.mp4
+          fi
+          node tools/capture.mjs sheet review/contact-sheet.jpg 1.0 6
+          test -s renders/cinematic.mp4
+          test -s review/contact-sheet.jpg
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/cinematic.mp4
+      - name: Upload render and QA frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-project-render
+          path: |
+            ${{ env.PROJECT_DIR }}/renders/cinematic.mp4
+            ${{ env.PROJECT_DIR }}/review/
+          if-no-files-found: error
+          retention-days: 7

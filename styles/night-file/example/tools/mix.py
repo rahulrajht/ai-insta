@@ -8,7 +8,7 @@ and script.json "music": "bed" (the procedural score, default) · "none" · "aud
 track, any format ffmpeg reads). The music ducks under the voice.
 
 Sound rules (STYLE.md): every effect is soft and rounded, nothing above ~5 kHz, no ticks / hats / glitches / beeps.
-Cue types: whoosh slide pop plop gulp boing bubbles sizzle sparkle thud slam tock zip alarm  (+ gain, dur)
+Cue types: whoosh slide pop plop gulp boing bubbles sizzle sparkle thud slam tock zip alarm inhale heartbeat bell wind footstep owl  (+ gain, dur)
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -93,10 +93,41 @@ def heartbeat(**_):
     one = lambda d, f: np.sin(2 * np.pi * f * tt(d)) * env(int(d * SR), 0.004, 7)
     x = np.concatenate([one(0.16, 58), np.zeros(int(0.09 * SR)), one(0.2, 52) * 0.75]); return lp(x, 300) * 1.0
 
+def bell(d=2.4, **_):
+    """Layered struck bronze bell with inharmonic partials and a long, gently modulated decay."""
+    t = tt(d); x = np.zeros(len(t))
+    for f, a, decay in [(440, 1.0, 2.8), (880, .42, 2.1), (1320, .22, 1.6), (1765, .12, 1.1), (2640, .06, .8)]:
+        x += a * np.sin(2 * np.pi * f * t) * np.exp(-t * decay)
+    hit = np.exp(-t * 85) * (np.sin(2*np.pi*2100*t)*.3 + np.sin(2*np.pi*3100*t)*.15)
+    return lp(x + hit, 5200) * np.minimum(1, t * 100)
+
+def wind(d=3.0, **_):
+    """Wide low-mid filtered wind with a slow gust envelope."""
+    n = bp(noise(d), 90, 1150); t = tt(d)
+    gust = .22 + .78 * (0.5 + .5 * np.sin(2*np.pi*t/max(.8,d*.72) + .4))**1.7
+    gust *= np.minimum(1, t/.35) * np.minimum(1, (d-t)/.45)
+    return lp(n, 1450) / (np.abs(n).max()+1e-9) * gust * .65
+
+def footstep(d=.22, **_):
+    """Dull soil/stone footfall: low impact plus short gritty transient."""
+    t = tt(d); impact = np.sin(2*np.pi*(78-25*t/d)*t) * np.exp(-t*22)
+    grit = lp(noise(d), 900) * np.exp(-t*34)
+    return np.tanh(impact*1.1 + grit*.22) * np.minimum(1, t*180)
+
+def owl(d=1.1, **_):
+    """Two soft descending hoots, deliberately restrained under narration."""
+    def hoot(start, f):
+        t = tt(.42); e = np.sin(np.pi*np.minimum(1,t/.42))**1.5
+        return start, np.sin(2*np.pi*np.cumsum(f*(1-.18*t/.42))/SR)*e
+    x = np.zeros(int(d*SR))
+    for start, f in [(0, 520), (.52, 430)]:
+        i, h = hoot(start, f); j = int(i*SR); x[j:min(len(x),j+len(h))] += h[:max(0,min(len(h),len(x)-j))]*.42
+    return lp(x, 1250)
+
 FX = dict(inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
-          sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
+          sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm, bell=bell, wind=wind, footstep=footstep, owl=owl)
 LEVEL = dict(inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
-             thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17)
+             thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17, bell=-8, wind=-20, footstep=-13, owl=-20)
 
 
 # ---------- the music bed: soft pad + plucked arpeggio, 100 BPM, I–vi–IV–V ----------
@@ -160,7 +191,7 @@ if mus and mus != 'none':
 # effects
 for c in cj['cues']:
     fn = FX.get(c['type'])
-    if not fn: print('unknown cue type, skipped:', c['type']); continue
+    if not fn: raise SystemExit(f"Unsupported sound cue '{c['type']}'. Add an FX synthesizer before rendering.")
     x = fn(**({'d': c['dur']} if c.get('dur') else {}))
     x = lp(x, 5000) * db(LEVEL[c['type']]) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
     i = int(c['t'] * SR); n = min(len(x), N - i)

@@ -46,6 +46,11 @@ jobs:
           bash scripts/new_video.sh night-file horror-temple-test --dir "$RUNNER_TEMP"
           test -s "$RUNNER_TEMP/horror-temple-test/script.json"
           python -m json.tool "$RUNNER_TEMP/horror-temple-test/script.json" > /dev/null
+          cd "$RUNNER_TEMP/horror-temple-test"
+          for file in src/*.js src/core/*.js; do
+            echo "Syntax-checking $file"
+            node --input-type=module --check < "$file"
+          done
       - name: Generate Hinglish narration and word timings
         run: |
           python scripts/voice.py "$RUNNER_TEMP/horror-temple-test" --voice hm_omega --speed 0.96

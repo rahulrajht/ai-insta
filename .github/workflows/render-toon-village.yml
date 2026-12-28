@@ -1,11 +1,6 @@
 name: Render 3D Toon Village Sample
 on:
   workflow_dispatch:
-  push:
-    branches: [codex-access-check]
-    paths:
-      - "projects/toon-village/**"
-      - ".github/workflows/render-toon-village.yml"
 permissions:
   contents: read
 jobs:

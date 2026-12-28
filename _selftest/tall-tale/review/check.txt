@@ -1,0 +1,131 @@
+duration 51.73 s
+S01     0.00 →   3.08  (3.08 s)  crane down main street to the post office; the family arrives
+S02     3.08 →   5.13  (2.05 s)  May stands on the post-office scale, clerk gasps, parents proud
+S03     5.13 →   6.66  (1.53 s)  grandma's pink house, grandma waving on the porch
+S04     6.66 →   8.60  (1.94 s)  close-up of May: stamps pop onto her coat on "stamps"
+S05     8.60 →  12.31  (3.71 s)  post office front: the mailman carries parcels out, parcels pile up on "packages"
+S06    12.31 →  15.02  (2.71 s)  home: the family in the front yard, May hopeful, mom talking
+S07    15.02 →  16.91  (1.88 s)  signpost LEWISTON 73 MI, camera rises past it toward the far hills
+S08    16.91 →  18.84  (1.93 s)  close-up dad: ticket "$$$", sweating; mom peeks with an empty purse
+S09    18.84 →  21.67  (2.83 s)  dad and May walk along the boardwalk to the post office, camera tracks
+S10    21.67 →  24.07  (2.40 s)  dad asks at the counter; on "kid" the clerk freezes and we punch in
+S11    24.07 →  25.74  (1.67 s)  clerk flips through the big RULES book, sweating
+S12    25.74 →  27.14  (1.40 s)  clerk slams the book shut and shrugs; dad grins
+S13    27.14 →  29.68  (2.54 s)  May climbs on the scale, the needle swings up to 48.5
+S14    29.68 →  31.49  (1.81 s)  dial close-up: needle trembles just under the red 50 LIMIT zone
+S15    31.49 →  33.90  (2.41 s)  clerk slaps stamp after stamp on her coat (4 → 10)
+S16    33.90 →  36.72  (2.82 s)  wide: steam train with the U.S. MAIL car rolls across the meadow
+S17    36.72 →  39.90  (3.18 s)  inside the mail car: May sits on a mail sack, the cousin sorts letters, tips his cap
+S18    39.90 →  42.52  (2.62 s)  cousin walks May up grandma's path; the door opens on 'door'; grandma beams
+S19    42.52 →  45.52  (2.99 s)  Postmaster General slams his stamp on "banned"; NOTICE: NO PEOPLE pops on the wall
+S20    45.52 →  48.97  (3.45 s)  a crate of peeping chicks on the counter, the clerk happily stamps it
+S21    48.97 →  51.73  (2.76 s)  little sister stands in a stamped parcel box, smug; RETURN TO SENDER stamp slams down
+captions:
+    0.27–2.13   In 1914,
+    2.13–2.55   a couple
+    2.55–3.17   in Idaho
+    3.17–3.71   mailed
+    3.71–3.89   their
+    3.89–4.67   five year old
+    4.67–5.16   daughter
+    5.16–5.45   to her
+    5.45–6.03   grandma's
+    6.03–6.69   house.
+    6.69–6.85   With
+    6.85–7.25   the stamps
+    7.25–7.53   stuck
+    7.53–7.85   right
+    7.85–8.15   on her
+    8.15–8.63   coat.
+    8.63–9.07   See,
+    9.07–9.45   the post
+    9.45–9.89   office
+    9.89–10.07  had
+   10.07–10.27  just
+   10.27–10.65  started
+   10.65–11.03  delivering
+   11.03–12.34  packages,
+   12.34–12.83  and May's
+   12.83–13.15  parents
+   13.15–13.47  wanted
+   13.47–13.73  her to
+   13.73–13.95  visit
+   13.95–15.05  grandma,
+   15.05–16.11  73 miles
+   16.11–16.94  away.
+   16.94–17.19  But a
+   17.19–17.43  train
+   17.43–17.79  ticket
+   17.79–18.23  wasn't
+   18.23–18.87  cheap.
+   18.87–19.21  So her
+   19.21–19.53  dad
+   19.53–19.87  walked
+   19.87–20.21  her into
+   20.21–20.59  the post
+   20.59–21.70  office
+   21.70–21.97  and asked
+   21.97–22.25  how
+   22.25–22.47  much
+   22.47–22.91  it costs
+   22.91–23.41  to mail
+   23.41–24.13  a kid.
+   24.13–24.45  The clerk
+   24.45–24.77  checked
+   24.77–25.77  the rules,
+   25.77–26.15  and nothing
+   26.15–26.49  said
+   26.49–27.17  he couldn't.
+   27.17–27.35  May
+   27.35–27.59  weighed
+   27.59–28.77  48 and a half
+   28.77–29.71  pounds,
+   29.71–29.91  just
+   29.91–30.17  under
+   30.17–30.95  the 50 pound
+   30.95–31.65  limit.
+   31.65–32.05  So on
+   32.05–32.23  went
+   32.23–33.21  53 cents
+   33.21–34.39  in stamps,
+   34.39–34.67  and she
+   34.67–34.89  rode
+   34.89–35.41  the train
+   35.41–35.69  in the
+   35.69–35.91  mail
+   35.91–36.75  car,
+   36.75–36.89  with
+   36.89–37.49  her mom's
+   37.49–38.15  cousin,
+   38.15–38.27  who
+   38.27–38.53  happened
+   38.53–38.85  to be
+   38.85–39.23  the mail
+   39.23–39.95  clerk.
+   39.95–40.27  He walked
+   40.27–40.73  her right
+   40.73–41.11  up to
+   41.11–41.71  grandma's
+   41.71–41.93  front
+   41.93–42.55  door.
+   42.55–42.81  Soon
+   42.81–43.39  after,
+   43.39–43.69  the post
+   43.69–44.03  office
+   44.03–44.41  banned
+   44.41–44.85  mailing
+   44.85–45.55  people.
+   45.55–45.73  Which
+   45.73–46.15  is why
+   46.15–46.51  today,
+   46.51–47.09  you
+   47.09–47.25  can
+   47.25–47.49  still
+   47.49–47.79  mail
+   47.79–48.23  baby
+   48.23–49.00  chicks,
+   49.00–49.31  but not
+   49.31–49.49  your
+   49.49–49.69  little
+   49.69–51.73  sister.
+CHECK OK

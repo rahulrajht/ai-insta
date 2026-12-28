@@ -1,0 +1,46 @@
+duration 37.38 s
+S01     0.00 →   3.70  (3.70 s)  face close-up: big inhale, then hold, wide eyes
+S02     3.70 →   6.23  (2.52 s)  medium shot orbit, timer 0:00 to 0:30
+S03     6.23 →   8.14  (1.91 s)  x-ray chest, lungs full
+S04     8.14 →  10.94  (2.80 s)  blood vessel, bright red cells, OXYGEN pill
+S05    10.94 →  13.83  (2.89 s)  CO2 bubbles fill the vessel, cells darken
+S06    13.83 →  18.51  (4.68 s)  x-ray body pulses red: CO2 alarm
+S07    18.51 →  22.27  (3.76 s)  diaphragm spasms: lungs jerk, body jolts
+S08    22.27 →  25.75  (3.48 s)  heart close-up, beats slow down
+S09    25.75 →  29.39  (3.64 s)  face: eyes close, head drops, blackout
+S10    29.39 →  33.16  (3.77 s)  from black: lungs inflate by themselves
+S11    33.16 →  37.38  (4.23 s)  hero looks at camera, warning sign
+captions:
+    0.30–0.93   What *happens
+    0.93–1.71   if you *hold
+    1.71–3.73   your *breath?
+    3.73–3.99   The first
+    3.99–5.17   *30 seconds
+    5.17–6.29   nothing *much
+    6.29–8.03   Lungs are *full
+    8.03–8.71   your *blood
+    8.71–10.97  still has *oxygen
+   10.97–11.89  Carbon *dioxide
+   11.89–13.86  starts *building up
+   13.86–15.01  That, *not
+   15.01–16.69  lack of *oxygen
+   16.69–17.51  makes you *desperate
+   17.51–18.61  to *breathe
+   18.61–19.39  Your *diaphragm
+   19.39–20.61  starts *twitching
+   20.61–21.33  trying to *force
+   21.33–22.30  a *breath
+   22.30–23.47  Your *heart
+   23.47–24.27  slows *down
+   24.27–25.78  to save *oxygen
+   25.78–27.29  Push even *further
+   27.29–28.23  your *brain
+   28.23–29.42  switches you *off
+   29.42–30.61  You pass *out
+   30.61–31.43  your *body
+   31.43–32.21  *breathing again
+   32.21–33.19  on its *own
+   33.19–33.87  Which is *why
+   33.87–34.75  you should *never
+   34.75–37.38  try this *underwater
+CHECK OK

@@ -1,0 +1,38 @@
+duration 36.23 s
+S01     0.00 →   3.61  (3.61 s)  cabin from the front, date types on
+S02     3.61 →   7.28  (3.67 s)  the subject walks up the aisle toward us
+S03     7.28 →   9.99  (2.71 s)  paper ticket insert, name circled
+S04     9.99 →  13.05  (3.06 s)  attendant stops at his row; the note appears
+S05    13.05 →  16.66  (3.61 s)  case file: the demands type on
+S06    16.66 →  19.65  (2.99 s)  passengers vanish one by one; the subject stays
+S07    19.65 →  22.99  (3.34 s)  the rear door: rain, lightning flashes
+S08    22.99 →  25.53  (2.55 s)  door opens on "opens"; he is gone on "jumps"
+S09    25.53 →  27.59  (2.06 s)  empty cabin, door open, rain
+S10    27.59 →  31.73  (4.14 s)  case wall, 1980 date, red circle
+S11    31.73 →  36.23  (4.50 s)  case file slams down, UNSOLVED stamp
+captions:
+    0.55–2.70   *November 24,
+    2.70–3.66   *1971.
+    3.66–5.25   A quiet *man
+    5.25–6.11   boards a *flight
+    6.11–7.33   to *Seattle.
+    7.33–8.63   His *ticket says
+    8.63–10.04  Dan *Cooper.
+   10.04–12.03  He *hands her
+   12.03–13.10  a *note.
+   13.10–14.49  *$200,000
+   14.49–16.71  and four *parachutes.
+   16.71–17.79  In *Seattle,
+   17.79–19.70  every passenger *goes.
+   19.70–21.99  Over the dark *forests,
+   21.99–23.04  in the *rain,
+   23.04–24.17  he opens the *stairs,
+   24.17–25.58  and *jumps.
+   25.58–27.64  Never seen *again.
+   27.64–28.75  Nine years *later,
+   28.75–29.37  a *boy found
+   29.37–31.78  some of the *cash.
+   31.78–32.49  The *rest,
+   32.49–33.63  and Dan *Cooper,
+   33.63–36.23  still *missing.
+CHECK OK

@@ -1,0 +1,473 @@
+/c/Users/Rahul/faceless-shorts/_selftest/deep-dive
+style: deep-dive. Read /c/Users/Rahul/Downloads/ai-antigravity-video-skill-main/ai-antigravity-video-skill-main/styles/deep-dive/STYLE.md, then rewrite script.json + src/shots.js
+== deep-dive
+ 0   0.35-  3.52  What happens if you hold your breath for as long as you can?
+ 1   3.78-  6.05  For the first thirty seconds, nothing much.
+ 2   6.31- 10.76  Your lungs are full, and your blood is still carrying plenty of oxygen.
+ 3  11.02- 13.39  But carbon dioxide starts building up,
+ 4  13.91- 18.33  and that, not the lack of oxygen, is what makes you desperate to breathe.
+ 5  18.59- 21.87  Your diaphragm starts twitching, trying to force a breath,
+ 6  22.35- 25.57  and your heart actually slows down to save oxygen.
+ 7  25.83- 29.21  Push even further, and your brain simply switches you off.
+ 8  29.47- 32.98  You pass out, and your body starts breathing again on its own.
+ 9  33.24- 36.18  Which is why you should never try this underwater.
+data/narration.wav (37.38 s, am_michael [en-us] x1.0) + data/lines.json. Next: words.py
+data/words.json: 102 words (Whisper [en] heard 102)
+duration 37.38 s
+S01     0.00 →   3.70  (3.70 s)  face close-up: big inhale, then hold, wide eyes
+S02     3.70 →   6.23  (2.52 s)  medium shot orbit, timer 0:00 to 0:30
+S03     6.23 →   8.14  (1.91 s)  x-ray chest, lungs full
+S04     8.14 →  10.94  (2.80 s)  blood vessel, bright red cells, OXYGEN pill
+S05    10.94 →  13.83  (2.89 s)  CO2 bubbles fill the vessel, cells darken
+S06    13.83 →  18.51  (4.68 s)  x-ray body pulses red: CO2 alarm
+S07    18.51 →  22.27  (3.76 s)  diaphragm spasms: lungs jerk, body jolts
+S08    22.27 →  25.75  (3.48 s)  heart close-up, beats slow down
+S09    25.75 →  29.39  (3.64 s)  face: eyes close, head drops, blackout
+S10    29.39 →  33.16  (3.77 s)  from black: lungs inflate by themselves
+S11    33.16 →  37.38  (4.23 s)  hero looks at camera, warning sign
+captions:
+    0.30–0.93   What *happens
+    0.93–1.71   if you *hold
+    1.71–3.73   your *breath?
+    3.73–3.99   The first
+    3.99–5.17   *30 seconds
+    5.17–6.29   nothing *much
+    6.29–8.03   Lungs are *full
+    8.03–8.71   your *blood
+    8.71–10.97  still has *oxygen
+   10.97–11.89  Carbon *dioxide
+   11.89–13.86  starts *building up
+   13.86–15.01  That, *not
+   15.01–16.69  lack of *oxygen
+   16.69–17.51  makes you *desperate
+   17.51–18.61  to *breathe
+   18.61–19.39  Your *diaphragm
+   19.39–20.61  starts *twitching
+   20.61–21.33  trying to *force
+   21.33–22.30  a *breath
+   22.30–23.47  Your *heart
+   23.47–24.27  slows *down
+   24.27–25.78  to save *oxygen
+   25.78–27.29  Push even *further
+   27.29–28.23  your *brain
+   28.23–29.42  switches you *off
+   29.42–30.61  You pass *out
+   30.61–31.43  your *body
+   31.43–32.21  *breathing again
+   32.21–33.19  on its *own
+   33.19–33.87  Which is *why
+   33.87–34.75  you should *never
+   34.75–37.38  try this *underwater
+CHECK OK
+data/cues.json: 29 cues, 37.38 s
+data/mix.wav: 37.38 s � voice: yes � music: tension � 29 cues
+C:\Users\Rahul\faceless-shorts\_selftest\deep-dive\review\all.jpg (37 frames, every 1 s)
+0/120 framesC:\Users\Rahul\faceless-shorts\_selftest\deep-dive\renders\selftest.mp4 (120 frames, with data/mix.wav, 22 s)
+/c/Users/Rahul/faceless-shorts/_selftest/inside-out
+style: inside-out. Read /c/Users/Rahul/Downloads/ai-antigravity-video-skill-main/ai-antigravity-video-skill-main/styles/inside-out/STYLE.md, then rewrite script.json + src/shots.js
+== inside-out
+ 0   0.40-  2.22  What happens if you swallow your gum?
+ 1   2.50-  5.76  Well, it slides down your throat and lands right in your stomach,
+ 2   6.31-  8.46  where strong acid gets to work on it.
+ 3   8.74- 13.83  The sugar and flavor dissolve pretty quickly, but the gum base is a different story.
+ 4  14.11- 17.96  It's a rubbery polymer, and your body simply can't break it down.
+ 5  18.24- 22.08  So does it stay there for seven years? Nope, that's a total myth.
+ 6  22.36- 24.27  Your gut just keeps pushing it along,
+ 7  24.80- 27.09  and within a few days, it's out of your system.
+ 8  27.38- 29.84  But if you swallow a lot of gum all at once,
+ 9  30.25- 32.94  it can clump together and actually block your gut.
+10  33.22- 34.77  So maybe, just spit it out.
+data/narration.wav (35.95 s, am_michael [en-us] x1.0) + data/lines.json. Next: words.py
+data/words.json: 110 words (Whisper [en] heard 110)
+duration 35.95 s
+S01     0.00 →   2.42  (2.42 s)  room, gum to mouth, gulp, shock
+S02     2.42 →   6.23  (3.81 s)  x-ray body, gum travels mouth to stomach
+S03     6.23 →   8.66  (2.43 s)  inside stomach, acid bubbles, sizzle on "work"
+S04     8.66 →  14.03  (5.37 s)  sugar specks fly off, GUM BASE tag on "base"
+S05    14.03 →  18.16  (4.13 s)  enzyme chompers bounce off stretchy gum
+S06    18.16 →  22.28  (4.12 s)  calendar 7 YEARS drops, red X slams on "myth"
+S07    22.28 →  24.72  (2.44 s)  gum travels the whole x-ray intestine
+S08    24.72 →  27.30  (2.58 s)  stopwatch spins DAY 1-3, gum zips out on "out"
+S09    27.30 →  30.16  (2.87 s)  many gums rain into the x-ray stomach
+S10    30.16 →  33.14  (2.97 s)  gum clump blocks the gut, warning pulses
+S11    33.14 →  35.95  (2.82 s)  hero wags his finger at camera
+captions:
+    0.35–0.85   WHAT *HAPPENS
+    0.85–1.55   IF YOU *SWALLOW
+    1.55–2.45   YOUR *GUM?
+    2.45–3.23   WELL, IT *SLIDES
+    3.23–4.77   DOWN YOUR *THROAT
+    4.77–6.26   RIGHT IN YOUR *STOMACH
+    6.26–7.33   WHERE STRONG *ACID
+    7.33–8.70   GETS TO *WORK
+    8.70–11.05  SUGAR *DISSOLVES
+   11.05–12.49  BUT THE *BASE
+   12.49–14.06  IS *DIFFERENT
+   14.06–15.81  RUBBERY *POLYMER
+   15.81–17.19  YOUR BODY *CAN'T
+   17.19–18.19  BREAK IT *DOWN
+   18.19–20.49  STAY 7 *YEARS?
+   20.49–21.33  *NOPE
+   21.33–22.31  TOTAL *MYTH
+   22.31–22.99  YOUR *GUT
+   22.99–24.75  KEEPS IT *MOVING
+   24.75–25.67  A FEW *DAYS
+   25.67–27.32  IT'S *OUT
+   27.32–27.67  BUT *IF...
+   27.67–28.99  SWALLOW A *LOT
+   28.99–30.20  ALL AT *ONCE
+   30.20–31.17  IT CAN *CLUMP
+   31.17–32.35  AND *BLOCK
+   32.35–33.17  YOUR *GUT
+   33.17–34.01  SO *MAYBE...
+   34.01–35.95  SPIT IT *OUT
+CHECK OK
+data/cues.json: 38 cues, 35.95 s
+data/mix.wav: 35.95 s � voice: yes � music: bed � 38 cues
+C:\Users\Rahul\faceless-shorts\_selftest\inside-out\review\all.jpg (36 frames, every 1 s)
+0/120 framesC:\Users\Rahul\faceless-shorts\_selftest\inside-out\renders\selftest.mp4 (120 frames, with data/mix.wav, 7 s)
+/c/Users/Rahul/faceless-shorts/_selftest/night-file
+style: night-file. Read /c/Users/Rahul/Downloads/ai-antigravity-video-skill-main/ai-antigravity-video-skill-main/styles/night-file/STYLE.md, then rewrite script.json + src/shots.js
+== night-file
+ 0   0.60-  3.29  November twenty-fourth, nineteen seventy-one.
+ 1   3.71-  6.96  A quiet man in a dark suit boards a flight to Seattle.
+ 2   7.38-  9.67  The name on his ticket is Dan Cooper.
+ 3  10.09- 12.73  Mid-flight, he hands the flight attendant a note.
+ 4  13.15- 16.34  He wants two hundred thousand dollars, and four parachutes.
+ 5  16.76- 19.33  In Seattle, he lets every passenger go.
+ 6  19.75- 22.82  Then, somewhere over the dark forests of Washington, in the rain,
+ 7  23.09- 25.21  he opens the rear stairs, and jumps.
+ 8  25.63- 27.27  He was never seen again.
+ 9  27.69- 31.41  Nine years later, a boy found some of the cash buried by a river.
+10  31.83- 34.53  The rest of it, and Dan Cooper, are still missing.
+data/narration.wav (36.23 s, am_onyx [en-us] x0.95) + data/lines.json. Next: words.py
+data/words.json: 95 words (Whisper [en] heard 93)
+duration 36.23 s
+S01     0.00 →   3.61  (3.61 s)  cabin from the front, date types on
+S02     3.61 →   7.28  (3.67 s)  the subject walks up the aisle toward us
+S03     7.28 →   9.99  (2.71 s)  paper ticket insert, name circled
+S04     9.99 →  13.05  (3.06 s)  attendant stops at his row; the note appears
+S05    13.05 →  16.66  (3.61 s)  case file: the demands type on
+S06    16.66 →  19.65  (2.99 s)  passengers vanish one by one; the subject stays
+S07    19.65 →  22.99  (3.34 s)  the rear door: rain, lightning flashes
+S08    22.99 →  25.53  (2.55 s)  door opens on "opens"; he is gone on "jumps"
+S09    25.53 →  27.59  (2.06 s)  empty cabin, door open, rain
+S10    27.59 →  31.73  (4.14 s)  case wall, 1980 date, red circle
+S11    31.73 →  36.23  (4.50 s)  case file slams down, UNSOLVED stamp
+captions:
+    0.55–2.70   *November 24,
+    2.70–3.66   *1971.
+    3.66–5.25   A quiet *man
+    5.25–6.11   boards a *flight
+    6.11–7.33   to *Seattle.
+    7.33–8.63   His *ticket says
+    8.63–10.04  Dan *Cooper.
+   10.04–12.03  He *hands her
+   12.03–13.10  a *note.
+   13.10–14.49  *$200,000
+   14.49–16.71  and four *parachutes.
+   16.71–17.79  In *Seattle,
+   17.79–19.70  every passenger *goes.
+   19.70–21.99  Over the dark *forests,
+   21.99–23.04  in the *rain,
+   23.04–24.17  he opens the *stairs,
+   24.17–25.58  and *jumps.
+   25.58–27.64  Never seen *again.
+   27.64–28.75  Nine years *later,
+   28.75–29.37  a *boy found
+   29.37–31.78  some of the *cash.
+   31.78–32.49  The *rest,
+   32.49–33.63  and Dan *Cooper,
+   33.63–36.23  still *missing.
+CHECK OK
+data/cues.json: 28 cues, 36.23 s
+data/mix.wav: 36.23 s � voice: yes � music: tension � 28 cues
+C:\Users\Rahul\faceless-shorts\_selftest\night-file\review\all.jpg (36 frames, every 1 s)
+0/120 framesC:\Users\Rahul\faceless-shorts\_selftest\night-file\renders\selftest.mp4 (120 frames, with data/mix.wav, 26 s)
+/c/Users/Rahul/faceless-shorts/_selftest/paper-atlas
+style: paper-atlas. Read /c/Users/Rahul/Downloads/ai-antigravity-video-skill-main/ai-antigravity-video-skill-main/styles/paper-atlas/STYLE.md, then rewrite script.json + src/shots.js
+== paper-atlas
+ 0   0.40-  5.46  In sixteen sixty-six, a tiny bakery fire burned down most of London.
+ 1   5.76- 10.79  It started just after midnight, in Thomas Farriner's bakery on Pudding Lane.
+ 2  11.09- 15.32  London was packed with wooden houses, and a strong wind was blowing,
+ 3  15.67- 17.95  so the flames jumped from roof to roof.
+ 4  18.25- 21.18  The Lord Mayor was woken up, but he shrugged it off.
+ 5  21.48- 23.64  For four days, the city burned.
+ 6  23.94- 29.31  Thirteen thousand houses, eighty-seven churches, and St Paul's Cathedral were gone.
+ 7  29.61- 32.80  In the end, they blew up whole streets to stop it spreading.
+ 8  33.10- 36.80  And when London was rebuilt, it was built in brick and stone.
+ 9  37.10- 39.62  All because of one small bakery.
+data/narration.wav (40.92 s, bm_george [en-gb] x1.0) + data/lines.json. Next: words.py
+data/words.json: 102 words (Whisper [en] heard 101)
+duration 40.92 s
+S01     0.00 →   5.68  (5.68 s)  night skyline, 1666 ribbon, bakery window glows
+S02     5.68 →  11.01  (5.33 s)  the bakery: oven embers, baker asleep, PUDDING LANE slip
+S03    11.01 →  15.59  (4.58 s)  a street of timber houses, wind gusts
+S04    15.59 →  18.17  (2.58 s)  fire leaps from house to house
+S05    18.17 →  21.39  (3.23 s)  the Lord Mayor in his nightcap waves it away
+S06    21.39 →  23.86  (2.46 s)  map: fire spreads over the city, timeline Sept 2-5
+S07    23.86 →  29.53  (5.67 s)  tallies pop in, St Pauls burns
+S08    29.53 →  33.02  (3.49 s)  houses vanish into smoke: a gap stops the fire
+S09    33.02 →  37.02  (4.00 s)  daylight: new brick and stone city rises
+S10    37.02 →  40.92  (3.91 s)  oven embers close-up, wax seal stamps
+captions:
+    0.35–2.29   In *1666,
+    2.29–3.65   a tiny *bakery fire
+    3.65–5.71   burned down *London.
+    5.71–7.37   Just after *midnight,
+    7.37–9.35   in Farriner's *bakery
+    9.35–11.05  on Pudding *Lane.
+   11.05–13.63  Packed with *wooden houses,
+   13.63–15.62  a strong *wind
+   15.62–16.95  Flames *jumped
+   16.95–18.20  roof to *roof.
+   18.20–20.31  The Lord *Mayor
+   20.31–21.43  shrugged it *off.
+   21.43–22.63  For four *days,
+   22.63–23.89  the city *burned.
+   23.89–24.77  *13,000 houses,
+   24.77–27.45  *87 churches,
+   27.45–28.49  and St Paul's
+   28.49–29.56  were *gone.
+   29.56–30.87  They *blew up
+   30.87–31.47  whole *streets
+   31.47–33.05  to *stop it.
+   33.05–35.35  London was *rebuilt
+   35.35–35.83  in *brick
+   35.83–37.05  and *stone.
+   37.05–38.15  All *because of
+   38.15–40.92  one small *bakery.
+CHECK OK
+data/cues.json: 35 cues, 40.92 s
+data/mix.wav: 40.92 s � voice: yes � music: tension � 35 cues
+C:\Users\Rahul\faceless-shorts\_selftest\paper-atlas\review\all.jpg (41 frames, every 1 s)
+0/120 framesC:\Users\Rahul\faceless-shorts\_selftest\paper-atlas\renders\selftest.mp4 (120 frames, with data/mix.wav, 8 s)
+/c/Users/Rahul/faceless-shorts/_selftest/stick-story
+style: stick-story. Read /c/Users/Rahul/Downloads/ai-antigravity-video-skill-main/ai-antigravity-video-skill-main/styles/stick-story/STYLE.md, then rewrite script.json + src/shots.js
+== stick-story
+ 0   0.35-  3.07  What would you do if the power went out for three whole days?
+ 1   3.33-  6.14  It's nine at night, and suddenly everything goes dark.
+ 2   6.40-  7.98  Step one: don't touch the fridge.
+ 3   8.24- 13.72  If you keep it closed, your food stays cold for about four hours, and a full freezer lasts two days.
+ 4  13.98- 15.95  Step two: grab a flashlight, not a candle.
+ 5  16.21- 18.68  Candles and dark rooms are a real fire risk.
+ 6  18.94- 21.04  Step three: fill some bottles with water,
+ 7  21.18- 23.12  about a gallon per person, every day.
+ 8  23.38- 25.34  Step four: unplug your electronics,
+ 9  25.34- 28.25  because when the power comes back, a surge can fry them.
+10  28.51- 30.28  Day three: the lights flicker back on.
+11  30.54- 32.57  And because you were ready, you're totally fine.
+data/narration.wav (33.83 s, am_puck [en-us] x1.0) + data/lines.json. Next: words.py
+data/words.json: 110 words (Whisper [en] heard 110)
+duration 33.83 s
+S01     0.00 →   3.25  (3.25 s)  evening, hero scrolls phone, looks up
+S02     3.25 →   6.32  (3.07 s)  lamp on, then BLACKOUT on "dark"
+S03     6.32 →   8.16  (1.84 s)  kitchen, hand stops before the fridge
+S04     8.16 →  13.90  (5.74 s)  fridge with 4 HOURS and 2 DAYS timers
+S05    13.90 →  16.13  (2.23 s)  flashlight beam on; candle gets a red X
+S06    16.13 →  18.86  (2.73 s)  candle flame licks toward the curtain
+S07    18.86 →  21.10  (2.24 s)  bottles pop onto the counter one by one
+S08    21.10 →  23.30  (2.20 s)  big rule card: 1 gallon / person / day
+S09    23.30 →  25.26  (1.96 s)  hero pulls the TV plug from the socket
+S10    25.26 →  28.43  (3.17 s)  power returns: zap on the TV
+S11    28.43 →  30.46  (2.03 s)  DAY 3 card, lamp flickers back on
+S12    30.46 →  33.83  (3.37 s)  daylight, hero relaxed, big check
+captions:
+    0.30–0.69   What would *you
+    0.69–1.45   do if the *power
+    1.45–3.35   went *out?
+    3.35–4.79   Nine at *night
+    4.79–6.35   everything goes *dark.
+    6.35–6.95   Step *one:
+    6.95–8.25   don't touch the *fridge.
+    8.25–9.37   Keep it *closed
+    9.37–10.59  food stays *cold
+   10.59–11.89  about four *hours
+   11.89–12.53  a full *freezer
+   12.53–13.93  lasts two *days.
+   13.93–14.45  Step *two:
+   14.45–15.25  grab a *flashlight
+   15.25–16.21  not a *candle.
+   16.21–17.61  *Candles?
+   17.61–18.89  real *fire risk.
+   18.89–19.55  Step *three:
+   19.55–20.25  fill some *bottles
+   20.25–21.13  with *water,
+   21.13–21.71  a *gallon
+   21.71–22.35  per *person,
+   22.35–23.33  every *day.
+   23.33–24.11  Step *four:
+   24.11–25.29  unplug your *electronics,
+   25.29–26.93  power comes *back
+   26.93–27.31  a *surge
+   27.31–28.46  can *fry them.
+   28.46–28.85  Day *three:
+   28.85–29.29  the *lights
+   29.29–30.49  flicker back *on.
+   30.49–31.11  You were *ready,
+   31.11–33.83  so you're *fine.
+CHECK OK
+data/cues.json: 40 cues, 33.83 s
+data/mix.wav: 33.83 s � voice: yes � music: bed � 40 cues
+C:\Users\Rahul\faceless-shorts\_selftest\stick-story\review\all.jpg (34 frames, every 1 s)
+0/120 framesC:\Users\Rahul\faceless-shorts\_selftest\stick-story\renders\selftest.mp4 (120 frames, with data/mix.wav, 15 s)
+/c/Users/Rahul/faceless-shorts/_selftest/tall-tale
+style: tall-tale. Read /c/Users/Rahul/Downloads/ai-antigravity-video-skill-main/ai-antigravity-video-skill-main/styles/tall-tale/STYLE.md, then rewrite script.json + src/shots.js
+== tall-tale
+ 0   0.30-  5.19  In 1914, a couple in Idaho mailed their five year old daughter
+ 1   5.19-  6.54  to her grandma's house.
+ 2   6.72-  8.48  With the stamps stuck right on her coat.
+ 3   8.66- 11.95  See, the post office had just started delivering packages,
+ 4  12.37- 14.62  and May's parents wanted her to visit grandma,
+ 5  15.08- 16.79  seventy-three miles away.
+ 6  16.97- 18.72  But a train ticket wasn't cheap.
+ 7  18.90- 21.55  So her dad walked her into the post office
+ 8  21.73- 23.95  and asked how much it costs to mail a kid.
+ 9  24.13- 25.50  The clerk checked the rules,
+10  25.80- 27.02  and nothing said he couldn't.
+11  27.20- 29.36  May weighed forty-eight and a half pounds,
+12  29.74- 31.37  just under the fifty pound limit.
+13  31.55- 33.86  So on went fifty-three cents in stamps,
+14  33.96- 36.37  and she rode the train in the mail car,
+15  36.78- 39.78  with her mom's cousin, who happened to be the mail clerk.
+16  39.96- 42.40  He walked her right up to grandma's front door.
+17  42.58- 45.40  Soon after, the post office banned mailing people.
+18  45.58- 48.77  Which is why today, you can still mail baby chicks,
+19  49.03- 50.23  but not your little sister.
+data/narration.wav (51.72 s, am_michael [en-us] x1.05) + data/lines.json. Next: words.py
+data/words.json: 151 words (Whisper [en] heard 151)
+duration 51.73 s
+S01     0.00 →   3.08  (3.08 s)  crane down main street to the post office; the family arrives
+S02     3.08 →   5.13  (2.05 s)  May stands on the post-office scale, clerk gasps, parents proud
+S03     5.13 →   6.66  (1.53 s)  grandma's pink house, grandma waving on the porch
+S04     6.66 →   8.60  (1.94 s)  close-up of May: stamps pop onto her coat on "stamps"
+S05     8.60 →  12.31  (3.71 s)  post office front: the mailman carries parcels out, parcels pile up on "packages"
+S06    12.31 →  15.02  (2.71 s)  home: the family in the front yard, May hopeful, mom talking
+S07    15.02 →  16.91  (1.88 s)  signpost LEWISTON 73 MI, camera rises past it toward the far hills
+S08    16.91 →  18.84  (1.93 s)  close-up dad: ticket "$$$", sweating; mom peeks with an empty purse
+S09    18.84 →  21.67  (2.83 s)  dad and May walk along the boardwalk to the post office, camera tracks
+S10    21.67 →  24.07  (2.40 s)  dad asks at the counter; on "kid" the clerk freezes and we punch in
+S11    24.07 →  25.74  (1.67 s)  clerk flips through the big RULES book, sweating
+S12    25.74 →  27.14  (1.40 s)  clerk slams the book shut and shrugs; dad grins
+S13    27.14 →  29.68  (2.54 s)  May climbs on the scale, the needle swings up to 48.5
+S14    29.68 →  31.49  (1.81 s)  dial close-up: needle trembles just under the red 50 LIMIT zone
+S15    31.49 →  33.90  (2.41 s)  clerk slaps stamp after stamp on her coat (4 → 10)
+S16    33.90 →  36.72  (2.82 s)  wide: steam train with the U.S. MAIL car rolls across the meadow
+S17    36.72 →  39.90  (3.18 s)  inside the mail car: May sits on a mail sack, the cousin sorts letters, tips his cap
+S18    39.90 →  42.52  (2.62 s)  cousin walks May up grandma's path; the door opens on 'door'; grandma beams
+S19    42.52 →  45.52  (2.99 s)  Postmaster General slams his stamp on "banned"; NOTICE: NO PEOPLE pops on the wall
+S20    45.52 →  48.97  (3.45 s)  a crate of peeping chicks on the counter, the clerk happily stamps it
+S21    48.97 →  51.73  (2.76 s)  little sister stands in a stamped parcel box, smug; RETURN TO SENDER stamp slams down
+captions:
+    0.27–2.13   In 1914,
+    2.13–2.55   a couple
+    2.55–3.17   in Idaho
+    3.17–3.71   mailed
+    3.71–3.89   their
+    3.89–4.67   five year old
+    4.67–5.16   daughter
+    5.16–5.45   to her
+    5.45–6.03   grandma's
+    6.03–6.69   house.
+    6.69–6.85   With
+    6.85–7.25   the stamps
+    7.25–7.53   stuck
+    7.53–7.85   right
+    7.85–8.15   on her
+    8.15–8.63   coat.
+    8.63–9.07   See,
+    9.07–9.45   the post
+    9.45–9.89   office
+    9.89–10.07  had
+   10.07–10.27  just
+   10.27–10.65  started
+   10.65–11.03  delivering
+   11.03–12.34  packages,
+   12.34–12.83  and May's
+   12.83–13.15  parents
+   13.15–13.47  wanted
+   13.47–13.73  her to
+   13.73–13.95  visit
+   13.95–15.05  grandma,
+   15.05–16.11  73 miles
+   16.11–16.94  away.
+   16.94–17.19  But a
+   17.19–17.43  train
+   17.43–17.79  ticket
+   17.79–18.23  wasn't
+   18.23–18.87  cheap.
+   18.87–19.21  So her
+   19.21–19.53  dad
+   19.53–19.87  walked
+   19.87–20.21  her into
+   20.21–20.59  the post
+   20.59–21.70  office
+   21.70–21.97  and asked
+   21.97–22.25  how
+   22.25–22.47  much
+   22.47–22.91  it costs
+   22.91–23.41  to mail
+   23.41–24.13  a kid.
+   24.13–24.45  The clerk
+   24.45–24.77  checked
+   24.77–25.77  the rules,
+   25.77–26.15  and nothing
+   26.15–26.49  said
+   26.49–27.17  he couldn't.
+   27.17–27.35  May
+   27.35–27.59  weighed
+   27.59–28.77  48 and a half
+   28.77–29.71  pounds,
+   29.71–29.91  just
+   29.91–30.17  under
+   30.17–30.95  the 50 pound
+   30.95–31.65  limit.
+   31.65–32.05  So on
+   32.05–32.23  went
+   32.23–33.21  53 cents
+   33.21–34.39  in stamps,
+   34.39–34.67  and she
+   34.67–34.89  rode
+   34.89–35.41  the train
+   35.41–35.69  in the
+   35.69–35.91  mail
+   35.91–36.75  car,
+   36.75–36.89  with
+   36.89–37.49  her mom's
+   37.49–38.15  cousin,
+   38.15–38.27  who
+   38.27–38.53  happened
+   38.53–38.85  to be
+   38.85–39.23  the mail
+   39.23–39.95  clerk.
+   39.95–40.27  He walked
+   40.27–40.73  her right
+   40.73–41.11  up to
+   41.11–41.71  grandma's
+   41.71–41.93  front
+   41.93–42.55  door.
+   42.55–42.81  Soon
+   42.81–43.39  after,
+   43.39–43.69  the post
+   43.69–44.03  office
+   44.03–44.41  banned
+   44.41–44.85  mailing
+   44.85–45.55  people.
+   45.55–45.73  Which
+   45.73–46.15  is why
+   46.15–46.51  today,
+   46.51–47.09  you
+   47.09–47.25  can
+   47.25–47.49  still
+   47.49–47.79  mail
+   47.79–48.23  baby
+   48.23–49.00  chicks,
+   49.00–49.31  but not
+   49.31–49.49  your
+   49.49–49.69  little
+   49.69–51.73  sister.
+CHECK OK
+data/cues.json: 57 cues, 51.73 s
+data/mix.wav: 51.73 s � voice: yes � music: bounce � 57 cues
+C:\Users\Rahul\faceless-shorts\_selftest\tall-tale\review\all.jpg (52 frames, every 1 s)
+0/120 framesC:\Users\Rahul\faceless-shorts\_selftest\tall-tale\renders\selftest.mp4 (120 frames, with data/mix.wav, 28 s)

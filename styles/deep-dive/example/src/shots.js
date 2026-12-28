@@ -9,6 +9,8 @@ import { camera } from './core/engine.js';
 import { Human } from './core/human.js';
 import * as SETS from './core/sets.js';
 import { label, pill, warning, blackout } from './core/look2d.js';
+import { cameraMove } from './core/motion-director.mjs';
+import { createDust, createVolumetricBeam } from './core/cinematic-effects.mjs';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const lerpV = (a, b, k) => a.clone().lerp(b, k);
@@ -22,13 +24,16 @@ export function buildShots(E) {
 
   // ── the world ──────────────────────────────────────────────────────────
   const K = SETS.kitchen(E), hero = new Human({}); hero.group.position.set(0.1, 0, -0.6); K.scene.add(hero.group);
+  // Restrained atmospheric depth for kitchen shots; updates are driven by narration time.
+  const dust = createDust(K.scene, { count: 110, bounds: [4.2, 3.2, 3.8], color: '#e8d8bd', opacity: 0.16, seed: 31 });
+  createVolumetricBeam(K.scene, { position: [-0.9, 1.75, -1.9], rotation: [0, 0, -0.38], length: 4.2, radius: 0.55, color: '#ffd7a0', opacity: 0.045 });
   const X = SETS.xrayStage(E), xh = new Human({}), xmat = SETS.xrayMaterial(); xh.setBodyMaterial(xmat); const I = SETS.insides(); xh.spine.add(I.group); X.scene.add(xh.group);
   const VS = SETS.vessel(E);
   const CYAN = new THREE.Color('#4FD1E8'), RED = new THREE.Color('#FF3B3B');
   const chest = (h, k) => h.parts[0].scale.set(1 + 0.03 * k, 1 + 0.012 * k, 1 + 0.08 * k);          // inhale 0..1
   const lungs = (k) => I.lungs.forEach((l) => l.scale.set(1 + 0.12 * k, 1 + 0.1 * k, 1 + 0.12 * k));
   const reset = () => { hero.pose({}); chest(hero, 0); xh.pose({}); chest(xh, 0); lungs(0); I.heart.scale.setScalar(1); xmat.uniforms.uCol.value.copy(CYAN); };
-  const kitchenRender = (focus, extra = {}) => E.render(K.scene, cam, { ...KLOOK, focus, ...extra });
+  const kitchenRender = (focus, extra = {}, time = 0) => { dust.update(time); E.render(K.scene, cam, { ...KLOOK, focus, ...extra }); };
   const FACE = V3(0.1, 1.68, -0.6);
 
   // 1 · HOOK: deep breath in, then hold (face close-up, camera pushing in)
@@ -36,7 +41,7 @@ export function buildShots(E) {
     add({ id: 'S01', at: st, note: 'face close-up: big inhale, then hold, wide eyes', draw(lt, d, t, blit) {
       reset(); const k = eo(seg(lt, 0.1, 1.1));
       hero.pose({ head: [-8 * k + 6 * seg(lt, 1.1, 1.6), 4, 0], spine: [-3 * k, 0, 0], lid: lerp(0, -0.35, k), look: [0, -4 * k], shL: [5, 0, 6 + 4 * k], shR: [5, 0, 6 + 4 * k] }); chest(hero, k);
-      cam.position.copy(lerpV(V3(0.42, 1.72, 0.45), V3(0.3, 1.7, 0.12), eio(lt / d))); cam.lookAt(FACE); kitchenRender(cam.position.distanceTo(FACE)); blit();
+      cameraMove(cam, [0.42, 1.72, 0.45], [0.3, 1.7, 0.12], lt, d); cam.lookAt(FACE); kitchenRender(cam.position.distanceTo(FACE), {}, t); blit();
     } });
     cue(st + 0.12, 'inhale', { dur: 1.0 }); }
 
@@ -44,7 +49,7 @@ export function buildShots(E) {
   { const st = cut(1);
     add({ id: 'S02', at: st, note: 'medium shot orbit, timer 0:00 to 0:30', draw(lt, d, t, blit) {
       reset(); hero.pose({ head: [2, -6 + Math.sin(lt * 2) * 3, 0], lid: -0.15, look: [6, 0] }); chest(hero, 1); hero.group.position.y = Math.sin(lt * 3) * 0.003;
-      const a = lerp(0.55, 0.2, eio(lt / d)); cam.position.set(0.1 + Math.sin(a) * 2.1, 1.45, -0.6 + Math.cos(a) * 2.1); cam.lookAt(0.1, 1.25, -0.6); kitchenRender(2.1); blit();
+      const a = lerp(0.55, 0.2, eio(lt / d)); cam.position.set(0.1 + Math.sin(a) * 2.1, 1.45, -0.6 + Math.cos(a) * 2.1); cam.lookAt(0.1, 1.25, -0.6); kitchenRender(2.1, {}, t); blit();
       const s = Math.round(30 * clamp(lt / (d * 0.85))); pill(`0:${String(s).padStart(2, '0')}`, 540, 1180, eob(seg(lt, 0, 0.25)), '#FFD43B', 'rgba(12,14,20,0.8)', 74);
     } });
     cue(st, 'whoosh'); cue(st + 0.05, 'pop', { gain: 0.6 }); }
@@ -109,7 +114,7 @@ export function buildShots(E) {
     add({ id: 'S09', at: st, note: 'face: eyes close, head drops, blackout', draw(lt, d, t, blit) {
       reset(); const k = eio(seg(lt, off - 0.4, d)); chest(hero, 1 - k * 0.5);
       hero.pose({ head: [12 * k, -4, 6 * k], spine: [5 * k, 0, 2 * k], lid: lerp(-0.1, 1.05, k), look: [0, 6 * k] });
-      cam.position.copy(lerpV(V3(-0.25, 1.7, 0.2), V3(-0.18, 1.62, 0.0), eio(lt / d))); cam.up.set(Math.sin(k * 0.12), 1, 0); cam.lookAt(V3(0.1, 1.64 - 0.05 * k, -0.6)); kitchenRender(0.75, { aperture: 0.004 }); cam.up.set(0, 1, 0); blit();
+      cam.position.copy(lerpV(V3(-0.25, 1.7, 0.2), V3(-0.18, 1.62, 0.0), eio(lt / d))); cam.up.set(Math.sin(k * 0.12), 1, 0); cam.lookAt(V3(0.1, 1.64 - 0.05 * k, -0.6)); kitchenRender(0.75, { aperture: 0.004 }, t); cam.up.set(0, 1, 0); blit();
       blackout(seg(lt, off, d));
     } });
     cue(st + off, 'slide', { dur: 1.2, gain: 0.5 }); }
@@ -127,7 +132,7 @@ export function buildShots(E) {
   { const st = cut(9);
     add({ id: 'S11', at: st, note: 'hero looks at camera, warning sign', draw(lt, d, t, blit) {
       reset(); hero.pose({ head: [-2, 0, 0], lid: 0.05, look: [0, 0] }); chest(hero, 0.3);
-      cam.position.copy(lerpV(V3(0.0, 1.62, 0.9), V3(0.05, 1.64, 0.55), eio(lt / d))); cam.lookAt(0.1, 1.6, -0.6); kitchenRender(cam.position.distanceTo(FACE)); blit();
+      cam.position.copy(lerpV(V3(0.0, 1.62, 0.9), V3(0.05, 1.64, 0.55), eio(lt / d))); cam.lookAt(0.1, 1.6, -0.6); kitchenRender(cam.position.distanceTo(FACE), {}, t); blit();
       warning(540, 1150, eob(seg(lt, 0.25, 0.55)) * 0.95);
     } });
     cue(st, 'whoosh'); cue(st + 0.25, 'slam', { gain: 0.7 }); }

@@ -28,7 +28,6 @@ on:
       - "projects/**/src/core/**"
       - "projects/**/tools/mix.py"
       - "styles/night-file/example/**"
-      - "projects/toon-village/**"
       - "scripts/validate_scene_project.py"
       - ".github/workflows/render-cinematic-project.yml"
 

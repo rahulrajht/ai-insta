@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { ease, spring, damp, arc2, createTrail, cameraMove, stagger, window01 } from '../styles/deep-dive/example/src/core/motion-director.mjs';
+
+assert.equal(ease.inOut(0), 0);
+assert.equal(ease.inOut(1), 1);
+assert.ok(ease.enter(0.5) > 0.5);
+assert.ok(ease.exit(0.5) < 0.5);
+assert.equal(stagger(3, 0.05), 0.15000000000000002);
+assert.equal(window01(0, 0, 1), 0);
+assert.equal(window01(1, 0, 1), 1);
+const mid = arc2({x:0,y:0,z:0},{x:2,y:0,z:0},1,0.5);
+assert.deepEqual(mid, {x:1,y:1,z:0});
+const state = { x: 0, v: 0 };
+for (let i = 0; i < 180; i++) spring(state, 1, 1 / 60);
+assert.ok(Math.abs(state.x - 1) < 0.01);
+assert.ok(Math.abs(damp(0, 1, 8, 1) - 1) < 0.001);
+const trail = createTrail();
+trail.push(0, 0); trail.push(1, 0); trail.push(2, 0);
+assert.deepEqual(trail.behind(1), {x:1,y:0,z:0});
+const camera = { position: { set(x,y,z) { this.x=x; this.y=y; this.z=z; } } };
+cameraMove(camera, [0,0,0], [10,2,4], 1, 1);
+assert.deepEqual(camera.position, {x:10,y:2,z:4});
+console.log('CINEMATIC SELFTEST PASSED');

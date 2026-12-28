@@ -1,0 +1,64 @@
+name: Render 3D Toon Village Sample
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex-access-check]
+    paths:
+      - "projects/toon-village/**"
+      - ".github/workflows/render-toon-village.yml"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install render and voice dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy kokoro-onnx
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Generate Roman Hinglish narration
+        run: |
+          python scripts/voice.py projects/toon-village --voice hm_omega --speed 0.96
+          cp projects/toon-village/data/narration.wav projects/toon-village/data/mix.wav
+          test -s projects/toon-village/data/lines.json
+      - name: Render and inspect the 20-second animation
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          FPS: "18"
+          QS: "&res=0.65&aa=0&shadow=1024"
+        run: |
+          cd projects/toon-village
+          node tools/capture.mjs check
+          node tools/capture.mjs video renders/toon-village-sample.mp4 0 20 --draft
+          node tools/capture.mjs sheet review/contact-sheet.jpg 1.0 5
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/toon-village-sample.mp4
+          test -s renders/toon-village-sample.mp4
+          test -s review/contact-sheet.jpg
+      - name: Upload sample video and review frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toon-village-20s-sample
+          path: |
+            projects/toon-village/renders/
+            projects/toon-village/review/
+            projects/toon-village/data/narration.wav
+          if-no-files-found: warn
+          retention-days: 7

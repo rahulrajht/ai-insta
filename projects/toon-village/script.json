@@ -1,0 +1,20 @@
+{
+  "title": "Chotu and the Magic Seed",
+  "voice": "hm_omega",
+  "lang": "hi",
+  "speed": 0.96,
+  "lead": 0.25,
+  "outro": 0.55,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Subah ki halki dhoop mein, Chotu apni chhoti cycle lekar gaon ki gali mein nikla."
+    },
+    {
+      "text": "Raaste mein usse mitti ke paas ek chamakta hua beej mila."
+    },
+    {
+      "text": "Chotu ne use boya... aur dekhte hi dekhte, wahan ek magical tree ug aaya!"
+    }
+  ]
+}

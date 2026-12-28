@@ -16,33 +16,44 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: python -m pip install numpy scipy
+
+      - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg chromium
-          python -m pip install numpy scipy
+          sudo apt-get install -y ffmpeg
 
-      - name: Check project styles
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Verify Chrome
         run: |
-          echo "Available styles:"
-          ls styles/
-          echo "Available scripts:"
-          ls scripts/
+          "${{ steps.chrome.outputs.chrome-path }}" --version
 
       - name: Prepare test video
         run: |
           bash scripts/new_video.sh deep-dive actions-test --dir "$RUNNER_TEMP"
           python scripts/estimate.py "$RUNNER_TEMP/actions-test"
-      - name: Locate Chrome
-        run: |
-          which google-chrome || true
-          which chromium || true
-          which chromium-browser || true
-          ls -l /usr/bin/*chrome* /usr/bin/*chromium* 2>/dev/null || true
+
       - name: Validate 3D animation
         working-directory: ${{ runner.temp }}/actions-test
         env:
-          CHROME: /usr/bin/chromium
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
           SOFTWARE_GL: "1"
           QS: "&res=0.35&aa=0&shadow=256"
         run: node tools/capture.mjs check

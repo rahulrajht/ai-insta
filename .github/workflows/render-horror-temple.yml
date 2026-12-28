@@ -1,0 +1,103 @@
+name: Render Cinematic Horror Temple Sample
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex-access-check]
+    paths:
+      - ".github/workflows/render-horror-temple.yml"
+      - "styles/night-file/example/**"
+      - "styles/night-file/STYLE.md"
+      - "scripts/voice.py"
+      - "scripts/words.py"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install render and voice dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy kokoro-onnx faster-whisper
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Prepare horror project
+        run: |
+          bash scripts/new_video.sh night-file horror-temple-test --dir "$RUNNER_TEMP"
+          test -s "$RUNNER_TEMP/horror-temple-test/script.json"
+          python -m json.tool "$RUNNER_TEMP/horror-temple-test/script.json" > /dev/null
+      - name: Generate Hinglish narration and word timings
+        run: |
+          python scripts/voice.py "$RUNNER_TEMP/horror-temple-test" --voice hm_omega --speed 0.96
+          python scripts/words.py "$RUNNER_TEMP/horror-temple-test" --lang hi
+          test -s "$RUNNER_TEMP/horror-temple-test/data/narration.wav"
+          test -s "$RUNNER_TEMP/horror-temple-test/data/words.json"
+      - name: Patch Chrome flags for hosted runner
+        working-directory: ${{ runner.temp }}/horror-temple-test
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("tools/capture.mjs")
+          s = p.read_text()
+          old = "'--headless=new', '--remote-debugging-port=0'"
+          new = "'--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=0'"
+          if new not in s:
+              if old not in s:
+                  raise SystemExit("Chrome arguments not found")
+              p.write_text(s.replace(old, new, 1))
+          PY
+      - name: Validate every horror shot and generate audio mix
+        working-directory: ${{ runner.temp }}/horror-temple-test
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          QS: "&res=0.5&aa=0&shadow=512"
+          FPS: "18"
+        run: |
+          node tools/capture.mjs check
+          node tools/capture.mjs cues
+          python tools/mix.py .
+          test -s data/mix.wav
+      - name: Render sample and visual review frames
+        working-directory: ${{ runner.temp }}/horror-temple-test
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          QS: "&res=0.5&aa=0&shadow=512"
+          FPS: "18"
+        run: |
+          node tools/capture.mjs frames review/keyframes "1,4,8,13,18,23,28,33"
+          node tools/capture.mjs video renders/horror-temple.mp4 --draft
+          node tools/capture.mjs sheet review/contact-sheet.jpg 1.0 6
+          test -s renders/horror-temple.mp4
+          test -s review/contact-sheet.jpg
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/horror-temple.mp4
+      - name: Upload horror MP4 and review frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-horror-temple-sample
+          path: |
+            ${{ runner.temp }}/horror-temple-test/renders/horror-temple.mp4
+            ${{ runner.temp }}/horror-temple-test/review/
+          if-no-files-found: error
+          retention-days: 7

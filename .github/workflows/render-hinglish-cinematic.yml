@@ -42,9 +42,9 @@ jobs:
         run: |
           bash scripts/new_video.sh deep-dive hinglish-cinematic-test --dir "$RUNNER_TEMP"
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
-          p = Path("$RUNNER_TEMP/hinglish-cinematic-test/script.json")
+          p = Path(os.environ["RUNNER_TEMP"]) / "hinglish-cinematic-test/script.json"
           data = {
             "title": "Agar Body Ko Saans Na Mile Toh?",
             "voice": "hm_omega",
@@ -71,10 +71,9 @@ jobs:
           PY
 
       - name: Generate natural Hindi voice and word timings
-        working-directory: ${{ runner.temp }}/hinglish-cinematic-test
         run: |
-          python scripts/voice.py . --voice hm_omega --speed 1.0
-          python scripts/words.py .
+          python scripts/voice.py "$RUNNER_TEMP/hinglish-cinematic-test" --voice hm_omega --speed 1.0
+          python scripts/words.py "$RUNNER_TEMP/hinglish-cinematic-test"
 
       - name: Patch Chrome flags for hosted runner
         working-directory: ${{ runner.temp }}/hinglish-cinematic-test

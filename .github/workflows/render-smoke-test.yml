@@ -1,0 +1,43 @@
+
+name: Render Smoke Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg chromium
+          python -m pip install numpy scipy
+
+      - name: Check project styles
+        run: |
+          echo "Available styles:"
+          ls styles/
+          echo "Available scripts:"
+          ls scripts/
+
+      - name: Prepare test video
+        run: |
+          bash scripts/new_video.sh deep-dive actions-test --dir "$RUNNER_TEMP"
+          python scripts/estimate.py "$RUNNER_TEMP/actions-test"
+
+      - name: Validate 3D animation
+        working-directory: ${{ runner.temp }}/actions-test
+        env:
+          CHROME: /usr/bin/chromium
+          SOFTWARE_GL: "1"
+          QS: "&res=0.35&aa=0&shadow=256"
+        run: node tools/capture.mjs check

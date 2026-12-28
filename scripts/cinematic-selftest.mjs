@@ -19,5 +19,5 @@ trail.push(0, 0); trail.push(1, 0); trail.push(2, 0);
 assert.deepEqual(trail.behind(1), {x:1,y:0,z:0});
 const camera = { position: { set(x,y,z) { this.x=x; this.y=y; this.z=z; } } };
 cameraMove(camera, [0,0,0], [10,2,4], 1, 1);
-assert.deepEqual(camera.position, {x:10,y:2,z:4});
+assert.equal(camera.position.x, 10); assert.equal(camera.position.y, 2); assert.equal(camera.position.z, 4);
 console.log('CINEMATIC SELFTEST PASSED');

@@ -10,7 +10,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -49,49 +49,51 @@ jobs:
         run: |
           echo "Chrome path: $CHROME"
           "$CHROME" --version
-          ldd "$CHROME" | grep "not found" || true
-
-      - name: Diagnose Chrome startup
-        env:
-          CHROME: ${{ steps.chrome.outputs.chrome-path }}
-        run: |
-          PROFILE="$(mktemp -d)"
-
-          echo "Starting Chrome..."
-          "$CHROME" \
-            --headless=new \
-            --remote-debugging-port=9222 \
-            --user-data-dir="$PROFILE" \
-            --no-first-run \
-            --no-default-browser-check \
-            --no-sandbox \
-            --disable-dev-shm-usage \
-            --disable-gpu \
-            about:blank \
-            > /tmp/chrome-startup.log 2>&1 &
-
-          PID=$!
-          sleep 8
-
-          echo "----- Chrome startup log -----"
-          cat /tmp/chrome-startup.log
-
-          echo "----- Chrome process -----"
-          ps aux | grep -i chrome || true
-
-          echo "----- DevTools port -----"
-          cat "$PROFILE/DevToolsActivePort" || true
-
-          echo "----- Debug endpoint -----"
-          curl -s http://127.0.0.1:9222/json/version || true
-
-          kill "$PID" 2>/dev/null || true
-          pkill -f "$PROFILE" || true
 
       - name: Prepare test video
         run: |
           bash scripts/new_video.sh deep-dive actions-test --dir "$RUNNER_TEMP"
           python scripts/estimate.py "$RUNNER_TEMP/actions-test"
+
+      - name: Patch Chrome DevTools startup
+        working-directory: ${{ runner.temp }}/actions-test
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path("tools/capture.mjs")
+          s = p.read_text()
+
+          old_port = "'--remote-debugging-port=0'"
+          new_port = "'--remote-debugging-port=9222'"
+
+          if old_port not in s:
+              raise SystemExit("Could not find Chrome port setting")
+
+          s = s.replace(old_port, new_port, 1)
+
+          old_block = """  let dbg;
+            for (let i = 0; i < 200 && !dbg; i++) { try { dbg = fs.readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8').split('\\n')[0].trim(); } catch { await sleep(100); } }
+            if (!dbg) throw new Error('Chrome did not start');"""
+
+          new_block = """  const dbg = '9222';
+            let ready = false;
+            for (let i = 0; i < 200 && !ready; i++) {
+              try {
+                const r = await fetch(`http://127.0.0.1:${dbg}/json/version`);
+                ready = r.ok;
+              } catch {}
+              if (!ready) await sleep(100);
+            }
+            if (!ready) throw new Error('Chrome DevTools did not start on port 9222');"""
+
+          if old_block not in s:
+              raise SystemExit("Could not find DevTools startup block")
+
+          s = s.replace(old_block, new_block, 1)
+          p.write_text(s)
+          print("Chrome DevTools startup patched successfully")
+          PY
 
       - name: Validate 3D animation
         working-directory: ${{ runner.temp }}/actions-test

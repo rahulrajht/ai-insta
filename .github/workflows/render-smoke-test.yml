@@ -33,7 +33,12 @@ jobs:
         run: |
           bash scripts/new_video.sh deep-dive actions-test --dir "$RUNNER_TEMP"
           python scripts/estimate.py "$RUNNER_TEMP/actions-test"
-
+      - name: Locate Chrome
+        run: |
+          which google-chrome || true
+          which chromium || true
+          which chromium-browser || true
+          ls -l /usr/bin/*chrome* /usr/bin/*chromium* 2>/dev/null || true
       - name: Validate 3D animation
         working-directory: ${{ runner.temp }}/actions-test
         env:

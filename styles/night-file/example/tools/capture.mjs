@@ -48,6 +48,7 @@ async function openPage(port) {
   for (let i = 0; i < 200 && !dbg; i++) { try { dbg = fs.readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim(); } catch { await sleep(100); } }
   if (!dbg) {
     let detail = ''; try { detail = fs.readFileSync(chromeLog, 'utf8').slice(-12000); } catch {}
+    try { fs.mkdirSync(path.join(ROOT, 'review'), { recursive: true }); fs.copyFileSync(chromeLog, path.join(ROOT, 'review/chrome-startup.log')); } catch {}
     try { chrome.kill('SIGKILL'); } catch {}
     throw new Error(`Chrome did not start (exit=${chrome.exitCode}, signal=${chrome.signalCode}). ${detail || 'No Chrome stderr was captured.'}`);
   }

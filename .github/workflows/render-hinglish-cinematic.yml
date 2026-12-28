@@ -1,0 +1,129 @@
+name: Render Hinglish Cinematic Sample
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install render and voice dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy kokoro-onnx
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Prepare a fresh project and Hinglish script
+        run: |
+          bash scripts/new_video.sh deep-dive hinglish-cinematic-test --dir "$RUNNER_TEMP"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("$RUNNER_TEMP/hinglish-cinematic-test/script.json")
+          data = {
+            "title": "Agar Body Ko Saans Na Mile Toh?",
+            "voice": "hm_omega",
+            "lang": "hi",
+            "speed": 1.0,
+            "lead": 0.35,
+            "outro": 1.0,
+            "gap": 0.22,
+            "music": "tension",
+            "lines": [
+              {"text": "Socho, agar tum kuch der ke liye saans lena band kar do?", "caps": "SOCHO | AGAR *TUM | SAANS *ROK DO?"},
+              {"text": "Shuru ke kuch seconds, body ko koi khaas farak nahi padta.", "caps": "SHURU KE | KUCH *SECONDS | BODY KO FARAK NAHI"},
+              {"text": "Lungs mein air hoti hai, aur blood mein oxygen abhi bhi rehta hai.", "caps": "LUNGS MEIN *AIR | BLOOD MEIN | *OXYGEN"},
+              {"text": "Lekin dheere dheere carbon dioxide build up hone lagta hai,", "caps": "CARBON *DIOXIDE | BUILD UP | HONE LAGTA HAI"},
+              {"text": "aur wahi tumhare brain ko desperate kar deta hai, ek breath lene ke liye.", "caps": "BRAIN HO JATA | *DESPERATE | EK BREATH KE LIYE"},
+              {"text": "Diaphragm twitch karne lagta hai, jaise body zabardasti saans lena chahti ho,", "caps": "DIAPHRAGM | *TWITCH | BODY MAANGE SAANS"},
+              {"text": "aur heart rate slow ho sakta hai, oxygen bachane ke liye.", "caps": "HEART RATE | *SLOW | OXYGEN BACHANE"},
+              {"text": "Lekin extreme situation mein brain switches you off, aur tum behosh ho sakte ho.", "caps": "BRAIN *SWITCHES | YOU *OFF | TUM BEHOSH"},
+              {"text": "Behosh hone ke baad breathing apne aap wapas start ho sakti hai.", "caps": "BREATHING | APNE AAP | *WAPAS START"},
+              {"text": "Isliye underwater breath hold karna kabhi test mat karna.", "caps": "UNDERWATER | KABHI *TEST | MAT KARNA", "gap": 0.2}
+            ]
+          }
+          p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+
+      - name: Generate natural Hindi voice and word timings
+        working-directory: ${{ runner.temp }}/hinglish-cinematic-test
+        run: |
+          python scripts/voice.py . --voice hm_omega --speed 1.0
+          python scripts/words.py .
+
+      - name: Patch Chrome flags for hosted runner
+        working-directory: ${{ runner.temp }}/hinglish-cinematic-test
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("tools/capture.mjs")
+          s = p.read_text()
+          old = "'--headless=new', '--remote-debugging-port=0'"
+          new = "'--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=0'"
+          if new not in s:
+              if old not in s:
+                  raise SystemExit("Chrome arguments not found")
+              p.write_text(s.replace(old, new, 1))
+          PY
+
+      - name: Validate scenes and generate sound cues
+        working-directory: ${{ runner.temp }}/hinglish-cinematic-test
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          QS: "&res=0.5&aa=0&shadow=512"
+          FPS: "18"
+        run: |
+          node tools/capture.mjs check
+          node tools/capture.mjs cues
+          python tools/mix.py .
+          test -s data/narration.wav
+          test -s data/mix.wav
+
+      - name: Render cinematic MP4 and contact sheet
+        working-directory: ${{ runner.temp }}/hinglish-cinematic-test
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          QS: "&res=0.5&aa=0&shadow=512"
+          FPS: "18"
+        run: |
+          node tools/capture.mjs video renders/hinglish-cinematic.mp4
+          node tools/capture.mjs sheet review/contact-sheet.jpg 1.0 6
+          test -s renders/hinglish-cinematic.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/hinglish-cinematic.mp4
+
+      - name: Upload MP4 and visual review sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: hinglish-cinematic-sample
+          path: |
+            ${{ runner.temp }}/hinglish-cinematic-test/renders/hinglish-cinematic.mp4
+            ${{ runner.temp }}/hinglish-cinematic-test/review/contact-sheet.jpg
+          if-no-files-found: error
+          retention-days: 7

@@ -13,20 +13,20 @@ export function buildShots(E){
  const S=[],CUES=[],add=o=>(S.push(o),o),cue=(t,type,o={})=>CUES.push({t:+t.toFixed(3),type,...o});
  const cut=i=>i===0?0:L(i)-0.12,cam=camera(42),room=SETS.darkRoom(),forest=SETS.forestTemple();
  const girl=new Human({face:false,skin:'#17191D',shirt:'#101319',pants:'#090C11',shoes:'#05070A',scale:1.02});
- girl.setAllMaterial(SETS.witnessMat());
+ 
  girl.group.position.set(-0.8,0,-7.4);girl.group.rotation.y=Math.PI*.9;forest.scene.add(girl.group);
  // Separate tapered locks: each lock is a real 3D strand, animated with delayed wind follow-through.
  const hair=new THREE.Group();hair.position.set(0,0.17,-0.015);girl.head.add(hair);
  const locks=[];
  for(let i=0;i<9;i++){
-   const x=(i-4)*.018, len=.22+(i%4)*.035;
+   const x=(i-4)*.018, len=.30+(i%4)*.055;
    const curve=new THREE.CatmullRomCurve3([V(x,.12,-.01),V(x*1.5,.04,-.07),V(x*2.2,-.06-len*.45,-.13),V(x*2.5,-.13-len,-.2)]);
-   const strand=new THREE.Mesh(new THREE.TubeGeometry(curve,12,.009+(i%3)*.001,5,false),new THREE.MeshStandardMaterial({color:i%2?'#17131A':'#241B20',roughness:.34,metalness:.04}));
+   const strand=new THREE.Mesh(new THREE.TubeGeometry(curve,12,.009+(i%3)*.001,5,false),new THREE.MeshPhysicalMaterial({color:i%2?'#211923':'#38252A',roughness:.28,metalness:.02,clearcoat:.32,sheen:.5}));
    strand.castShadow=true;hair.add(strand);locks.push(strand);
  }
  const setCam=(a,b,k,target)=>{cam.position.copy(mix(V(...a),V(...b),eio(k)));cam.lookAt(V(...target));};
  const render=(set,focus,extra={})=>E.render(set.scene,cam,{...LOOK,focus:cam.position.distanceTo(focus),aperture:.0022,maxblur:.012,...extra});
- const wind=(t,amount=1)=>{hair.rotation.z=Math.sin(t*2.1)*.12*amount;hair.rotation.y=Math.sin(t*1.55)*.17*amount;locks.forEach((q,i)=>{q.rotation.z=Math.sin(t*2.6-i*.31)*.12*amount;q.rotation.y=Math.sin(t*1.8-i*.22)*.08*amount;});};
+ const wind=(t,amount=1)=>{hair.rotation.z=Math.sin(t*2.1)*.22*amount;hair.rotation.y=Math.sin(t*1.55)*.28*amount;locks.forEach((q,i)=>{q.rotation.z=Math.sin(t*2.6-i*.31)*.22*amount;q.rotation.y=Math.sin(t*1.8-i*.22)*.14*amount;});};
  const reset=()=>{girl.group.visible=true;girl.pose({head:[0,0,0],spine:[0,0,0]});};
  // 1: a quiet bedroom, 3 AM. The curtain is the only thing moving.
  {const st=cut(0);add({id:'H01',at:st,note:'dark bedroom, moonlight and moving curtain',draw(lt,d,t,blit){room.update(t);setCam([2.7,1.7,2.4],[1.6,1.55,.8],lt/d,[0,1.3,-3.5]);render(room,V(1.1,1.8,-5.5),{bloom:.18,exposure:.78});blit();K.dateStamp('3:07 AM','SOMEWHERE OUTSIDE THE CITY',clamp(lt/1.3),70,250);}});cue(st,'tock',{gain:.3});}

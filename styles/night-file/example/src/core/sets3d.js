@@ -104,3 +104,60 @@ export function planeCabin() {
     },
   };
 }
+
+
+/** Small bedroom at 3 AM: cold moonlight through a window, curtain moves in a cross-breeze. */
+export function darkRoom() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#03060D'); scene.fog = new THREE.Fog('#03060D', 7, 18);
+  const wall = std('#18202B', 0.94), floor = std('#111720', 0.82), wood = std('#211A18', 0.7);
+  scene.add(box(7, 0.12, 8, floor, 0, -0.06, -2));
+  scene.add(box(7, 4, 0.14, wall, 0, 2, -6), box(0.14, 4, 8, wall, -3.5, 2, -2), box(0.14, 4, 8, wall, 3.5, 2, -2), box(7, 0.12, 8, wall, 0, 4, -2));
+  scene.add(box(2.3, 0.45, 1.3, wood, -1.1, 0.28, -1.4), box(2.1, 0.18, 1.2, std('#34313A',0.9), -1.1, 0.57, -1.4));
+  // Window panes and a wind-driven curtain mesh.
+  scene.add(box(1.9, 1.8, 0.12, std('#080E19',0.6), 1.25, 2.25, -5.86));
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.65,1.55), new THREE.MeshBasicMaterial({color:'#172C4A'})); glass.position.set(1.25,2.25,-5.77); scene.add(glass);
+  const frame = std('#343B48',0.55); scene.add(box(1.85,.07,.1,frame,1.25,3.15,-5.68),box(1.85,.07,.1,frame,1.25,1.35,-5.68),box(.07,1.85,.1,frame,.32,2.25,-5.68),box(.07,1.85,.1,frame,2.18,2.25,-5.68),box(.06,1.7,.1,frame,1.25,2.25,-5.68));
+  const curtainGeo = new THREE.PlaneGeometry(.68,1.85,12,18), curtainMat = new THREE.MeshStandardMaterial({color:'#343747',roughness:.96,side:THREE.DoubleSide});
+  const curtain = new THREE.Mesh(curtainGeo,curtainMat); curtain.position.set(.53,2.2,-5.55); scene.add(curtain);
+  const base = curtainGeo.attributes.position.array.slice();
+  const moon = new THREE.SpotLight('#91B8F4',22,12,.62,.7,1.4); moon.position.set(1.3,3.1,-5.3); moon.target.position.set(-.2,.7,-1); moon.castShadow=true; moon.shadow.mapSize.set(1024,1024); scene.add(moon,moon.target);
+  const practical = new THREE.PointLight('#E9A65E',1.2,3,2); practical.position.set(-1.4,1.1,-1.2); scene.add(practical);
+  scene.add(new THREE.HemisphereLight('#24334F','#03050A',.22));
+  return {scene,update(t){const a=curtainGeo.attributes.position;for(let i=0;i<a.count;i++){const x=base[i*3],y=base[i*3+1];a.setZ(i,base[i*3+2]+Math.sin(t*2.4+y*2.1)*.11*(.3+Math.abs(x)));}a.needsUpdate=true;curtainGeo.computeVertexNormals();practical.intensity=1+Math.sin(t*8)*.18;}};
+}
+
+/** Dense night forest and old stone shrine. Canopy, hanging vines and airborne leaves respond to one wind field. */
+export function forestTemple() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#02050A'); scene.fog = new THREE.FogExp2('#07101A',.052);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(70,70),std('#101711',.98)); ground.rotation.x=-Math.PI/2; ground.position.y=-.08; ground.receiveShadow=true; scene.add(ground);
+  const stone = std('#34383A',.92,{bumpScale:.08}), darkStone=std('#1B2225',.95), bark=std('#211B18',.98), leafM=std('#17251C',.98);
+  const trees=[];
+  for(let i=0;i<24;i++){
+    const x=((i*37)%17)-8,z=-2-(i%6)*3.1+(i%2)*.8;if(Math.abs(x)<2.5&&z<-5)continue;
+    const g=new THREE.Group();g.position.set(x,0,z);
+    const h=3.8+(i%4)*.7;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.10,.24,h,9),bark);trunk.position.y=h/2;trunk.rotation.z=((i%3)-1)*.08;trunk.castShadow=true;g.add(trunk);
+    for(let b=0;b<4;b++){const branch=new THREE.Mesh(new THREE.CylinderGeometry(.025,.09,1.35,7),bark);branch.position.set(Math.sin(b*1.57)*.48,h*.67,Math.cos(b*1.57)*.42);branch.rotation.z=.7*Math.cos(b*1.57);branch.rotation.x=.55*Math.sin(b*1.57);g.add(branch);}
+    const canopy=new THREE.Group();canopy.position.y=h*.78;
+    for(let k=0;k<7;k++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.65+(k%3)*.16,1),leafM);crown.position.set(Math.sin(k*2.4)*.58,Math.cos(k*1.8)*.36,Math.cos(k*2.4)*.55);crown.scale.set(1.2,.75,1);crown.castShadow=true;canopy.add(crown);}
+    g.add(canopy);scene.add(g);trees.push({g,canopy,phase:i*.71});
+  }
+  // Temple platform, broad steps, weathered pillars and a deep black sanctum.
+  const temple=new THREE.Group();temple.position.set(0,0,-12);
+  temple.add(box(6,.42,5.1,stone,0,.2,0));
+  for(let i=0;i<4;i++)temple.add(box(5.2-i*.55,.18,.7, i%2?darkStone:stone,0,.12+i*.18,2.6+i*.38));
+  temple.add(box(5.4,.32,.55,darkStone,0,2.0,-1.9),box(5.4,.32,.55,darkStone,0,3.7,-1.9),box(.35,2.0,.45,stone,-2.35,2.85,-1.9),box(.35,2.0,.45,stone,2.35,2.85,-1.9));
+  temple.add(box(5.7,.32,1.0,darkStone,0,3.95,-1.9));
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(3.5,1.5,4),darkStone);roof.position.set(0,4.85,-1.9);roof.rotation.y=Math.PI/4;temple.add(roof);
+  const sanctum=box(2.2,2.7,.12,std('#080B0C',1),0,2.8,-1.68);temple.add(sanctum);
+  const idol=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),std('#171A1A',.75));idol.position.set(0,2.15,-1.48);idol.scale.set(.75,1.4,.65);temple.add(idol);
+  const bell=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,.42,20),std('#5B4A2C',.32,{metalness:.72}));bell.position.set(1.55,3.25,-1.3);temple.add(bell);
+  scene.add(temple);
+  const moon=new THREE.DirectionalLight('#829BC8',1.25);moon.position.set(-5,9,4);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.camera.left=-16;moon.shadow.camera.right=16;moon.shadow.camera.top=14;moon.shadow.camera.bottom=-14;scene.add(moon);
+  const shaft=lightCone(8,2.6,'#8CA9D8',.075);shaft.position.set(-2,7,-10);shaft.rotation.z=.2;scene.add(shaft);
+  const diya=new THREE.PointLight('#FF9A4B',5,5,1.7);diya.position.set(0,1.5,-13.35);scene.add(diya);
+  scene.add(new THREE.HemisphereLight('#18243A','#030506',.35));
+  const N=180,pg=new THREE.BufferGeometry(),pos=new Float32Array(N*3),phase=new Float32Array(N);
+  for(let i=0;i<N;i++){pos[i*3]=((i*73)%190)/10-9.5;pos[i*3+1]=.15+((i*29)%47)/10;pos[i*3+2]=-((i*41)%190)/10;phase[i]=i*.73;}
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));const leaves=new THREE.Points(pg,new THREE.PointsMaterial({color:'#A3AD88',size:.035,transparent:true,opacity:.5}));scene.add(leaves);
+  return {scene,update(t){for(const q of trees){const w=Math.sin(t*1.65+q.phase);q.canopy.rotation.z=w*.055;q.canopy.rotation.x=Math.cos(t*1.2+q.phase)*.035;}const a=pg.attributes.position;for(let i=0;i<N;i++){a.array[i*3]+=.012*Math.sin(t*1.8+phase[i]);a.array[i*3+1]=.15+((phase[i]*.7+t*.65)%4.7);a.array[i*3+2]+=.004*Math.cos(t+phase[i]);if(a.array[i*3]>10)a.array[i*3]=-10;if(a.array[i*3+2]>1)a.array[i*3+2]=-19;}a.needsUpdate=true;diya.intensity=4.4+Math.sin(t*13)*.65;}};
+}

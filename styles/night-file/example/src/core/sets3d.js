@@ -128,9 +128,9 @@ export function darkRoom() {
 
 /** Dense night forest and old stone shrine. Canopy, hanging vines and airborne leaves respond to one wind field. */
 export function forestTemple() {
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#02050A'); scene.fog = new THREE.FogExp2('#07101A',.052);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#02050A'); scene.fog = new THREE.FogExp2('#07101A',.028);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(70,70),std('#101711',.98)); ground.rotation.x=-Math.PI/2; ground.position.y=-.08; ground.receiveShadow=true; scene.add(ground);
-  const stone = std('#34383A',.92,{bumpScale:.08}), darkStone=std('#1B2225',.95), bark=std('#211B18',.98), leafM=std('#17251C',.98);
+  const stone = std('#596166',.86,{bumpScale:.08}), darkStone=std('#303A40',.9), bark=std('#302923',.92), leafM=std('#263B2C',.94);
   const trees=[];
   for(let i=0;i<24;i++){
     const x=((i*37)%17)-8,z=-2-(i%6)*3.1+(i%2)*.8;if(Math.abs(x)<2.5&&z<-5)continue;
@@ -152,10 +152,10 @@ export function forestTemple() {
   const idol=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),std('#171A1A',.75));idol.position.set(0,2.15,-1.48);idol.scale.set(.75,1.4,.65);temple.add(idol);
   const bell=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,.42,20),std('#5B4A2C',.32,{metalness:.72}));bell.position.set(1.55,3.25,-1.3);temple.add(bell);
   scene.add(temple);
-  const moon=new THREE.DirectionalLight('#829BC8',1.25);moon.position.set(-5,9,4);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.camera.left=-16;moon.shadow.camera.right=16;moon.shadow.camera.top=14;moon.shadow.camera.bottom=-14;scene.add(moon);
+  const moon=new THREE.DirectionalLight('#9AB7E8',2.4);moon.position.set(-5,9,-7);moon.target.position.set(0,0,-12);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.camera.left=-16;moon.shadow.camera.right=16;moon.shadow.camera.top=14;moon.shadow.camera.bottom=-14;scene.add(moon,moon.target);
   const shaft=lightCone(8,2.6,'#8CA9D8',.075);shaft.position.set(-2,7,-10);shaft.rotation.z=.2;scene.add(shaft);
-  const diya=new THREE.PointLight('#FF9A4B',5,5,1.7);diya.position.set(0,1.5,-13.35);scene.add(diya);
-  scene.add(new THREE.HemisphereLight('#18243A','#030506',.35));
+  const diya=new THREE.PointLight('#FF9A4B',8,7,1.7);diya.position.set(0,1.0,-9.1);scene.add(diya);\n  const shrineKey=new THREE.SpotLight('#F3C78A',34,13,.78,.72,1.5);shrineKey.position.set(-3.5,6,-7.2);shrineKey.target.position.set(0,1.4,-12);shrineKey.castShadow=true;shrineKey.shadow.mapSize.set(1024,1024);scene.add(shrineKey,shrineKey.target);\n  const coolRim=new THREE.SpotLight('#789ACD',22,12,.82,.7,1.3);coolRim.position.set(3.5,5,-15);coolRim.target.position.set(0,1.2,-10);scene.add(coolRim,coolRim.target);
+  scene.add(new THREE.HemisphereLight('#354B70','#10120F',.72));
   const N=180,pg=new THREE.BufferGeometry(),pos=new Float32Array(N*3),phase=new Float32Array(N);
   for(let i=0;i<N;i++){pos[i*3]=((i*73)%190)/10-9.5;pos[i*3+1]=.15+((i*29)%47)/10;pos[i*3+2]=-((i*41)%190)/10;phase[i]=i*.73;}
   pg.setAttribute('position',new THREE.BufferAttribute(pos,3));const leaves=new THREE.Points(pg,new THREE.PointsMaterial({color:'#A3AD88',size:.035,transparent:true,opacity:.5}));scene.add(leaves);

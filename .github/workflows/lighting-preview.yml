@@ -30,17 +30,6 @@ jobs:
         run: |
           bash scripts/new_video.sh deep-dive lighting-preview --dir "$RUNNER_TEMP"
           python - <<'PY'
-          import json, os
-          from pathlib import Path
-          p = Path(os.environ["RUNNER_TEMP"]) / "lighting-preview/script.json"
-          p.write_text(json.dumps({
-            "title": "Lighting Preview",
-            "voice": "hm_omega", "lang": "hi", "speed": 1.0,
-            "lead": 0.2, "outro": 0.2, "gap": 0.12, "music": "tension",
-            "lines": [{"text": "Aaj hum cinematic lighting test kar rahe hain.", "caps": "CINEMATIC | LIGHTING TEST"}]
-          }, ensure_ascii=False, indent=2), encoding="utf-8")
-          PY
-          python - <<'PY'
           from pathlib import Path
           p = Path(Path(__import__('os').environ["RUNNER_TEMP"]) / "lighting-preview/tools/capture.mjs")
           s = p.read_text()

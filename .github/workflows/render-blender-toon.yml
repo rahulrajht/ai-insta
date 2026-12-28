@@ -1,0 +1,49 @@
+name: Blender Toon Village Render
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex-access-check]
+    paths:
+      - "projects/toon-village/blender/**"
+      - "projects/toon-village/script.json"
+      - ".github/workflows/render-blender-toon.yml"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Blender and media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+          python -m pip install numpy scipy kokoro-onnx
+      - name: Generate Roman Hinglish narration
+        run: |
+          python scripts/voice.py projects/toon-village --voice hm_omega --speed 0.96
+          test -s projects/toon-village/data/narration.wav
+      - name: Build Blender scene and render
+        env:
+          FRAME_DIR: ${{ github.workspace }}/projects/toon-village/blender/frames/
+          BLEND_OUT: ${{ github.workspace }}/projects/toon-village/blender/toon-village.blend
+        run: |
+          mkdir -p "$FRAME_DIR" projects/toon-village/blender/review
+          blender -b -t 2 --python projects/toon-village/blender/build_scene.py
+          ffmpeg -y -framerate 18 -i "$FRAME_DIR/f_%04d.png" -i projects/toon-village/data/narration.wav -map 0:v:0 -map 1:a:0 -vf "scale=540:960:flags=lanczos,format=yuv420p" -t 20 -c:v libx264 -preset veryfast -crf 22 -c:a aac -b:a 160k projects/toon-village/blender/toon-village-blender.mp4
+          ffmpeg -y -i projects/toon-village/blender/toon-village-blender.mp4 -vf "fps=1/2,scale=270:480,tile=2x5" -frames:v 1 projects/toon-village/blender/review/contact-sheet.jpg
+      - name: Upload Blender source and rendered sample
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-toon-village-20s
+          path: |
+            projects/toon-village/blender/toon-village.blend
+            projects/toon-village/blender/toon-village-blender.mp4
+            projects/toon-village/blender/review/contact-sheet.jpg
+          if-no-files-found: warn
+          retention-days: 7

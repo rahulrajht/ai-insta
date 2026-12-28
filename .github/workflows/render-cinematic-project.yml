@@ -1,4 +1,5 @@
 name: Render Cinematic Project (Reusable)
+# One workflow consumes any project folder that follows the shared scene contract.
 
 on:
   workflow_dispatch:

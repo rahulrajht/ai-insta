@@ -28,6 +28,7 @@ on:
       - "projects/**/src/core/**"
       - "projects/**/tools/mix.py"
       - "styles/night-file/example/**"
+      - "projects/toon-village/**"
       - "scripts/validate_scene_project.py"
       - ".github/workflows/render-cinematic-project.yml"
 
@@ -39,8 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      PROJECT_DIR: ${{ inputs.project_dir || 'styles/night-file/example' }}
-      FPS: ${{ inputs.fps || '24' }}
+      PROJECT_DIR: ${{ inputs.project_dir || (github.event_name == 'push' && 'projects/toon-village') || 'styles/night-file/example' }}
+      FPS: ${{ inputs.fps || (github.event_name == 'push' && '18') || '24' }}
       SOFTWARE_GL: "1"
       QS: "&res=0.55&aa=0&shadow=768"
     steps:
@@ -86,7 +87,11 @@ jobs:
           python tools/mix.py .
           node tools/capture.mjs frames review/keyframes "1,4,8,13,18,23,28,33"
           if [ "${{ inputs.draft }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
+            if [ "$PROJECT_DIR" = "projects/toon-village" ]; then
+            node tools/capture.mjs video renders/cinematic.mp4 0 20 --draft
+          else
             node tools/capture.mjs video renders/cinematic.mp4 --draft
+          fi
           else
             node tools/capture.mjs video renders/cinematic.mp4
           fi

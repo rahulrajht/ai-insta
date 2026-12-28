@@ -29,7 +29,7 @@ else:
 
 source = shots_path.read_text(encoding="utf-8")
 mixer = mixer_path.read_text(encoding="utf-8")
-fx_match = re.search(r"FX\s*=\s*dict\((.*?)\n\s*\)", mixer, re.S)
+fx_match = re.search(r"FX\s*=\s*dict\((.*?)\)\s*\nLEVEL", mixer, re.S)
 if not fx_match:
     errors.append("Could not read FX registry from tools/mix.py")
 else:

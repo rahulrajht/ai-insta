@@ -94,12 +94,15 @@ jobs:
           test -s renders/cinematic.mp4
           test -s review/contact-sheet.jpg
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/cinematic.mp4
-      - name: Upload render and QA frames
+      - name: Upload render, QA frames and failure diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cinematic-project-render
+          name: cinematic-project-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ env.PROJECT_DIR }}/renders/cinematic.mp4
+            ${{ env.PROJECT_DIR }}/renders/
             ${{ env.PROJECT_DIR }}/review/
-          if-no-files-found: error
+            ${{ env.PROJECT_DIR }}/data/cues.json
+            ${{ env.PROJECT_DIR }}/data/mix.wav
+          if-no-files-found: warn
           retention-days: 7

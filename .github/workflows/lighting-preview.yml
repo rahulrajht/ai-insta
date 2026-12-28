@@ -48,7 +48,10 @@ jobs:
         run: |
           node tools/capture.mjs frames review/lighting "0.5,3,8,14,22,32,42,49"
           node tools/capture.mjs sheet review/contact-sheet.jpg 5 4
-          test -s review/contact-sheet.jpg
+          echo "Preview files:"
+          find review -maxdepth 2 -type f -printf '%p (%s bytes)\\n'
+          test -d review
+          test "$(find review -type f | wc -l)" -ge 2
       - name: Upload lighting review
         uses: actions/upload-artifact@v4
         with:

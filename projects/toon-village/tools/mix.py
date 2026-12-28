@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Mix Kokoro narration with a quiet procedural village ambience bed."""
+FX = dict()
+LEVEL = {}
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile

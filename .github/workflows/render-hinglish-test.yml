@@ -26,6 +26,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache Kokoro models
+        uses: actions/cache@v4
+        with:
+          path: ~/.faceless-shorts/kokoro
+          key: kokoro-models-v1
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -40,7 +46,7 @@ jobs:
           chrome-version: stable
           install-dependencies: true
 
-      - name: Prepare project
+      - name: Prepare deep-dive project
         run: |
           bash scripts/new_video.sh deep-dive hinglish-test --dir "$RUNNER_TEMP"
 
@@ -55,7 +61,7 @@ jobs:
             "speed": 1.0,
             "lead": 0.35,
             "outro": 1.0,
-            "gap": 0.22,
+            "gap": 0.26,
             "music": "tension",
             "lines": [
               {
@@ -63,40 +69,69 @@ jobs:
                 "caps": "Socho, agar | tum apni *saans | rok *lo?"
               },
               {
-                "text": "Pehle kuch seconds tak sab normal lagta hai.",
-                "caps": "Pehle kuch | *seconds tak | sab *normal"
+                "text": "Pehle 30 seconds tak sab normal lagta hai.",
+                "caps": "Pehle *30 | seconds tak | sab *normal"
+              },
+              {
+                "text": "Tumhare lungs full hote hain, aur blood mein oxygen hoti hai.",
+                "caps": "Lungs hain *full | blood mein | *oxygen"
               },
               {
                 "text": "Lekin dheere dheere blood mein carbon dioxide badhne lagti hai.",
                 "caps": "Blood mein | carbon *dioxide | badhne *lagti hai"
               },
               {
-                "text": "Tumhara brain signal deta hai, ab saans lo!",
-                "caps": "Brain deta hai | *signal | ab saans *lo!"
+                "text": "Aur yehi tumhe saans lene ke liye majboor karti hai.",
+                "caps": "Yehi tumhe | saans lene | karti hai *majboor"
               },
               {
-                "text": "Tumhara diaphragm apne aap contract karne lagta hai.",
-                "caps": "Diaphragm | apne aap | *contract karta hai"
+                "text": "Tumhara diaphragm apne aap twitch karne lagta hai, jaise body saans lena chahti ho.",
+                "caps": "Diaphragm | apne aap | *twitch karne lagta hai"
               },
               {
-                "text": "Heart rate bhi slow ho sakti hai, oxygen save karne ke liye.",
+                "text": "Heart rate bhi slow ho sakti hai, taaki body oxygen save kar sake.",
                 "caps": "Heart rate | ho sakti hai *slow | oxygen *save"
               },
               {
-                "text": "Lekin zyada der tak rokne par tum behosh ho sakte ho.",
-                "caps": "Zyada der | tak rokoge | toh ho sakte ho *behosh"
+                "text": "Zyada der tak saans rokne par brain tumhe behosh kar sakta hai.",
+                "caps": "Zyada der | brain tumhe | kar sakta hai *behosh"
               },
               {
-                "text": "Aur underwater ye dangerous ho sakta hai.",
-                "caps": "Underwater | ye bahut *dangerous | ho sakta hai"
+                "text": "Tum behosh ho sakte ho, aur body apne aap breathing dobara shuru kar sakti hai.",
+                "caps": "Body apne aap | *breathing | dobara shuru"
               },
               {
                 "text": "Isliye underwater breath holding challenge kabhi try mat karna.",
-                "caps": "Isliye kabhi | underwater *challenge | try mat *karna"
+                "caps": "Underwater | breath holding | challenge mat *karna",
+                "gap": 0.2
               }
             ]
           }
           JSON
+
+      - name: Fix visual timing anchors for Hinglish
+        working-directory: ${{ runner.temp }}/hinglish-test
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path("src/shots.js")
+          s = p.read_text(encoding="utf-8")
+
+          old = "Wd('switches', 7)"
+          new = "Wd('behosh', 7)"
+
+          if old in s:
+              s = s.replace(old, new, 1)
+          elif new not in s:
+              raise SystemExit("Could not find the expected visual timing anchor")
+
+          if "Wd('breathing', 8)" not in s:
+              raise SystemExit("Breathing timing anchor is missing")
+
+          p.write_text(s, encoding="utf-8")
+          print("Visual timing anchors updated.")
+          PY
 
       - name: Download Kokoro voice model
         run: |
@@ -104,28 +139,74 @@ jobs:
 
       - name: Generate Hinglish voiceover
         run: |
-          python scripts/voice.py "$RUNNER_TEMP/hinglish-test"
+          python scripts/voice.py "$RUNNER_TEMP/hinglish-test" --voice hm_omega --lang hi
 
       - name: Generate word timings
         run: |
           python scripts/words.py "$RUNNER_TEMP/hinglish-test" --lang hi
+
+      - name: Verify timing files
+        working-directory: ${{ runner.temp }}/hinglish-test
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          script = json.loads(Path("script.json").read_text(encoding="utf-8"))
+          lines = json.loads(Path("data/lines.json").read_text(encoding="utf-8"))
+          words = json.loads(Path("data/words.json").read_text(encoding="utf-8"))
+
+          assert len(script["lines"]) == 10, "Expected 10 script lines"
+          assert len(lines["lines"]) == 10, "Expected 10 generated timing lines"
+          assert words, "Word timings are empty"
+
+          def has_word(word, line):
+              return any(
+                  w["line"] == line and
+                  str(w["w"]).lower().strip(".,!?") == word.lower()
+                  for w in words
+              )
+
+          assert has_word("blood", 2), "Missing blood anchor"
+          assert has_word("behosh", 7), "Missing behosh anchor"
+          assert has_word("breathing", 8), "Missing breathing anchor"
+
+          assert Path("data/narration.wav").is_file()
+          print("Script, voiceover and visual timing anchors verified.")
+          PY
 
       - name: Patch Chrome flags
         working-directory: ${{ runner.temp }}/hinglish-test
         run: |
           python - <<'PY'
           from pathlib import Path
+
           p = Path("tools/capture.mjs")
-          s = p.read_text()
+          s = p.read_text(encoding="utf-8")
+
           old = "'--headless=new', '--remote-debugging-port=0'"
           new = "'--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=0'"
+
           if new not in s:
               if old not in s:
                   raise SystemExit("Chrome arguments not found")
-              p.write_text(s.replace(old, new, 1))
+              s = s.replace(old, new, 1)
+              p.write_text(s, encoding="utf-8")
+
+          print("Chrome flags ready.")
           PY
 
-      - name: Generate sound effects and music
+      - name: Verify visual project
+        working-directory: ${{ runner.temp }}/hinglish-test
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          QS: "&res=0.35&aa=0&shadow=256"
+          FPS: "12"
+        run: |
+          node tools/capture.mjs check
+
+      - name: Generate sound cues
         working-directory: ${{ runner.temp }}/hinglish-test
         env:
           CHROME: ${{ steps.chrome.outputs.chrome-path }}
@@ -134,7 +215,12 @@ jobs:
           FPS: "12"
         run: |
           node tools/capture.mjs cues
+
+      - name: Mix voice music and sound effects
+        working-directory: ${{ runner.temp }}/hinglish-test
+        run: |
           python tools/mix.py .
+          test -s data/mix.wav
 
       - name: Render final MP4
         working-directory: ${{ runner.temp }}/hinglish-test
@@ -148,7 +234,7 @@ jobs:
           test -s renders/hinglish-test.mp4
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/hinglish-test.mp4
 
-      - name: Upload final MP4 and audio
+      - name: Upload MP4 and audio files
         uses: actions/upload-artifact@v4
         with:
           name: hinglish-voice-test

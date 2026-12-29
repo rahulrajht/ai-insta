@@ -1,16 +1,168 @@
 {
   "version": 1,
   "name": "Raja Sher Singh",
-  "canvas": { "width": 1024, "height": 1536 },
+  "canvas": {
+    "width": 1024,
+    "height": 1536
+  },
   "parts": [
-    { "id": "left-leg", "src": "left-leg.png", "group": "leftLeg", "pivot": [320, 1190], "position": [0, 0], "z": 10 },
-    { "id": "right-leg", "src": "right-leg.png", "group": "rightLeg", "pivot": [610, 1190], "position": [0, 0], "z": 11 },
-    { "id": "body", "src": "body.png", "group": "torso", "pivot": [512, 800], "position": [0, 0], "z": 20 },
-    { "id": "left-arm", "src": "left-arm.png", "group": "leftArm", "pivot": [330, 610], "position": [0, 0], "z": 30 },
-    { "id": "right-arm", "src": "right-arm.png", "group": "rightArm", "pivot": [690, 610], "position": [0, 0], "z": 31 },
-    { "id": "head", "src": "head.png", "group": "head", "pivot": [512, 430], "position": [0, 0], "z": 40 },
-    { "id": "eyes-open", "src": "eyes-open.png", "group": "head", "pivot": [512, 430], "position": [0, 0], "z": 50, "visibleWhen": "not-blink" },
-    { "id": "eyes-closed", "src": "eyes-closed.png", "group": "head", "pivot": [512, 430], "position": [0, 0], "z": 51, "visibleWhen": "blink" },
-    { "id": "mouth-neutral", "src": "mouth-neutral.png", "group": "head", "pivot": [512, 430], "position": [0, 0], "z": 52 }
+    {
+      "id": "left-leg",
+      "src": "left-leg.png",
+      "group": "leftLeg",
+      "pivot": [
+        320,
+        1190
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 10
+    },
+    {
+      "id": "right-leg",
+      "src": "right-leg.png",
+      "group": "rightLeg",
+      "pivot": [
+        610,
+        1190
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 11
+    },
+    {
+      "id": "body",
+      "src": "body.png",
+      "group": "torso",
+      "pivot": [
+        512,
+        800
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 20
+    },
+    {
+      "id": "left-arm",
+      "src": "left-arm.png",
+      "group": "leftArm",
+      "pivot": [
+        330,
+        610
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 30
+    },
+    {
+      "id": "right-arm",
+      "src": "right-arm.png",
+      "group": "rightArm",
+      "pivot": [
+        690,
+        610
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 31
+    },
+    {
+      "id": "head",
+      "src": "head.png",
+      "group": "head",
+      "pivot": [
+        512,
+        430
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 40
+    },
+    {
+      "id": "eyes-open",
+      "src": "eyes-open.png",
+      "group": "head",
+      "pivot": [
+        512,
+        430
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 50,
+      "visibleWhen": "not-blink"
+    },
+    {
+      "id": "eyes-closed",
+      "src": "eyes-closed.png",
+      "group": "head",
+      "pivot": [
+        512,
+        430
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 51,
+      "visibleWhen": "blink"
+    },
+    {
+      "id": "mouth-neutral",
+      "src": "mouth-neutral.png",
+      "group": "head",
+      "pivot": [
+        512,
+        430
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 52
+    },
+    {
+      "id": "mouth-talk-1",
+      "src": "mouth-talk-1.png",
+      "group": "head",
+      "pivot": [
+        512,
+        430
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 53,
+      "visibleWhen": "talk-a"
+    },
+    {
+      "id": "mouth-talk-2",
+      "src": "mouth-talk-2.png",
+      "group": "head",
+      "pivot": [
+        512,
+        430
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "z": 54,
+      "visibleWhen": "talk-b"
+    }
   ]
 }

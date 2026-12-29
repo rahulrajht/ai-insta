@@ -1,0 +1,26 @@
+{
+  "deep-dive": {
+    "label": "Deep Dive 3D",
+    "art_direction": "Premium cinematic stylized 3D realism, physically based materials, sculpted forms, believable anatomy, rich environmental detail, dramatic volumetric lighting, controlled depth of field, deliberate cinematic camera framing, polished high-end documentary visualization."
+  },
+  "night-file": {
+    "label": "Night File 3D",
+    "art_direction": "Premium cinematic 3D mystery-thriller look, deep controlled shadows, motivated practical lights, cool midnight ambience with restrained warm highlights, volumetric haze, realistic wet surfaces, layered depth, suspenseful negative space, filmic contrast."
+  },
+  "inside-out": {
+    "label": "Inside Out",
+    "art_direction": "Clean premium 2D explainer illustration, crisp silhouettes, precise shape language, restrained palette, clear visual hierarchy, smooth graphic lighting, layered cutaway compositions, readable negative space, polished editorial motion-graphics aesthetic."
+  },
+  "stick-story": {
+    "label": "Stick Story",
+    "art_direction": "Expressive minimalist character animation, clean bold silhouettes, readable poses and gestures, simple dimensional environments, strong staging, consistent line weight, clear step-by-step visual storytelling, polished graphic composition."
+  },
+  "paper-atlas": {
+    "label": "Paper Atlas",
+    "art_direction": "Premium historical cut-paper illustration, layered parchment and handmade paper textures, dimensional paper silhouettes, engraved map details, restrained ink and pigment palette, tactile shadows, elegant editorial composition."
+  },
+  "tall-tale": {
+    "label": "Tall Tale 3D",
+    "art_direction": "Playful high-quality hybrid 2D character artwork in a richly rendered 3D world, expressive cartoon faces, clean ink outlines, sunny cinematic lighting, detailed small-town environments, strong depth separation, energetic camera staging."
+  }
+}

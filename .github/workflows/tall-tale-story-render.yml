@@ -1,43 +1,94 @@
-name: Tall Tale Story Asset Browser Render
+name: Render real story video with FLUX
 
 on:
-  push:
-    branches:
-      - feature/cloudflare-flux-image-engine
-    paths:
-      - "styles/tall-tale/example/**"
-      - ".github/workflows/tall-tale-story-render.yml"
   workflow_dispatch:
+    inputs:
+      story_file:
+        description: "Story JSON path in the repository"
+        required: true
+        default: "examples/story-horror.json"
+        type: string
+      max_images:
+        description: "Maximum new FLUX images (1-10)"
+        required: true
+        default: "10"
+        type: string
 
 permissions:
   contents: read
 
 jobs:
-  browser-render:
+  render-real-story:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Checkout feature branch
+      - name: Check out selected branch
         uses: actions/checkout@v4
         with:
-          ref: feature/cloudflare-flux-image-engine
+          ref: ${{ github.ref_name }}
+
+      - name: Validate Cloudflare credentials
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID repository secret"; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret"; exit 1; }
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: "24"
 
-      - name: Set up Python and fixture image support
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install image fixture dependency and FFmpeg
+      - name: Install FFmpeg
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install pillow
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+
+      - name: Prepare story image jobs
+        env:
+          STORY_FILE: ${{ inputs.story_file }}
+        run: |
+          test -f "$STORY_FILE" || { echo "::error::Story file not found: $STORY_FILE"; exit 1; }
+          python -m json.tool "$STORY_FILE" >/dev/null
+          python scripts/story_to_assets.py --input "$STORY_FILE" --out build/story-assets
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("build/story-assets/image-jobs.json").read_text())
+          print("Story:", manifest["story"]["title"])
+          print("Visual style:", manifest["story"]["visual_style"])
+          print("Required images:", len(manifest["jobs"]))
+          for job in manifest["jobs"]:
+              print("-", job["id"], "(", job["asset_type"], ")")
+          PY
+
+      - name: Generate actual images with Cloudflare FLUX
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MAX_IMAGES: ${{ inputs.max_images }}
+        run: |
+          python scripts/generate_images.py --input build/story-assets/image-jobs.json --out assets --max-images "$MAX_IMAGES"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("build/story-assets/image-jobs.json").read_text())
+          missing = [j["output_path"] for j in manifest["jobs"] if not (Path("assets") / j["output_path"]).is_file()]
+          if missing:
+              raise SystemExit("Refusing to render: generated image(s) missing: " + ", ".join(missing))
+          print(f"Verified {len(manifest['jobs'])} real image files.")
+          PY
+
+      - name: Attach generated scene plates to Tall Tale
+        run: |
+          python scripts/attach_story_assets.py --manifest build/story-assets/image-jobs.json --assets-root assets --project styles/tall-tale/example
+          python -m json.tool styles/tall-tale/example/data/story-assets.json >/dev/null
 
       - name: Install Chrome
         id: chrome
@@ -46,47 +97,7 @@ jobs:
           chrome-version: stable
           install-dependencies: true
 
-      - name: Create deterministic generated-scene fixture
-        working-directory: styles/tall-tale/example
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from PIL import Image, ImageDraw
-
-          root = Path(".")
-          image_path = root / "assets/story/scene-smoke.jpg"
-          image_path.parent.mkdir(parents=True, exist_ok=True)
-          image = Image.new("RGB", (720, 1280))
-          pixels = image.load()
-          for y in range(image.height):
-              for x in range(image.width):
-                  glow = max(0, 1 - (((x - 360) / 520) ** 2 + ((y - 420) / 720) ** 2) ** 0.5)
-                  pixels[x, y] = (int(18 + 65 * glow), int(24 + 75 * glow), int(42 + 110 * glow))
-          draw = ImageDraw.Draw(image)
-          draw.ellipse((230, 250, 490, 510), fill=(235, 190, 120))
-          draw.rectangle((260, 480, 460, 1040), fill=(48, 68, 96))
-          image.save(image_path, quality=88)
-
-          manifest = {
-              "version": 1,
-              "story": {"id": "ci-smoke", "title": "Generated plate render smoke test"},
-              "assets": [{
-                  "id": "scene-smoke",
-                  "asset_type": "scene",
-                  "project_path": "assets/story/scene-smoke.jpg",
-                  "status": "fixture"
-              }],
-              "shot_map": {}
-          }
-          data = root / "data/story-assets.json"
-          data.parent.mkdir(parents=True, exist_ok=True)
-          data.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-          print(f"Created {image_path} and {data}")
-          PY
-          python -m json.tool data/story-assets.json >/dev/null
-
-      - name: Verify generated assets load and render in Chrome
+      - name: Verify real story assets load in Chrome
         working-directory: styles/tall-tale/example
         env:
           CHROME: ${{ steps.chrome.outputs.chrome-path }}
@@ -97,7 +108,7 @@ jobs:
         run: |
           node tools/capture.mjs check
 
-      - name: Render MP4 using generated scene plates
+      - name: Render MP4 from generated story images
         working-directory: styles/tall-tale/example
         env:
           CHROME: ${{ steps.chrome.outputs.chrome-path }}
@@ -106,14 +117,19 @@ jobs:
           QS: "&res=0.35&aa=0&shadow=256"
           FPS: "12"
         run: |
-          node tools/capture.mjs video renders/story-assets-smoke.mp4 --draft
-          test -s renders/story-assets-smoke.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -show_entries format=duration,size -of default=noprint_wrappers=1 renders/story-assets-smoke.mp4
+          node tools/capture.mjs video renders/real-story-${{ github.run_number }}.mp4 --draft
+          VIDEO="renders/real-story-${{ github.run_number }}.mp4"
+          test -s "$VIDEO"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -show_entries format=duration,size -of default=noprint_wrappers=1 "$VIDEO"
 
-      - name: Upload browser-rendered MP4
+      - name: Upload real story video and source assets
         uses: actions/upload-artifact@v4
         with:
-          name: tall-tale-story-assets-smoke
-          path: styles/tall-tale/example/renders/story-assets-smoke.mp4
+          name: real-story-video-${{ github.run_number }}
+          path: |
+            styles/tall-tale/example/renders/real-story-${{ github.run_number }}.mp4
+            styles/tall-tale/example/data/story-assets.json
+            assets/universes/
+            assets/stories/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14

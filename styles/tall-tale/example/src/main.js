@@ -2,11 +2,11 @@
 // the shot renders its 3D frame into the hidden WebGL canvas, which is copied onto the 2D canvas, then the 2D layer
 // (labels, counters) and the captions go on top. window.OP is the API tools/capture.mjs drives.
 import { W, H, setCtx, ctx, clamp } from './core/lib.js';
-import { T, loadTiming } from './core/timing.js';
+import { T, L, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { makeEngine, RES, AA } from './core/engine.js';
 import { buildShots } from './shots.js';
-import { loadStoryAssets, drawStoryPlate } from './story-assets.js';
+import { loadStoryAssets, buildStoryPlateShots, drawStoryPlate } from './story-assets.js';
 
 const cv = document.getElementById('cv'), GL = document.getElementById('gl');
 setCtx(cv.getContext('2d'));
@@ -20,7 +20,7 @@ function draw(t) {
   const blit = () => ctx.drawImage(GL, 0, 0, W, H);
   ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
   // Explicitly mapped generated story plates replace the 3D frame; captions stay on top.
-  drawStoryPlate(ctx, OP.storyAssets, sh.id, W, H);
+  drawStoryPlate(ctx, OP.storyAssets, sh.id, W, H, d > 0 ? lt / d : 0);
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.4));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
@@ -36,7 +36,7 @@ function draw(t) {
     buildCaptions(script);
     GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
-    const { shots, cues } = buildShots(E);
+    const storyPlateShots = buildStoryPlateShots(OP.storyAssets, script, L);\n    const { shots, cues } = storyPlateShots || buildShots(E);
     shots.sort((a, b) => a.at - b.at);
     OP._shots = shots; OP.script = script;
     OP.duration = () => T.dur;

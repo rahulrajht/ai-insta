@@ -16,10 +16,11 @@ from pathlib import Path
 ENDPOINT = "https://image.pollinations.ai/prompt/{}"
 
 SCENES = [
-    ("village", "Vertical 9:16 richly detailed Indian village storybook background, Bengal-inspired rural village street, warm golden-hour sunlight, hand-painted professional animation concept art, layered depth, clay-tile houses, banyan tree, textured earth, beautiful foliage, cinematic composition, no people, no text, no logos"),
-    ("market", "Vertical 9:16 richly detailed Indian village bazaar storybook background, colorful fabric awnings, wooden stalls, brass vessels, old tiled houses, warm late-afternoon cinematic sunlight, polished hand-painted animation film concept art, detailed textures and depth, no people, no text, no logos"),
-    ("forest", "Vertical 9:16 richly detailed Indian forest storybook background, ancient banyan trees, dense layered foliage, winding earthy path, shafts of golden sunlight, atmospheric depth, polished hand-painted animation film concept art, no people, no text, no logos"),
-    ("raja-sher-singh", "Full body original Indian folk hero character for a premium storybook animation, friendly confident middle-aged village king, expressive face, large readable eyes, thick neat moustache, saffron terracotta kurta with cream trim, mustard gold traditional turban with jewel, dark churidar trousers, brown mojari shoes, detailed fabric folds, polished hand-painted 2D animation concept art, complete silhouette visible, centered standing neutral pose, isolated on perfectly flat vivid magenta #ff00ff background, no shadow on background, no text, no watermark"),
+    ("S01", "Vertical 9:16 complete cinematic Indian storybook illustration, a dignified friendly middle-aged Indian village king Raja Sher Singh in saffron kurta and mustard turban standing beside his old bicycle in a beautiful Bengal-inspired village lane, clay-tile houses, banyan tree, warm golden morning light, expressive readable face, detailed hand-painted 2D animation film art, rich layered composition, character integrated naturally into the environment, no border, no frame, no text"),
+    ("S02", "Vertical 9:16 complete cinematic Indian storybook illustration, same Raja Sher Singh in saffron kurta and mustard turban searching for his missing bicycle in a lively Indian village bazaar, surprised expressive face, colorful fabric awnings, wooden stalls, brass vessels, villagers in background, warm late afternoon light, detailed polished hand-painted 2D animation film art, character integrated naturally into environment, no border, no frame, no text"),
+    ("S03", "Vertical 9:16 complete cinematic Indian storybook illustration, same Raja Sher Singh in saffron kurta and mustard turban listening carefully beside a mysterious dense Indian forest path, one hand raised near ear, curious expressive face, ancient banyan roots, layered foliage, golden sunbeams, atmospheric depth, polished hand-painted 2D animation film art, character naturally integrated into environment, no border, no frame, no text"),
+    ("S04", "Vertical 9:16 complete cinematic Indian storybook illustration, same Raja Sher Singh reacting in astonishment as an old bicycle mysteriously rolls toward him along a forest path, dynamic composition, expressive acting, banyan trees and shafts of golden light, detailed polished hand-painted 2D animation film art, clear bicycle silhouette, character and bicycle integrated into environment, no border, no frame, no text"),
+    ("S05", "Vertical 9:16 complete cinematic Indian storybook illustration, same Raja Sher Singh in saffron kurta and mustard turban standing in a village lane looking back with a playful mysterious expression, a small unknown silhouette seated on his bicycle in the distant background, beautiful Indian village, warm sunset, detailed polished hand-painted 2D animation film art, character integrated naturally into environment, no border, no frame, no text"),
 ]
 
 def fetch(name, prompt, out_dir, width, height, timeout):
@@ -68,7 +69,7 @@ def main():
     p.add_argument("--width", type=int, default=432)
     p.add_argument("--height", type=int, default=768)
     p.add_argument("--timeout", type=int, default=240)
-    p.add_argument("--max-images", type=int, default=4)
+    p.add_argument("--max-images", type=int, default=5)
     p.add_argument("--wait-seconds", type=int, default=50)
     args = p.parse_args()
     if not 1 <= args.max_images <= len(SCENES):
@@ -82,15 +83,11 @@ def main():
             print(f"Waiting {args.wait_seconds}s for anonymous free endpoint limit...", flush=True)
             time.sleep(args.wait_seconds)
         raw = fetch(name, prompt, out, args.width, args.height, args.timeout)
-        if name == "raja-sher-singh":
-            png = out / "raja-sher-singh.png"
-            key_magenta(raw, png)
-            if raw != png:
-                raw.unlink()
     manifest = {
         "provider": "Pollinations classic anonymous route",
         "limitations": ["Sana model", "one image per 45 seconds per IP", "768x768-area cap", "visible provider wordmark on generated plates"],
-        "assets": [name for name, _ in SCENES[:args.max_images]]
+        "assets": [name for name, _ in SCENES[:args.max_images]],
+        "mode": "full-scene composite plates; no chroma-key character overlay",
     }
     (out / "generation-report.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 

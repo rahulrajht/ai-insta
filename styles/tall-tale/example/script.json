@@ -1,11 +1,11 @@
 {
   "title": "The Girl Who Was Mailed To Grandma",
-  "voice": "am_michael",
-  "speed": 1.05,
+  "voice": "hm_omega",
+  "speed": 1,
   "lead": 0.3,
   "outro": 1.2,
-  "gap": 0.18,
-  "music": "bounce",
+  "gap": 0.22,
+  "music": "bed",
   "sources": [
     "History.com, 'When Americans Mailed Their Children' (parcel post began January 1, 1913; in February 1914 May Pierstorff, nearly six, was mailed 73 miles from Grangeville to her grandparents in Lewiston, Idaho, for 53 cents in stamps attached to her coat; a relative who was a postal worker took her on a Railway Mail train; the Postmaster General then banned accepting people as mail)",
     "Wikipedia, 'Charlotte May Pierstorff' (48.5 pounds; rode in the mail car with Leonard Mochel, her mother's cousin, a railway postal clerk, who delivered her to her grandmother; the case led to rules against mailing people; day-old poultry stayed mailable)",
@@ -13,25 +13,60 @@
     "Parcel post weight limit was raised to 50 pounds for the first and second zones on January 1, 1914"
   ],
   "lines": [
-    { "text": "In 1914, a couple in Idaho mailed their five year old daughter", "caps": "In 1914, | a couple | in Idaho | mailed | their | five year old | daughter" },
-    { "text": "to her grandma's house." },
-    { "text": "With the stamps stuck right on her coat." },
-    { "text": "See, the post office had just started delivering packages," },
-    { "text": "and May's parents wanted her to visit grandma," },
-    { "text": "seventy-three miles away.", "caps": "73 miles | away." },
-    { "text": "But a train ticket wasn't cheap." },
-    { "text": "So her dad walked her into the post office" },
-    { "text": "and asked how much it costs to mail a kid." },
-    { "text": "The clerk checked the rules," },
-    { "text": "and nothing said he couldn't." },
-    { "text": "May weighed forty-eight and a half pounds,", "caps": "May | weighed | 48 and a half | pounds," },
-    { "text": "just under the fifty pound limit.", "caps": "just | under | the 50 pound | limit." },
-    { "text": "So on went fifty-three cents in stamps,", "caps": "So on | went | 53 cents | in stamps," },
-    { "text": "and she rode the train in the mail car," },
-    { "text": "with her mom's cousin, who happened to be the mail clerk." },
-    { "text": "He walked her right up to grandma's front door." },
-    { "text": "Soon after, the post office banned mailing people." },
-    { "text": "Which is why today, you can still mail baby chicks," },
-    { "text": "but not your little sister.", "gap": 0.3 }
-  ]
+    {
+      "text": "Zara socho, saal tha unnis sau chaudah."
+    },
+    {
+      "text": "Idaho, America mein ek family apni beti May ko grandma se milwana chahti thi."
+    },
+    {
+      "text": "Lekin train ka ticket kaafi mehenga tha."
+    },
+    {
+      "text": "Tab uske parents ne ek ajeeb idea socha."
+    },
+    {
+      "text": "Unhone paanch saal ki May ko post office se parcel ki tarah bhej diya."
+    },
+    {
+      "text": "Haan, ek bachchi ko mail se bhejna!"
+    },
+    {
+      "text": "Us waqt parcel post service nayi nayi shuru hui thi."
+    },
+    {
+      "text": "Aur rules mein aisa karne par seedha ban nahi tha."
+    },
+    {
+      "text": "Clerk ne May ka weight check kiya."
+    },
+    {
+      "text": "Woh thi forty-eight point five pounds, fifty-pound limit se thodi kam."
+    },
+    {
+      "text": "Uske coat par fifty-three cents ke stamps lagaye gaye."
+    },
+    {
+      "text": "Phir May ko railway mail car mein bithaya gaya."
+    },
+    {
+      "text": "Saath mein ek postal clerk tha, jo uska relative bhi tha."
+    },
+    {
+      "text": "Train ne lagbhag tihattar miles ka safar tay kiya."
+    },
+    {
+      "text": "Aur May safely apni grandma ke ghar pahunch gayi."
+    },
+    {
+      "text": "Is incident ke baad logon ko mail karna ban kar diya gaya."
+    },
+    {
+      "text": "Lekin ek surprising baat aaj bhi hai."
+    },
+    {
+      "text": "Baby chicks ko aaj bhi post se bhej sakte ho, par apni chhoti behen ko nahi!"
+    }
+  ],
+  "lang": "hi"
 }

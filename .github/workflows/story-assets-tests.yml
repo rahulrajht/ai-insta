@@ -9,6 +9,7 @@ on:
       - "schemas/**"
       - "examples/story-*.json"
       - "tests/**"
+      - "styles/tall-tale/example/src/**"
       - ".github/workflows/story-assets-tests.yml"
   pull_request:
     paths:
@@ -36,6 +37,10 @@ jobs:
         run: python -m py_compile scripts/story_to_assets.py scripts/generate_images.py scripts/attach_story_assets.py tests/test_story_to_assets.py tests/test_attach_story_assets.py
       - name: Run generic genre and universe tests
         run: python -m unittest discover -s tests -v
+      - name: Check Tall Tale renderer JavaScript syntax
+        run: |
+          node --input-type=module --check < styles/tall-tale/example/src/story-assets.js
+          node --input-type=module --check < styles/tall-tale/example/src/main.js
       - name: Validate example JSON
         run: |
           python -m json.tool examples/story-horror.json >/dev/null

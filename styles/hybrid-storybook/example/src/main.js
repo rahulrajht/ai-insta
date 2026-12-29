@@ -14,8 +14,8 @@ function stroke(points,color,width=8){ctx.beginPath();ctx.moveTo(...points[0]);f
 function cloud(x,y,s,a=1){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff4dc';blob(x,y,90*s,34*s,'#fff4dc',Math.round(x));blob(x-55*s,y+8*s,52*s,27*s,'#fff4dc',2);blob(x+45*s,y+4*s,62*s,32*s,'#fff4dc',3);ctx.restore();}
 function tree(x,y,s,phase=0){ctx.save();ctx.translate(x,y);ctx.scale(s,s);stroke([[0,0],[4,-180],[18,-320]],'#72503b',34);stroke([[4,-190],[-75,-270],[-110,-340]],'#72503b',22);stroke([[10,-230],[95,-300],[130,-375]],'#72503b',20);for(let i=0;i<9;i++){const a=i*2.4+phase*.08;blob(Math.cos(a)*80, -310+Math.sin(a)*72,72,85,['#557b50','#6f955b','#8aa96a'][i%3],i+4)}ctx.restore();}
 function house(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);path([[-160,0],[-160,-220],[0,-350],[165,-220],[165,0]],'#e9b77b','#654638',12);ctx.fillStyle='#bd694c';ctx.beginPath();ctx.moveTo(-190,-210);ctx.lineTo(0,-410);ctx.lineTo(195,-210);ctx.closePath();ctx.fill();ctx.strokeStyle='#654638';ctx.lineWidth=15;ctx.stroke();ctx.fillStyle='#6c4939';ctx.fillRect(-38,-130,76,130);ctx.fillStyle='#b9d4cb';ctx.fillRect(75,-180,48,55);ctx.restore();}
-function background(place,t){
- const plate=sceneImages[place];
+function background(place,t,sceneId){
+ const plate=sceneImages[sceneId];
  if(plate){ctx.save();const z=1.025+Math.sin(t*.12)*.006;ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);ctx.drawImage(plate,0,0,W,H);ctx.restore();return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,place==='forest'?'#a8c7b0':'#b9d8d1');g.addColorStop(.52,'#f0d7a8');g.addColorStop(1,'#d5a875');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  // distant hills
@@ -82,22 +82,20 @@ function draw(t){
  // gentle 2D camera move with parallax offsets
  const pan=scene.camera==='pan'?p*85:scene.camera==='pull'?-p*38:p*28,zoom=scene.camera==='reveal'?1+p*.035:1+p*.018;
  ctx.save();ctx.translate(540,960);ctx.scale(zoom,zoom);ctx.translate(-540+pan,-960);
- background(scene.place,t);
+ const hasCompositePlate=background(scene.place,t,scene.id);
  if(scene.action==='reveal'){// mysterious bicycle silhouette behind hero
    ctx.save();ctx.translate(770,1350);ctx.strokeStyle='#49382f';ctx.lineWidth=17;ctx.beginPath();ctx.arc(-70,0,68,0,Math.PI*2);ctx.arc(90,0,68,0,Math.PI*2);ctx.stroke();stroke([[-70,0],[0,-105],[90,0],[-5,0],[0,-105],[35,-115]],'#49382f',16);ctx.restore();
  }
- if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':(scene.action==='surprise'||scene.action==='shock')?'surprised':scene.action==='wink'?'wave':scene.action==='talk'?'talk':scene.action==='intro'?'walk':'idle'}); else if(!drawCharacterSprite(t,scene.action)) missingArtwork();
+ if(!hasCompositePlate){if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':(scene.action==='surprise'||scene.action==='shock')?'surprised':scene.action==='wink'?'wave':scene.action==='talk'?'talk':scene.action==='intro'?'walk':'idle'}); else if(!drawCharacterSprite(t,scene.action)) missingArtwork();}
  ctx.restore();
  const fadeIn=ease(local/.35),fadeOut=ease((dur-local)/.3);ctx.globalAlpha=Math.min(fadeIn,fadeOut);caption(scene.caption,t);ctx.globalAlpha=1;
 }
 (async()=>{try{film=await(await fetch('script.json',{cache:'no-store'})).json();
  const loadOptional=src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src;});
- const [village,market,forest,sprite]=await Promise.all([
-  loadOptional('assets/scenes/village.jpg'),loadOptional('assets/scenes/market.jpg'),
-  loadOptional('assets/scenes/forest.jpg'),loadOptional('assets/scenes/raja-sher-singh.png')
- ]);
- sceneImages={village,market,forest};characterSprite=sprite;
+ const ids=['S01','S02','S03','S04','S05'];
+ const plates=await Promise.all(ids.map(id=>loadOptional('assets/scenes/'+id+'.jpg')));
+ sceneImages=Object.fromEntries(ids.map((id,i)=>[id,plates[i]]));characterSprite=null;
  try{characterRig=await loadCharacterRig()}catch(e){rigLoadError=String(e.message||e);console.warn(rigLoadError)}
- OP.generatedBackgrounds=Object.values(sceneImages).filter(Boolean).length;OP.characterSpriteReady=!!characterSprite;OP.duration=()=>film.duration;OP.draw=draw;OP.frame=(t,q=.92)=>{draw(t);return cv.toDataURL('image/jpeg',q)};OP.shots=()=>film.scenes.map(s=>({id:s.id,at:s.start,end:s.end,note:s.caption}));OP.captions=()=>film.scenes.map(s=>({s:s.start,e:s.end,text:s.caption}));OP.cues=()=>[];OP.characterRigReady=!!characterRig;OP.characterRigError=rigLoadError;OP.ready=true;
+ OP.generatedBackgrounds=Object.values(sceneImages).filter(Boolean).length;OP.characterSpriteReady=false;OP.duration=()=>film.duration;OP.draw=draw;OP.frame=(t,q=.92)=>{draw(t);return cv.toDataURL('image/jpeg',q)};OP.shots=()=>film.scenes.map(s=>({id:s.id,at:s.start,end:s.end,note:s.caption}));OP.captions=()=>film.scenes.map(s=>({s:s.start,e:s.end,text:s.caption}));OP.cues=()=>[];OP.characterRigReady=!!characterRig;OP.characterRigError=rigLoadError;OP.ready=true;
 const q=new URLSearchParams(location.search);if(!q.has('capture')){let start=null;const btn=document.getElementById('play');btn.hidden=false;btn.onclick=()=>{btn.hidden=true;start=performance.now()};const loop=now=>{const t=start===null?0:(now-start)/1000;draw(t);if(t>film.duration){start=null;btn.hidden=false}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }catch(e){OP.bootError=String(e.stack||e);console.error(e)}})();

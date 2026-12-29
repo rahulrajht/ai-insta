@@ -42,7 +42,7 @@ export function drawCharacterRig(ctx,rig,{x,y,scale=1,time=0,action='idle'}={}){
   ctx.save();ctx.translate((part.position?.[0]||0)+m.x,(part.position?.[1]||0)+m.y);
   if(part.group==='head'||part.group?.includes('Arm')||part.group?.includes('Leg')) ctx.translate(part.pivot[0],part.pivot[1]);
   ctx.rotate(rot);ctx.translate(-part.pivot[0],-part.pivot[1]);
-  if(part.visibleWhen!=='blink'||blink)ctx.drawImage(part.image,0,0);
+  const show=part.visibleWhen==='blink'?blink:part.visibleWhen==='not-blink'?!blink:true;if(show)ctx.drawImage(part.image,0,0);
   ctx.restore();
  }
  ctx.restore();

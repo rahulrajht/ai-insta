@@ -70,9 +70,18 @@ function character(t,action,x=540,y=1330,scale=1){
 function caption(text,t){ctx.save();ctx.font='800 61px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const y=1630;ctx.lineWidth=15;ctx.lineJoin='round';ctx.strokeStyle='rgba(56,43,34,.82)';ctx.strokeText(text,540,y);ctx.fillStyle='#fff4db';ctx.fillText(text,540,y);ctx.restore();}
 function drawCharacterSprite(t,action){
  if(!characterSprite)return false;
- const bob=Math.sin(t*4)*7, turn=Math.sin(t*1.15)*.025;
- ctx.save();ctx.translate(540,1470+bob);ctx.rotate(turn);
- const w=540,h=960;ctx.drawImage(characterSprite,-w/2,-h,w,h);ctx.restore();
+ // One shared character asset is reused in every scene. Motion is deliberately
+ // subtle so the cut-out reads as a character, not a floating sticker.
+ const walk=action==='intro'?Math.sin(t*7):0;
+ const listen=action==='listen'?Math.sin(t*2.4)*.35:0;
+ const surprise=action==='surprise'||action==='shock';
+ const bob=Math.sin(t*(action==='intro'?7:3.2))*(action==='intro'?13:5);
+ const turn=Math.sin(t*1.15)*.018+(surprise?-.035:listen*.025);
+ const sway=action==='intro'?walk*12:action==='listen'?Math.sin(t*2.4)*4:0;
+ const squash=1+Math.sin(t*(action==='intro'?14:3.2))*(action==='intro'?.012:.004);
+ ctx.save();ctx.translate(540+sway,1490+bob);ctx.rotate(turn);ctx.scale(1/squash,squash);
+ const w=650,h=1156;ctx.drawImage(characterSprite,-w/2,-h,w,h);
+ ctx.restore();
  return true;
 }
 function missingArtwork(){ctx.save();ctx.fillStyle='rgba(35,29,27,.82)';ctx.fillRect(70,650,940,430);ctx.textAlign='center';ctx.fillStyle='#fff4dc';ctx.font='700 48px system-ui';ctx.fillText('CHARACTER ARTWORK REQUIRED',540,820);ctx.font='28px system-ui';ctx.fillText('Add registered transparent PNG layers to assets/characters/',540,885);ctx.fillText('See assets/characters/raja-sher-singh/README.md',540,935);ctx.restore();}
@@ -82,11 +91,11 @@ function draw(t){
  // gentle 2D camera move with parallax offsets
  const pan=scene.camera==='pan'?p*85:scene.camera==='pull'?-p*38:p*28,zoom=scene.camera==='reveal'?1+p*.035:1+p*.018;
  ctx.save();ctx.translate(540,960);ctx.scale(zoom,zoom);ctx.translate(-540+pan,-960);
- const hasCompositePlate=background(scene.place,t,scene.id);
+ background(scene.place,t,scene.id);
  if(scene.action==='reveal'){// mysterious bicycle silhouette behind hero
    ctx.save();ctx.translate(770,1350);ctx.strokeStyle='#49382f';ctx.lineWidth=17;ctx.beginPath();ctx.arc(-70,0,68,0,Math.PI*2);ctx.arc(90,0,68,0,Math.PI*2);ctx.stroke();stroke([[-70,0],[0,-105],[90,0],[-5,0],[0,-105],[35,-115]],'#49382f',16);ctx.restore();
  }
- if(!hasCompositePlate){if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':(scene.action==='surprise'||scene.action==='shock')?'surprised':scene.action==='wink'?'wave':scene.action==='talk'?'talk':scene.action==='intro'?'walk':'idle'}); else if(!drawCharacterSprite(t,scene.action)) missingArtwork();}
+ if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':(scene.action==='surprise'||scene.action==='shock')?'surprised':scene.action==='wink'?'wave':scene.action==='talk'?'talk':scene.action==='intro'?'walk':'idle'}); else if(!drawCharacterSprite(t,scene.action)) character(t,scene.action);
  ctx.restore();
  const fadeIn=ease(local/.35),fadeOut=ease((dur-local)/.3);ctx.globalAlpha=Math.min(fadeIn,fadeOut);caption(scene.caption,t);ctx.globalAlpha=1;
 }
@@ -94,8 +103,9 @@ function draw(t){
  const loadOptional=src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src;});
  const ids=['S01','S02','S03','S04','S05'];
  const plates=await Promise.all(ids.map(id=>loadOptional('assets/scenes/'+id+'.jpg')));
- sceneImages=Object.fromEntries(ids.map((id,i)=>[id,plates[i]]));characterSprite=null;
+ sceneImages=Object.fromEntries(ids.map((id,i)=>[id,plates[i]]));
+ characterSprite=await loadOptional('assets/characters/raja-sher-singh.png');
  try{characterRig=await loadCharacterRig()}catch(e){rigLoadError=String(e.message||e);console.warn(rigLoadError)}
- OP.generatedBackgrounds=Object.values(sceneImages).filter(Boolean).length;OP.characterSpriteReady=false;OP.duration=()=>film.duration;OP.draw=draw;OP.frame=(t,q=.92)=>{draw(t);return cv.toDataURL('image/jpeg',q)};OP.shots=()=>film.scenes.map(s=>({id:s.id,at:s.start,end:s.end,note:s.caption}));OP.captions=()=>film.scenes.map(s=>({s:s.start,e:s.end,text:s.caption}));OP.cues=()=>[];OP.characterRigReady=!!characterRig;OP.characterRigError=rigLoadError;OP.ready=true;
+ OP.generatedBackgrounds=Object.values(sceneImages).filter(Boolean).length;OP.characterSpriteReady=!!characterSprite;OP.duration=()=>film.duration;OP.draw=draw;OP.frame=(t,q=.92)=>{draw(t);return cv.toDataURL('image/jpeg',q)};OP.shots=()=>film.scenes.map(s=>({id:s.id,at:s.start,end:s.end,note:s.caption}));OP.captions=()=>film.scenes.map(s=>({s:s.start,e:s.end,text:s.caption}));OP.cues=()=>[];OP.characterRigReady=!!characterRig;OP.characterRigError=rigLoadError;OP.ready=true;
 const q=new URLSearchParams(location.search);if(!q.has('capture')){let start=null;const btn=document.getElementById('play');btn.hidden=false;btn.onclick=()=>{btn.hidden=true;start=performance.now()};const loop=now=>{const t=start===null?0:(now-start)/1000;draw(t);if(t>film.duration){start=null;btn.hidden=false}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }catch(e){OP.bootError=String(e.stack||e);console.error(e)}})();

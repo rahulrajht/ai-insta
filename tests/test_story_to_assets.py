@@ -41,5 +41,5 @@ class StoryManifestTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
 
 
-if __ __name__ == "__main__":
+if __name__ == "__main__":
     unittest.main()

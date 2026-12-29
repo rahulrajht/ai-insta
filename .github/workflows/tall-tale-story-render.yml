@@ -1,6 +1,14 @@
 name: Render real story video with FLUX
 
 on:
+  push:
+    branches:
+      - feature/cloudflare-flux-image-engine
+    paths:
+      - '.github/workflows/tall-tale-story-render.yml'
+      - 'examples/story-mailed-girl.json'
+      - 'scripts/**'
+      - 'styles/tall-tale/example/**'
   workflow_dispatch:
     inputs:
       story_file:
@@ -54,7 +62,7 @@ jobs:
 
       - name: Prepare story image jobs
         env:
-          STORY_FILE: ${{ inputs.story_file }}
+          STORY_FILE: ${{ github.event.inputs.story_file || 'examples/story-mailed-girl.json' }}
         run: |
           test -f "$STORY_FILE" || { echo "::error::Story file not found: $STORY_FILE"; exit 1; }
           python -m json.tool "$STORY_FILE" >/dev/null
@@ -81,7 +89,7 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          MAX_IMAGES: ${{ inputs.max_images }}
+          MAX_IMAGES: ${{ github.event.inputs.max_images || '10' }}
         run: |
           python scripts/generate_images.py --input build/story-assets/image-jobs.json --out assets --max-images "$MAX_IMAGES"
           python - <<'PY'

@@ -105,7 +105,7 @@ def main():
             "visual_prompt": " ".join(x for x in [
                 prompt, identity_notes, f"Action: {action}." if action else "",
                 f"Camera: {camera}." if camera else "", f"Mood: {mood}." if mood else "",
-                f"Art direction: {art_direction}. Cinematic vertical-video composition, subject clearly readable, "
+                f"Art direction ({preset['label']}): {art_direction}. Cinematic vertical-video composition, subject clearly readable, "
                 "layered depth, coherent lighting, no text, no watermark."
             ] if x)
         })

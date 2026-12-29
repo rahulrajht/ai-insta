@@ -25,6 +25,10 @@ for(const p of manifest.parts||[]){
  if(!p.id||ids.has(p.id))fail('part ids must be unique and non-empty');ids.add(p.id);
  if(!p.src){fail('part '+(p.id||'?')+' has no src');continue}
  if(!Array.isArray(p.pivot)||p.pivot.length!==2||!p.pivot.every(Number.isFinite))fail((p.id||'?')+' pivot must be [x,y]');
+ else if(Number.isInteger(cw)&&Number.isInteger(ch)&&(p.pivot[0]<0||p.pivot[1]<0||p.pivot[0]>cw||p.pivot[1]>ch))fail((p.id||'?')+' pivot must stay inside the character canvas');
+ if(p.position!==undefined&&(!Array.isArray(p.position)||p.position.length!==2||!p.position.every(Number.isFinite)))fail((p.id||'?')+' position must be [x,y]');
+ if(p.z!==undefined&&!Number.isFinite(p.z))fail((p.id||'?')+' z must be a finite number');
+ if(p.visibleWhen!==undefined&&!['blink','not-blink','not-talk','talk','talk-a','talk-b'].includes(p.visibleWhen))fail((p.id||'?')+' has unsupported visibleWhen state: '+p.visibleWhen);
  const file=path.resolve(base,p.src);
  if(!file.startsWith(base+path.sep)){fail('part path escapes character asset folder: '+p.src);continue}
  if(!fs.existsSync(file)){if(strict)fail('missing '+p.src);else warnings.push('missing '+p.src);continue}
@@ -37,6 +41,10 @@ for(const p of manifest.parts||[]){
 }
 if(strict){
  for(const id of required)if(!ids.has(id))fail('required rig layer missing from manifest: '+id);
+ const byId=new Map((manifest.parts||[]).map(p=>[p.id,p]));
+ for(const [id,state] of [['eyes-open','not-blink'],['eyes-closed','blink'],['mouth-neutral','not-talk'],['mouth-talk-1','talk-a'],['mouth-talk-2','talk-b']]){
+  if(byId.has(id)&&byId.get(id).visibleWhen!==state)fail(id+' must use visibleWhen: '+state);
+ }
  if(found!==manifest.parts.length)fail('all declared PNG layers must exist before production validation can pass');
 }
 if(!found)warnings.push('No PNG layers found: renderer will show the artwork-required slate.');

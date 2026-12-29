@@ -9,6 +9,7 @@ on:
       - 'styles/hybrid-storybook/example/script.json'
       - 'styles/hybrid-storybook/example/src/main.js'
       - 'scripts/generate_storybook_assets_free.py'
+      - 'scripts/validate_storybook_artwork.py'
       - '.github/workflows/storybook-free-concept.yml'
 
 permissions:
@@ -51,7 +52,7 @@ jobs:
           CHROME: ${{ steps.chrome.outputs.chrome-path }}
           FPS: '12'
         run: |
-          python scripts/validate_storybook_artwork.py assets/scenes
+          python "${{ github.workspace }}/scripts/validate_storybook_artwork.py" assets/scenes
           node tools/capture.mjs check
           python - <<'PY'
           from PIL import Image

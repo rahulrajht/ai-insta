@@ -11,13 +11,14 @@ const ACTIONS={
  wave:{bodyBob:2,headTilt:2,armSwing:32,blink:true}
 };
 export async function loadCharacterRig(url='assets/characters/raja-sher-singh/rig.json'){
- const response=await fetch(url,{cache:'no-store'});
+ const manifestUrl=new URL(url,document.baseURI);
+ const response=await fetch(manifestUrl,{cache:'no-store'});
  if(!response.ok) throw new Error(`Character rig manifest missing: ${url} (${response.status})`);
  const manifest=await response.json();
  if(manifest.version!==1||!Array.isArray(manifest.parts)||!manifest.parts.length) throw new Error('Invalid character rig manifest: expected version 1 and non-empty parts');
  const parts=await Promise.all(manifest.parts.map(async part=>{
   if(!part.id||!part.src||!Array.isArray(part.pivot)||part.pivot.length!==2) throw new Error('Each rig part needs id, src and [x,y] pivot');
-  const image=new Image(); image.src=new URL(part.src,url).href;
+  const image=new Image(); image.src=new URL(part.src,manifestUrl).href;
   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error(`Could not load character layer: ${part.src}`))});
   return {...part,image};
  }));
@@ -26,6 +27,7 @@ export async function loadCharacterRig(url='assets/characters/raja-sher-singh/ri
 export function drawCharacterRig(ctx,rig,{x,y,scale=1,time=0,action='idle'}={}){
  const cfg={...ACTIONS.idle,...(ACTIONS[action]||{})};
  const t=time, blink=cfg.blink&&((Math.sin(t*1.7)>0.985)||(action==='talk'&&Math.sin(t*3.1)>0.97));
+ const mouthPhase=Math.floor(t*7)%2===0?'talk-a':'talk-b';
  const motion={
   torso:{x:0,y:Math.sin(t*4)*cfg.bodyBob,rotation:0},
   head:{x:Math.sin(t*1.2)*2,y:Math.sin(t*4)*cfg.bodyBob*.25,rotation:Math.sin(t*1.1)*.025+cfg.headTilt*Math.PI/180},
@@ -35,6 +37,9 @@ export function drawCharacterRig(ctx,rig,{x,y,scale=1,time=0,action='idle'}={}){
   rightLeg:{x:0,y:Math.max(0,-Math.sin(t*7))*4,rotation:action==='walk'?-Math.sin(t*7)*.22:0}
  };
  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ const canvas=rig.manifest.canvas||{width:1024,height:1536};
+ const anchor=rig.manifest.anchor||[canvas.width/2,canvas.height];
+ ctx.translate(-anchor[0],-anchor[1]);
  for(const part of [...rig.parts].sort((a,b)=>(a.z||0)-(b.z||0))){
   const m=motion[part.group]||{x:0,y:0,rotation:0};
   let rot=m.rotation+(part.rotation||0);
@@ -42,7 +47,9 @@ export function drawCharacterRig(ctx,rig,{x,y,scale=1,time=0,action='idle'}={}){
   ctx.save();ctx.translate((part.position?.[0]||0)+m.x,(part.position?.[1]||0)+m.y);
   if(part.group==='head'||part.group?.includes('Arm')||part.group?.includes('Leg')) ctx.translate(part.pivot[0],part.pivot[1]);
   ctx.rotate(rot);ctx.translate(-part.pivot[0],-part.pivot[1]);
-  const show=part.visibleWhen==='blink'?blink:part.visibleWhen==='not-blink'?!blink:true;if(show)ctx.drawImage(part.image,0,0);
+  const state=part.visibleWhen;
+  const show=state==='blink'?blink:state==='not-blink'?!blink:state==='not-talk'?! (action==='talk'):state==='talk-a'?action==='talk'&&mouthPhase==='talk-a':state==='talk-b'?action==='talk'&&mouthPhase==='talk-b':state==='talk'?action==='talk':true;
+  if(show)ctx.drawImage(part.image,0,0);
   ctx.restore();
  }
  ctx.restore();
@@ -50,8 +57,9 @@ export function drawCharacterRig(ctx,rig,{x,y,scale=1,time=0,action='idle'}={}){
 export function validateRigManifest(manifest){
  const errors=[];
  if(manifest?.version!==1)errors.push('version must be 1');
+ if(!manifest?.canvas||!Number.isFinite(manifest.canvas.width)||!Number.isFinite(manifest.canvas.height))errors.push('canvas width and height must be numbers');
  if(!Array.isArray(manifest?.parts)||!manifest.parts.length)errors.push('parts must be a non-empty array');
  const ids=new Set();
- for(const p of manifest.parts||[]){if(!p.id||ids.has(p.id))errors.push('part ids must be present and unique');ids.add(p.id);if(!p.src)errors.push(`part ${p.id||'?'} is missing src`);if(!Array.isArray(p.pivot)||p.pivot.length!==2)errors.push(`part ${p.id||'?'} needs a two-number pivot`)}
+ for(const p of manifest.parts||[]){if(!p.id||ids.has(p.id))errors.push('part ids must be present and unique');ids.add(p.id);if(!p.src)errors.push(`part ${p.id||'?'} is missing src`);if(!Array.isArray(p.pivot)||p.pivot.length!==2||!p.pivot.every(Number.isFinite))errors.push(`part ${p.id||'?'} needs a two-number pivot`)}
  return errors;
 }

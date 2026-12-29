@@ -66,7 +66,7 @@ def main():
             "output_path": f"universes/{universe}/characters/{cid}/reference.jpg",
             "visual_prompt": f"{prompt}. Canonical character turnaround/reference portrait. {appearance}. "
                              "Single character only, full body, neutral readable pose, uncluttered simple background, "
-                             "consistent costume and facial features, no text, no watermark."
+                             "consistent costume and facial features, " + art_direction + " no text, no watermark."
         })
 
     for group_name, values in (("locations", locations), ("props", props)):
@@ -77,7 +77,7 @@ def main():
             jobs.append({
                 "id": f"{group_name[:-1]}-{aid}", "asset_type": group_name[:-1],
                 "output_path": f"stories/{story_id}/{group_name}/{aid}.jpg",
-                "visual_prompt": f"{prompt}. Asset: {name}. Visual style: {style}. No text, no watermark."
+                "visual_prompt": f"{prompt}. Asset: {name}. Art direction: {art_direction}. No text, no watermark."
             })
 
     scene_ids = set()
@@ -105,7 +105,7 @@ def main():
             "visual_prompt": " ".join(x for x in [
                 prompt, identity_notes, f"Action: {action}." if action else "",
                 f"Camera: {camera}." if camera else "", f"Mood: {mood}." if mood else "",
-                f"Visual treatment: {style}. Cinematic vertical-video composition, subject clearly readable, "
+                f"Art direction: {art_direction}. Cinematic vertical-video composition, subject clearly readable, "
                 "layered depth, coherent lighting, no text, no watermark."
             ] if x)
         })

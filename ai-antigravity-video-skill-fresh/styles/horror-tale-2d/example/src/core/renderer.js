@@ -61,7 +61,7 @@ export function createHorrorRenderer(W, H) {
       wind: atm.wind ?? 1,
       winGlow, winSil, doorOpen,
       lampFlicker: lit.lanternFlicker ?? 1,
-      localTime: lt, handRevealAt: scene.handRevealAt ?? 1.2,
+      localTime: lt, handRevealAt: scene.handRevealAt ?? null,
     });
 
     // 2. Reusable registry-driven animated actors
@@ -86,6 +86,22 @@ export function createHorrorRenderer(W, H) {
       if (!isVisible) return;
       const fadeIn = a.appearAt != null ? clamp((lt - a.appearAt) / 0.45) : 1;
 
+      if (a.reflection) {
+        // A reflection is painted inside the well-water ellipse, mirrored and vertically compressed.
+        ctx.save();
+        ctx.beginPath(); ctx.ellipse(535, 1360, 136, 31, 0, 0, Math.PI * 2); ctx.clip();
+        ctx.translate(0, 1740.8); ctx.scale(1, -0.28);
+        ctx.globalAlpha *= 0.5;
+        drawCharacter(ctx, spec, {
+          x, y: 1360, scale: (a.scale ?? 1) * 0.56, facing: a.facing || 'right',
+          action: 'idle', phase: 0, expression: expr,
+          look: a.look || [0, 0], headTurn: a.headTurn ?? 0, headTilt: a.headTilt ?? 0,
+          talk: talkEnv(t, isTalk), blink: blink(t, idx * 1.3 + 0.4),
+          wind: atm.wind ?? 1, alpha: 0.82 * fadeIn, t,
+        }, { keyDir: lit.keyDir || [-0.6, -0.5], rimColor: lit.rimColor || 'rgba(155,195,245,0.48)', warmOnFace: 0 });
+        ctx.restore();
+        return;
+      }
       drawCharacter(ctx, spec, {
         x, y, scale: a.scale ?? 1.0, facing: a.facing || 'right',
         action: a.action || 'idle', phase, expression: expr,

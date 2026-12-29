@@ -1,0 +1,24 @@
+{
+  "title": "Aakhri Kuan - The Well That Remembered Everything",
+  "voice": "hm_omega",
+  "lang": "hi",
+  "speed": 0.96,
+  "lead": 0.45,
+  "outro": 1.2,
+  "gap": 0.3,
+  "music": "tension",
+  "lines": [
+    { "text": "Ek chhote se Bharatiya gaon mein Aarav naam ka baarah saal ka ladka rehta tha.", "caps": "Ek *chhote | se Bharatiya *gaon | mein Aarav | naam ka *ladka" },
+    { "text": "Gaon ke bahar ek purana kuaan tha, jiske baare mein ajeeb kahaniyan mashhoor thi.", "caps": "Gaon ke *bahar | ek *purana kuaan | ajeeb *kahaniyan" },
+    { "text": "Log kehte the, aadhi raat ko uske andar se koi dheere dheere awaaz deta hai.", "caps": "Aadhi *raat | kuaan ke *andar | koi awaaz *deta hai" },
+    { "text": "Ek shaam Aarav ki laal gend ludhak kar seedhi usi kuen ke paas ja pahunchi.", "caps": "Ek *shaam | Aarav ki *gend | kuen ke *paas" },
+    { "text": "Gend uthane ke liye woh jhuka, aur jaise hi usne andar jhaanka, paani chamak utha.", "caps": "Gend *uthane | woh *jhuka | paani *chamak utha" },
+    { "text": "Tabhi andhere se awaaz aayi, Aarav... aakhir tum aa hi gaye.", "caps": "Andhere se *awaaz | Aarav... | tum aa hi *gaye" },
+    { "text": "Aarav kaanp gaya. Usne poochha, tum mera naam kaise jaante ho?", "caps": "Aarav *kaanp gaya | mera *naam | kaise *jaante ho?" },
+    { "text": "Kuen ne kaha, tumhare dada ne mujhe ek aisa raaz bataya tha jo kisi ko nahi pata.", "caps": "Tumhare *dada | ek *raaz | kisi ko nahi *pata" },
+    { "text": "Paani mein achanak ek tasveer ubhri, jisme Aarav ke dada isi kuen ke paas khade the.", "caps": "Paani mein *tasveer | Aarav ke *dada | kuen ke *paas" },
+    { "text": "Phir awaaz boli, kal raat gaon par khatra aayega. Sirf tum use rok sakte ho.", "caps": "Kal *raat | gaon par *khatra | tum use *rok sakte ho" },
+    { "text": "Aarav ne dobara paani mein dekha, lekin ab uska chehra nahi, ek anjaan saya tha.", "caps": "Dobara *dekha | uska *chehra nahi | ek anjaan *saya" },
+    { "text": "Tabhi kuen se ek haath bahar nikla aur Aarav ki taraf badhne laga. Kya woh bach payega?", "caps": "Ek *haath | bahar *nikla | Aarav ki *taraf | kya woh *bach payega?", "gap": 0.25 }
+  ]
+}

@@ -1,5 +1,6 @@
 name: Hybrid Storybook 2D Smoke Test
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/hybrid-storybook-2d

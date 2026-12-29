@@ -1,0 +1,27 @@
+{
+  "story_id": "the-lost-conch",
+  "title": "The Lost Conch",
+  "language": "hi",
+  "genre": "mythology",
+  "universe": "indian-mythology",
+  "visual_style": "paper-atlas",
+  "duration_seconds": 50,
+  "characters": [
+    {
+      "id": "young-sage",
+      "name": "Young Sage",
+      "appearance": "A young Indian sage with calm expressive eyes, long dark hair tied in a topknot, simple saffron robes and rudraksha beads.",
+      "reference_prompt": "High-end illustrated mythological character reference of a young Indian sage, full body, front three-quarter view"
+    }
+  ],
+  "locations": [
+    {"id":"river-hermitage","name":"River hermitage","prompt":"An ancient hermitage beside a wide sacred river at sunrise, banyan trees and stone steps"}
+  ],
+  "props": [
+    {"id":"conch","name":"Sacred conch","prompt":"An ornate ivory-white conch shell with subtle gold detailing, resting on a carved stone pedestal"}
+  ],
+  "scenes": [
+    {"id":"sunrise-hermitage","visual_prompt":"Wide establishing view of an ancient river hermitage at sunrise, gentle mist over water","characters":[],"location":"river-hermitage","camera":"slow aerial-style establishing shot","mood":"serene"},
+    {"id":"sage-finds-conch","visual_prompt":"The young sage discovers a sacred conch on a stone pedestal","characters":["young-sage"],"action":"He carefully lifts the conch with both hands","camera":"gentle orbit from medium shot to close-up","mood":"wonder"}
+  ]
+}

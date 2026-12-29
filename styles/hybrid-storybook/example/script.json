@@ -1,0 +1,54 @@
+{
+  "title": "Raja Sher Singh and the Lost Bicycle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 20,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 4,
+      "place": "village",
+      "caption": "Ek chhote se gaon mein…",
+      "action": "intro",
+      "camera": "push"
+    },
+    {
+      "id": "S02",
+      "start": 4,
+      "end": 8,
+      "place": "market",
+      "caption": "Raja Sher Singh ki cycle gayab thi!",
+      "action": "surprise",
+      "camera": "pan"
+    },
+    {
+      "id": "S03",
+      "start": 8,
+      "end": 12,
+      "place": "forest",
+      "caption": "Phir jhaadiyon se awaaz aayi…",
+      "action": "listen",
+      "camera": "push"
+    },
+    {
+      "id": "S04",
+      "start": 12,
+      "end": 16,
+      "place": "forest",
+      "caption": "Cycle khud chal kar aa rahi thi!",
+      "action": "shock",
+      "camera": "reveal"
+    },
+    {
+      "id": "S05",
+      "start": 16,
+      "end": 20,
+      "place": "village",
+      "caption": "Lekin us par baitha kaun tha?",
+      "action": "wink",
+      "camera": "pull"
+    }
+  ]
+}

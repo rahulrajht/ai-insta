@@ -1,0 +1,68 @@
+name: Hybrid Storybook 2D Smoke Test
+on:
+  workflow_dispatch:
+    inputs:
+      require_production_artwork:
+        description: 'Fail unless every approved character PNG layer is present'
+        required: true
+        type: boolean
+        default: false
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - feature/hybrid-storybook-2d
+      - feature/character-rig-pipeline
+    paths:
+      - 'styles/hybrid-storybook/**'
+      - '.github/workflows/hybrid-storybook-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Create sample project
+        run: bash scripts/new_video.sh hybrid-storybook hybrid-smoke --dir "$RUNNER_TEMP"
+      - name: Validate scene renderer and smoke assets
+        working-directory: ${{ runner.temp }}/hybrid-smoke
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          node --check src/character-rig.js
+          node tools/validate-character-assets.mjs assets/characters/raja-sher-singh/rig.example.json
+          if node tools/validate-character-assets.mjs assets/characters/raja-sher-singh/rig.example.json --strict; then
+            echo 'ERROR: strict production validation unexpectedly accepted the example-only manifest.'
+            exit 1
+          else
+            echo 'Strict production gate correctly rejects missing production PNG artwork.'
+          fi
+          node --input-type=module -e "import fs from 'node:fs'; import { validateRigManifest } from './src/character-rig.js'; const m=JSON.parse(fs.readFileSync('assets/characters/raja-sher-singh/rig.example.json','utf8')); const errors=validateRigManifest(m); if(errors.length) throw new Error(errors.join('; ')); console.log('Character rig manifest schema OK');"
+          node tools/capture.mjs check
+          node tools/capture.mjs sheet review/contact.jpg 2 3
+          node tools/capture.mjs video renders/hybrid-smoke.mp4 --draft
+      - name: Production artwork gate
+        if: ${{ inputs.require_production_artwork == true }}
+        working-directory: ${{ runner.temp }}/hybrid-smoke
+        run: node tools/validate-character-assets.mjs assets/characters/raja-sher-singh/rig.json --strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-storybook-smoke-output
+          path: |
+            ${{ runner.temp }}/hybrid-smoke/review/
+            ${{ runner.temp }}/hybrid-smoke/renders/hybrid-smoke.mp4
+          if-no-files-found: ignore

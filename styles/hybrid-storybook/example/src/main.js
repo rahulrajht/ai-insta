@@ -3,7 +3,7 @@ import { loadCharacterRig, drawCharacterRig } from './character-rig.js';
 // Every frame is deterministic from film time. Canvas 2D only: no WebGL, GPU, libraries or remote assets.
 const W=1080,H=1920,cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false});
 const OP=window.OP={ready:false};
-let film, characterRig=null, rigLoadError='';
+let film, characterRig=null, rigLoadError='', characterSprite=null, sceneImages={};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
@@ -15,6 +15,8 @@ function cloud(x,y,s,a=1){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff4dc';b
 function tree(x,y,s,phase=0){ctx.save();ctx.translate(x,y);ctx.scale(s,s);stroke([[0,0],[4,-180],[18,-320]],'#72503b',34);stroke([[4,-190],[-75,-270],[-110,-340]],'#72503b',22);stroke([[10,-230],[95,-300],[130,-375]],'#72503b',20);for(let i=0;i<9;i++){const a=i*2.4+phase*.08;blob(Math.cos(a)*80, -310+Math.sin(a)*72,72,85,['#557b50','#6f955b','#8aa96a'][i%3],i+4)}ctx.restore();}
 function house(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);path([[-160,0],[-160,-220],[0,-350],[165,-220],[165,0]],'#e9b77b','#654638',12);ctx.fillStyle='#bd694c';ctx.beginPath();ctx.moveTo(-190,-210);ctx.lineTo(0,-410);ctx.lineTo(195,-210);ctx.closePath();ctx.fill();ctx.strokeStyle='#654638';ctx.lineWidth=15;ctx.stroke();ctx.fillStyle='#6c4939';ctx.fillRect(-38,-130,76,130);ctx.fillStyle='#b9d4cb';ctx.fillRect(75,-180,48,55);ctx.restore();}
 function background(place,t){
+ const plate=sceneImages[place];
+ if(plate){ctx.save();const z=1.025+Math.sin(t*.12)*.006;ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);ctx.drawImage(plate,0,0,W,H);ctx.restore();return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,place==='forest'?'#a8c7b0':'#b9d8d1');g.addColorStop(.52,'#f0d7a8');g.addColorStop(1,'#d5a875');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  // distant hills
  blob(210,1040,520,310,'#9ab58a',11);blob(850,1020,560,340,'#789b75',12);blob(540,1130,700,250,'#c2c98c',13);
@@ -66,6 +68,13 @@ function character(t,action,x=540,y=1330,scale=1){
  ctx.restore();
 }
 function caption(text,t){ctx.save();ctx.font='800 61px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const y=1630;ctx.lineWidth=15;ctx.lineJoin='round';ctx.strokeStyle='rgba(56,43,34,.82)';ctx.strokeText(text,540,y);ctx.fillStyle='#fff4db';ctx.fillText(text,540,y);ctx.restore();}
+function drawCharacterSprite(t,action){
+ if(!characterSprite)return false;
+ const bob=Math.sin(t*4)*7, turn=Math.sin(t*1.15)*.025;
+ ctx.save();ctx.translate(540,1470+bob);ctx.rotate(turn);
+ const w=540,h=960;ctx.drawImage(characterSprite,-w/2,-h,w,h);ctx.restore();
+ return true;
+}
 function missingArtwork(){ctx.save();ctx.fillStyle='rgba(35,29,27,.82)';ctx.fillRect(70,650,940,430);ctx.textAlign='center';ctx.fillStyle='#fff4dc';ctx.font='700 48px system-ui';ctx.fillText('CHARACTER ARTWORK REQUIRED',540,820);ctx.font='28px system-ui';ctx.fillText('Add registered transparent PNG layers to assets/characters/',540,885);ctx.fillText('See assets/characters/raja-sher-singh/README.md',540,935);ctx.restore();}
 function draw(t){
  const scene=film.scenes.find(s=>t>=s.start&&t<s.end)||film.scenes[film.scenes.length-1],local=t-scene.start,dur=scene.end-scene.start,p=ease(local/dur);
@@ -77,10 +86,18 @@ function draw(t){
  if(scene.action==='reveal'){// mysterious bicycle silhouette behind hero
    ctx.save();ctx.translate(770,1350);ctx.strokeStyle='#49382f';ctx.lineWidth=17;ctx.beginPath();ctx.arc(-70,0,68,0,Math.PI*2);ctx.arc(90,0,68,0,Math.PI*2);ctx.stroke();stroke([[-70,0],[0,-105],[90,0],[-5,0],[0,-105],[35,-115]],'#49382f',16);ctx.restore();
  }
- if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':(scene.action==='surprise'||scene.action==='shock')?'surprised':scene.action==='wink'?'wave':scene.action==='talk'?'talk':scene.action==='intro'?'walk':'idle'}); else missingArtwork();
+ if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':(scene.action==='surprise'||scene.action==='shock')?'surprised':scene.action==='wink'?'wave':scene.action==='talk'?'talk':scene.action==='intro'?'walk':'idle'}); else if(!drawCharacterSprite(t,scene.action)) missingArtwork();
  ctx.restore();
  const fadeIn=ease(local/.35),fadeOut=ease((dur-local)/.3);ctx.globalAlpha=Math.min(fadeIn,fadeOut);caption(scene.caption,t);ctx.globalAlpha=1;
 }
-(async()=>{try{film=await(await fetch('script.json',{cache:'no-store'})).json();try{characterRig=await loadCharacterRig()}catch(e){rigLoadError=String(e.message||e);console.warn(rigLoadError)}OP.duration=()=>film.duration;OP.draw=draw;OP.frame=(t,q=.92)=>{draw(t);return cv.toDataURL('image/jpeg',q)};OP.shots=()=>film.scenes.map(s=>({id:s.id,at:s.start,end:s.end,note:s.caption}));OP.captions=()=>film.scenes.map(s=>({s:s.start,e:s.end,text:s.caption}));OP.cues=()=>[];OP.characterRigReady=!!characterRig;OP.characterRigError=rigLoadError;OP.ready=true;
+(async()=>{try{film=await(await fetch('script.json',{cache:'no-store'})).json();
+ const loadOptional=src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src;});
+ const [village,market,forest,sprite]=await Promise.all([
+  loadOptional('assets/scenes/village.jpg'),loadOptional('assets/scenes/market.jpg'),
+  loadOptional('assets/scenes/forest.jpg'),loadOptional('assets/scenes/raja-sher-singh.png')
+ ]);
+ sceneImages={village,market,forest};characterSprite=sprite;
+ try{characterRig=await loadCharacterRig()}catch(e){rigLoadError=String(e.message||e);console.warn(rigLoadError)}
+ OP.generatedBackgrounds=Object.values(sceneImages).filter(Boolean).length;OP.characterSpriteReady=!!characterSprite;OP.duration=()=>film.duration;OP.draw=draw;OP.frame=(t,q=.92)=>{draw(t);return cv.toDataURL('image/jpeg',q)};OP.shots=()=>film.scenes.map(s=>({id:s.id,at:s.start,end:s.end,note:s.caption}));OP.captions=()=>film.scenes.map(s=>({s:s.start,e:s.end,text:s.caption}));OP.cues=()=>[];OP.characterRigReady=!!characterRig;OP.characterRigError=rigLoadError;OP.ready=true;
 const q=new URLSearchParams(location.search);if(!q.has('capture')){let start=null;const btn=document.getElementById('play');btn.hidden=false;btn.onclick=()=>{btn.hidden=true;start=performance.now()};const loop=now=>{const t=start===null?0:(now-start)/1000;draw(t);if(t>film.duration){start=null;btn.hidden=false}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }catch(e){OP.bootError=String(e.stack||e);console.error(e)}})();

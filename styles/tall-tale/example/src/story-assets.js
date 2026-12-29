@@ -7,7 +7,7 @@
  */
 function safeProjectPath(value) {
   if (typeof value !== 'string' || !value || value.startsWith('/') ||
-      value.includes('\\\\') || value.split('/').some((part) => part === '..')) {
+      value.includes('\\') || value.split('/').some((part) => part === '..')) {
     throw new Error('Unsafe story asset project_path');
   }
   return value;

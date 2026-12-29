@@ -232,7 +232,7 @@
     },
     {
       "id": "S04",
-      "environment": "dark_interior",
+      "environment": "banyan_shrine",
       "timeOfDay": "midnight",
       "camera": {
         "from": [
@@ -253,16 +253,16 @@
           0.4,
           -0.5
         ],
-        "rimColor": "rgba(255,184,92,0.42)",
-        "lanternFlicker": 0.7,
+        "rimColor": "rgba(155,195,245,0.58)",
         "vignette": 0.58,
         "grain": 0.3
       },
       "atmosphere": {
-        "fogDensity": 0.75,
-        "fogSpeed": 18,
-        "dust": 0.8,
-        "smoke": 0.25
+        "fogDensity": 0.92,
+        "fogSpeed": 24,
+        "wind": 1,
+        "leaves": 0.7,
+        "dust": 0.4
       },
       "actors": [
         {
@@ -360,7 +360,7 @@
         "type": "dip_black",
         "dur": 0.22
       },
-      "blackoutAt": 2.5,
+      "blackoutAt": 15.7,
       "sfx": [
         {
           "offset": 1.45,
@@ -368,7 +368,7 @@
           "gain": 0.95
         }
       ],
-      "visualPrompt": "The ghostly hand lunges toward Aarav; he runs back as the camera jolts, then cuts to black."
+      "visualPrompt": "At the ancient banyan well, a pale ghostly hand reaches from the darkness toward Aarav; Aarav turns and runs, the camera jolts, then only the final 0.8 seconds fade to black."
     }
   ],
   "lines": [

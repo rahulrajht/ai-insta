@@ -1,0 +1,436 @@
+{
+  "title": "Aakhri Kuan — Raat Ka Aakhri Raaz",
+  "lang": "hi",
+  "voice": "hm_psi",
+  "speed": 0.94,
+  "lead": 0.55,
+  "outro": 1.35,
+  "gap": 0.34,
+  "music": "horror",
+  "cast": {
+    "narrator": {
+      "voice": "hm_psi",
+      "speed": 0.94
+    },
+    "aarav": {
+      "voice": "hm_psi",
+      "speed": 1.02
+    },
+    "kuan": {
+      "voice": "hf_alpha",
+      "speed": 0.88
+    }
+  },
+  "characters": {
+    "aarav": {
+      "name": "Aarav",
+      "build": "child",
+      "seed": 17,
+      "hairStyle": "messy_wavy",
+      "hairColor": "#171923",
+      "skin": "#C88F68",
+      "outfit": "jacket",
+      "outfitColor": "#B7A06C",
+      "accentColor": "#7A3F32",
+      "pantsColor": "#343844",
+      "shoesColor": "#302820"
+    },
+    "kuan": {
+      "name": "The Well Spirit",
+      "build": "child",
+      "seed": 29,
+      "hairStyle": "long_flowing",
+      "hairColor": "#10131B",
+      "skin": "#D2CFC8",
+      "outfit": "frock",
+      "outfitColor": "#DBD7CE",
+      "accentColor": "#8BA0B2",
+      "barefoot": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "environment": "village_road",
+      "timeOfDay": "midnight",
+      "camera": {
+        "from": [
+          540,
+          970,
+          1
+        ],
+        "to": [
+          540,
+          900,
+          1.13
+        ],
+        "easing": "ease_in_out",
+        "drift": 7
+      },
+      "lighting": {
+        "keyDir": [
+          -0.6,
+          -0.5
+        ],
+        "rimColor": "rgba(155,195,245,0.52)",
+        "vignette": 0.5,
+        "grain": 0.3
+      },
+      "atmosphere": {
+        "fogDensity": 0.88,
+        "fogSpeed": 25,
+        "wind": 1.3,
+        "leaves": 0.8
+      },
+      "actors": [
+        {
+          "id": "aarav",
+          "x": 230,
+          "toX": 510,
+          "y": 1440,
+          "scale": 0.9,
+          "facing": "right",
+          "action": "walk",
+          "expression": "neutral"
+        }
+      ],
+      "transition": {
+        "type": "fade_black",
+        "dur": 0.4
+      },
+      "visualPrompt": "Lonely Indian village lane at midnight, ancient stone well beneath twisted banyan, moonlit fog; Aarav walks toward it."
+    },
+    {
+      "id": "S02",
+      "environment": "banyan_shrine",
+      "timeOfDay": "midnight",
+      "camera": {
+        "from": [
+          540,
+          960,
+          1.04
+        ],
+        "to": [
+          590,
+          900,
+          1.18
+        ],
+        "easing": "ease_in_out",
+        "drift": 5
+      },
+      "lighting": {
+        "keyDir": [
+          -0.5,
+          -0.4
+        ],
+        "rimColor": "rgba(155,195,245,0.55)",
+        "vignette": 0.55,
+        "grain": 0.32
+      },
+      "atmosphere": {
+        "fogDensity": 0.95,
+        "fogSpeed": 30,
+        "wind": 1.1,
+        "leaves": 1
+      },
+      "actors": [
+        {
+          "id": "aarav",
+          "x": 380,
+          "y": 1435,
+          "scale": 1.02,
+          "facing": "right",
+          "action": "tremble",
+          "expression": "fear",
+          "look": [
+            0.5,
+            -0.5
+          ]
+        }
+      ],
+      "transition": {
+        "type": "dissolve",
+        "dur": 0.4
+      },
+      "sfx": [
+        {
+          "offset": 0.5,
+          "type": "heartbeat",
+          "gain": 0.7
+        }
+      ],
+      "visualPrompt": "Aarav's ball rolls to the ancient well; he leans forward to peer inside."
+    },
+    {
+      "id": "S03",
+      "environment": "banyan_shrine",
+      "timeOfDay": "midnight",
+      "camera": {
+        "from": [
+          540,
+          970,
+          1.12
+        ],
+        "to": [
+          540,
+          870,
+          1.28
+        ],
+        "easing": "ease_in_out",
+        "drift": 3,
+        "shakeAt": 2.4
+      },
+      "lighting": {
+        "keyDir": [
+          -0.4,
+          -0.5
+        ],
+        "rimColor": "rgba(180,205,245,0.6)",
+        "vignette": 0.62,
+        "grain": 0.34
+      },
+      "atmosphere": {
+        "fogDensity": 1,
+        "fogSpeed": 22,
+        "wind": 0.8,
+        "smoke": 0.25
+      },
+      "actors": [
+        {
+          "id": "aarav",
+          "x": 340,
+          "y": 1450,
+          "scale": 0.95,
+          "facing": "right",
+          "action": "step_back",
+          "expression": "shock"
+        },
+        {
+          "id": "kuan",
+          "x": 760,
+          "y": 1280,
+          "scale": 0.94,
+          "facing": "left",
+          "action": "idle",
+          "expression": "unsettling",
+          "appearAt": 1.1,
+          "alpha": 0.9
+        }
+      ],
+      "transition": {
+        "type": "whip",
+        "dur": 0.25
+      },
+      "sfx": [
+        {
+          "offset": 1.15,
+          "type": "mirror_sting",
+          "gain": 0.8
+        }
+      ],
+      "visualPrompt": "Black well water reveals a pale ghostly face in its reflection; Aarav recoils in terror."
+    },
+    {
+      "id": "S04",
+      "environment": "dark_interior",
+      "timeOfDay": "midnight",
+      "camera": {
+        "from": [
+          540,
+          960,
+          1
+        ],
+        "to": [
+          540,
+          880,
+          1.16
+        ],
+        "easing": "ease_in_out",
+        "drift": 4
+      },
+      "lighting": {
+        "keyDir": [
+          0.4,
+          -0.5
+        ],
+        "rimColor": "rgba(255,184,92,0.42)",
+        "lanternFlicker": 0.7,
+        "vignette": 0.58,
+        "grain": 0.3
+      },
+      "atmosphere": {
+        "fogDensity": 0.75,
+        "fogSpeed": 18,
+        "dust": 0.8,
+        "smoke": 0.25
+      },
+      "actors": [
+        {
+          "id": "aarav",
+          "x": 360,
+          "y": 1440,
+          "scale": 0.98,
+          "facing": "right",
+          "action": "idle",
+          "expression": "fear"
+        },
+        {
+          "id": "kuan",
+          "x": 760,
+          "y": 1285,
+          "scale": 1.02,
+          "facing": "left",
+          "action": "reach",
+          "expression": "unsettling",
+          "alpha": 0.88
+        }
+      ],
+      "transition": {
+        "type": "dissolve",
+        "dur": 0.45
+      },
+      "sfx": [
+        {
+          "offset": 1.8,
+          "type": "heartbeat",
+          "gain": 0.85
+        }
+      ],
+      "visualPrompt": "Grandfather's old image shimmers in the water as a pale hand slowly reaches out of the darkness."
+    },
+    {
+      "id": "S05",
+      "environment": "banyan_shrine",
+      "timeOfDay": "midnight",
+      "camera": {
+        "from": [
+          540,
+          950,
+          1.1
+        ],
+        "to": [
+          540,
+          880,
+          1.32
+        ],
+        "easing": "ease_out",
+        "drift": 2,
+        "roll": -0.035,
+        "shakeAt": 1.6
+      },
+      "lighting": {
+        "keyDir": [
+          -0.6,
+          -0.5
+        ],
+        "rimColor": "rgba(155,195,245,0.6)",
+        "vignette": 0.7,
+        "grain": 0.36
+      },
+      "atmosphere": {
+        "fogDensity": 1,
+        "fogSpeed": 35,
+        "wind": 1.5,
+        "leaves": 1,
+        "smoke": 0.2
+      },
+      "actors": [
+        {
+          "id": "aarav",
+          "x": 360,
+          "y": 1440,
+          "scale": 1.05,
+          "facing": "right",
+          "action": "run",
+          "expression": "shock",
+          "toX": 230
+        },
+        {
+          "id": "kuan",
+          "x": 780,
+          "y": 1290,
+          "scale": 1.08,
+          "facing": "left",
+          "action": "reach",
+          "expression": "unsettling",
+          "alpha": 0.95
+        }
+      ],
+      "transition": {
+        "type": "dip_black",
+        "dur": 0.22
+      },
+      "blackoutAt": 2.5,
+      "sfx": [
+        {
+          "offset": 1.45,
+          "type": "final_sting",
+          "gain": 0.95
+        }
+      ],
+      "visualPrompt": "The ghostly hand lunges toward Aarav; he runs back as the camera jolts, then cuts to black."
+    }
+  ],
+  "lines": [
+    {
+      "scene": "S01",
+      "speaker": "narrator",
+      "text": "Gaon ke bahar ek purana kuaan tha, jiske paas raat ke baad koi nahi jaata tha.",
+      "caps": "Gaon ke bahar | ek *purana kuaan* tha... | raat ke baad koi nahi jaata tha."
+    },
+    {
+      "scene": "S01",
+      "speaker": "narrator",
+      "text": "Kehte the, aadhi raat ko woh kuaan logon ke naam lekar bulata hai.",
+      "caps": "Kehte the... | aadhi raat ko kuaan | logon ko naam lekar *bulata hai*."
+    },
+    {
+      "scene": "S02",
+      "speaker": "narrator",
+      "text": "Us raat Aarav ki ball ludhakti hui seedha us kuaan ke paas ja pahunchi.",
+      "caps": "Us raat Aarav ki ball | ludhakti hui seedha | kuaan ke paas ja pahunchi."
+    },
+    {
+      "scene": "S02",
+      "speaker": "aarav",
+      "text": "Kaun hai wahan? Meri ball kisne roki?",
+      "caps": "Kaun hai wahan? | Meri ball kisne roki?"
+    },
+    {
+      "scene": "S03",
+      "speaker": "kuan",
+      "text": "Aarav... aakhir tum aa hi gaye.",
+      "caps": "Aarav... | aakhir tum *aa hi gaye*."
+    },
+    {
+      "scene": "S03",
+      "speaker": "aarav",
+      "text": "Tum mera naam kaise jaante ho?",
+      "caps": "Tum mera naam | kaise jaante ho?"
+    },
+    {
+      "scene": "S04",
+      "speaker": "kuan",
+      "text": "Tumhare dadaji ne mujhe ek raaz bataya tha... jo ab tumhe jaanana hoga.",
+      "caps": "Tumhare dadaji ne | mujhe ek *raaz* bataya tha... | jo ab tumhe jaanana hoga."
+    },
+    {
+      "scene": "S04",
+      "speaker": "narrator",
+      "text": "Paani mein dadaji ki tasveer ubhri. Kal raat gaon par ek badi museebat aane wali thi.",
+      "caps": "Paani mein dadaji ki tasveer... | Kal raat gaon par | ek badi *museebat* aane wali thi."
+    },
+    {
+      "scene": "S05",
+      "speaker": "kuan",
+      "text": "Sach jaan lo, Aarav... warna poora gaon doob jayega.",
+      "caps": "Sach jaan lo, Aarav... | warna poora gaon | *doob jayega*."
+    },
+    {
+      "scene": "S05",
+      "speaker": "narrator",
+      "text": "Tabhi kuaan se ek haath nikla aur Aarav ki taraf badha. Kya woh wahan se bachkar laut paayega?",
+      "caps": "Tabhi kuaan se | ek haath nikla... | Kya Aarav wapas laut paayega?"
+    }
+  ]
+}

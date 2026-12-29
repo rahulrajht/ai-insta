@@ -1,6 +1,12 @@
 name: Hybrid Storybook 2D Smoke Test
 on:
   workflow_dispatch:
+    inputs:
+      require_production_artwork:
+        description: 'Fail unless every approved character PNG layer is present'
+        required: true
+        type: boolean
+        default: false
   pull_request:
     branches:
       - main
@@ -31,7 +37,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Create sample project
         run: bash scripts/new_video.sh hybrid-storybook hybrid-smoke --dir "$RUNNER_TEMP"
-      - name: Validate scene renderer
+      - name: Validate scene renderer and smoke assets
         working-directory: ${{ runner.temp }}/hybrid-smoke
         env:
           CHROME: ${{ steps.chrome.outputs.chrome-path }}
@@ -42,6 +48,10 @@ jobs:
           node tools/capture.mjs check
           node tools/capture.mjs sheet review/contact.jpg 2 3
           node tools/capture.mjs video renders/hybrid-smoke.mp4 --draft
+      - name: Production artwork gate
+        if: ${{ inputs.require_production_artwork == true }}
+        working-directory: ${{ runner.temp }}/hybrid-smoke
+        run: node tools/validate-character-assets.mjs assets/characters/raja-sher-singh/rig.json --strict
       - uses: actions/upload-artifact@v4
         if: always()
         with:

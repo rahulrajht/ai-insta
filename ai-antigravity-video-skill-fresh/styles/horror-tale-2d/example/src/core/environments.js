@@ -145,7 +145,7 @@ function drawBanyanTree(ctx, x, y, s, t, wind = 1) {
 
 export function drawEnvironment(ctx, envName, W, H, t, tex, {
   morning = false, parX = 0, fogDensity = 0.6, fogSpeed = 26, wind = 1,
-  winGlow = 0, winSil = 0, doorOpen = 0, lampFlicker = 1, localTime = 0, handRevealAt = 1.2,
+  winGlow = 0, winSil = 0, doorOpen = 0, lampFlicker = 1, localTime = 0, handRevealAt = null,
 } = {}) {
   if (envName === 'village_road' || envName === 'old_house_exterior' || envName === 'dawn_clearing') {
     const isDawn = morning || envName === 'dawn_clearing';
@@ -294,7 +294,7 @@ export function drawEnvironment(ctx, envName, W, H, t, tex, {
     ctx.strokeStyle = 'rgba(210,231,245,0.35)'; ctx.lineWidth = 3;
     for (let i = 0; i < 16; i++) { const q = i * TAU / 16; const x = 535 + Math.cos(q) * 190; const y = 1368 + Math.sin(q) * 57; ctx.beginPath(); ctx.ellipse(x, y, 28, 13, q, 0, TAU); ctx.stroke(); }
     // Final supernatural hand rises out of the water on local shot time.
-    const reveal = Math.max(0, Math.min(1, (localTime - handRevealAt) / 1.15));
+    const reveal = handRevealAt == null ? 0 : Math.max(0, Math.min(1, (localTime - handRevealAt) / 1.15));
     if (reveal > 0) { const hy = 1370 - reveal * 105; ctx.save(); ctx.globalAlpha = reveal; ctx.strokeStyle = '#D6D8D2'; ctx.lineCap = 'round'; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(535, 1390); ctx.quadraticCurveTo(526, hy + 48, 535, hy); ctx.stroke(); ctx.lineWidth = 8; for (let f = 0; f < 4; f++) { ctx.beginPath(); ctx.moveTo(535 + (f - 1.5) * 7, hy + 4); ctx.lineTo(530 + (f - 1.5) * 12, hy - 27 - (f % 2) * 8); ctx.stroke(); } ctx.restore(); }
     ctx.restore();
     drawFogLayer(ctx, t, 1220, { alpha: 0.14 * fogDensity, speed: fogSpeed * 0.72, col: '150,180,205' });

@@ -62,7 +62,7 @@ jobs:
           test -s "$RUNNER_TEMP/aakhri-kuan-horror/data/words.json"
       - name: Verify voice cast and Roman captions
         run: |
-          python -c 'import json,pathlib; s=json.loads(pathlib.Path("${{ runner.temp }}/aakhri-kuan-horror/script.json").read_text()); assert s["cast"]["narrator"]["voice"]=="hm_psi" and s["cast"]["aarav"]["voice"]=="hm_psi" and s["cast"]["kuan"]["voice"]=="hf_alpha"; assert len(s["lines"])==10; assert all(all(ord(c)<128 for c in x["caps"]) for x in s["lines"]); print("Voice mapping and Roman Hindi captions verified")'
+          python -c 'import json,pathlib; s=json.loads(pathlib.Path("${{ runner.temp }}/aakhri-kuan-horror/script.json").read_text()); assert s["cast"]["narrator"]["voice"]=="hm_psi" and s["cast"]["aarav"]["voice"]=="hm_psi" and s["cast"]["kuan"]["voice"]=="hf_alpha" and s["cast"]["dada"]["voice"]=="hm_psi"; assert len(s["lines"])==11; assert all(all(ord(c)<128 for c in x["caps"]) for x in s["lines"]); print("Voice mapping and Roman Hindi captions verified")'
       - name: Add headless Chrome flags
         working-directory: ${{ runner.temp }}/aakhri-kuan-horror
         run: |

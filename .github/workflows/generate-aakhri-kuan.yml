@@ -9,6 +9,10 @@ on:
       - ".github/workflows/generate-aakhri-kuan.yml"
       - "story-inputs/aakhri-kuan/**"
 
+concurrency:
+  group: aakhri-kuan-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

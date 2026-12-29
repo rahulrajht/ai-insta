@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { buildStoryPlateShots } from '../styles/tall-tale/example/src/story-assets.js';
+const rendererSource = await readFile(
+  new URL('../styles/tall-tale/example/src/story-assets.js', import.meta.url), 'utf8'
+);
+const rendererModule = await import(
+  `data:text/javascript;base64,${Buffer.from(rendererSource).toString('base64')}`
+);
+const { buildStoryPlateShots } = rendererModule;
 
 const script = JSON.parse(await readFile(
   new URL('../styles/tall-tale/example/script.json', import.meta.url), 'utf8'

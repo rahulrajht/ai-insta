@@ -49,6 +49,18 @@ jobs:
           FPS: '12'
         run: |
           node tools/capture.mjs check
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          p = Path("assets/characters/raja-sher-singh.png")
+          assert p.is_file() and p.stat().st_size > 10000, "shared Raja sprite missing or unexpectedly small"
+          im = Image.open(p)
+          assert im.mode == "RGBA", f"Raja sprite must have alpha, got {im.mode}"
+          assert im.width > 0 and im.height > 0
+          alpha = im.getchannel("A")
+          assert alpha.getextrema()[0] < 255, "chroma-key did not create transparency"
+          print(f"Shared Raja sprite validated: {im.width}x{im.height}, RGBA")
+          PY
           node tools/capture.mjs sheet review/contact.jpg 1 4
           node tools/capture.mjs video renders/storybook-free-concept.mp4 --draft
           test -s renders/storybook-free-concept.mp4
@@ -61,5 +73,6 @@ jobs:
             ${{ runner.temp }}/storybook-free-concept/renders/storybook-free-concept.mp4
             ${{ runner.temp }}/storybook-free-concept/review/contact.jpg
             ${{ runner.temp }}/storybook-free-concept/assets/scenes/
+            ${{ runner.temp }}/storybook-free-concept/assets/characters/
           if-no-files-found: error
           retention-days: 7

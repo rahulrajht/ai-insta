@@ -61,6 +61,7 @@ export function createHorrorRenderer(W, H) {
       wind: atm.wind ?? 1,
       winGlow, winSil, doorOpen,
       lampFlicker: lit.lanternFlicker ?? 1,
+      localTime: lt, handRevealAt: scene.handRevealAt ?? 1.2,
     });
 
     // 2. Reusable registry-driven animated actors

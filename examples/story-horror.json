@@ -1,0 +1,27 @@
+{
+  "story_id": "the-last-bus",
+  "title": "The Last Bus",
+  "language": "hi",
+  "genre": "horror",
+  "universe": "horror",
+  "visual_style": "night-file",
+  "duration_seconds": 45,
+  "characters": [
+    {
+      "id": "mysterious-conductor",
+      "name": "The Conductor",
+      "appearance": "A gaunt middle-aged Indian man with a narrow face, tired deep-set eyes, a faded khaki uniform and a small brass ticket punch.",
+      "reference_prompt": "Stylized cinematic 3D character design of a mysterious Indian bus conductor, full body, front three-quarter view"
+    }
+  ],
+  "locations": [
+    {"id":"rainy-bus-stop","name":"Abandoned bus stop","prompt":"An isolated rural Indian bus stop in heavy monsoon rain at midnight, one flickering tube light"}
+  ],
+  "props": [
+    {"id":"old-ticket","name":"Old paper ticket","prompt":"A damp, yellowed bus ticket with worn edges, blank and without readable lettering"}
+  ],
+  "scenes": [
+    {"id":"empty-road","visual_prompt":"An empty rural Indian road disappearing into dense darkness during monsoon rain","characters":[],"location":"rainy-bus-stop","camera":"slow low-angle push-in","mood":"ominous"},
+    {"id":"conductor-reveal","visual_prompt":"The conductor stands beneath the flickering bus-stop light, rain behind him","characters":["mysterious-conductor"],"action":"He slowly raises the ticket punch","camera":"medium close-up, subtle dolly-in","mood":"quiet dread"}
+  ]
+}

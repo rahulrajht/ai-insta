@@ -1,4 +1,4 @@
-name: Render real story video with FLUX and Mithi Hindi TTS
+name: Render real story video with FLUX and existing Kokoro Hindi TTS
 
 on:
   push:
@@ -6,7 +6,6 @@ on:
       - feature/cloudflare-flux-image-engine
     paths:
       - '.github/workflows/tall-tale-story-render.yml'
-      - 'scripts/mithi_voice.py'
       - 'examples/story-mailed-girl.json'
       - 'scripts/**'
       - 'styles/tall-tale/example/**'
@@ -23,21 +22,15 @@ on:
         default: "10"
         type: string
       voice_model:
-        description: "Mithi Hindi voice to use"
+        description: "Existing Kokoro Hindi voice to use"
         required: true
-        default: "nakul"
+        default: "hf_alpha"
         type: choice
         options:
-          - nakul
-          - satvik
-          - siddhant
-          - vasant
-          - charvi
-          - ahana
-          - vaidehi
-          - malini
-          - jahnavi
-          - anirban
+          - hf_alpha
+          - hf_beta
+          - hm_omega
+          - hm_psi
 
 permissions:
   contents: read
@@ -70,32 +63,25 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Cache Mithi Hindi model
+      - name: Cache existing Kokoro voice model
         uses: actions/cache@v4
         with:
-          path: .models/mithi-v1-edge
-          key: mithi-v1-edge-v1
+          path: ~/.faceless-shorts/kokoro
+          key: kokoro-onnx-model-v1
 
-      - name: Install image, Hindi voice and FFmpeg dependencies
+      - name: Install image, existing Kokoro voice and FFmpeg dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pillow numpy scipy soundfile huggingface_hub
-          python -m pip install "torch>=2.4" "transformers>=5.0" "safetensors>=0.4" "sentencepiece>=0.2" "numpy>=1.26" "soundfile>=0.12" "misaki[en]>=0.9.4" "espeakng-loader>=0.2.4" "phonemizer-fork>=3.3.2" "spacy>=3.8" "num2words>=0.5"
-          python -m spacy download en_core_web_sm
+          python -m pip install pillow numpy scipy kokoro-onnx faster-whisper
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      - name: Download native Hindi Mithi model
-        run: |
-          hf download Oomni/mithi-v1-edge --local-dir .models/mithi-v1-edge
-          test -s .models/mithi-v1-edge/run.py
-
-      - name: Generate native Hindi narration with Mithi
+      - name: Generate Hindi narration with existing Kokoro engine
         env:
-          MITHI_MODEL_DIR: .models/mithi-v1-edge
-          MITHI_VOICE: ${{ github.event.inputs.voice_model || 'nakul' }}
+          FACELESS_HOME: ~/.faceless-shorts
+          KOKORO_VOICE: ${{ github.event.inputs.voice_model || 'hf_alpha' }}
         run: |
-          python scripts/mithi_voice.py styles/tall-tale/example --lang hi --voice "$MITHI_VOICE"
+          python scripts/voice.py styles/tall-tale/example --lang hi --voice "$KOKORO_VOICE"
           test -s styles/tall-tale/example/data/narration.wav
           test -s styles/tall-tale/example/data/lines.json
           ffprobe -v error -show_entries stream=sample_rate,channels -of default=noprint_wrappers=1 styles/tall-tale/example/data/narration.wav

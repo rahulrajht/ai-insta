@@ -6,9 +6,7 @@ on:
     branches:
       - feature/character-rig-pipeline
     paths:
-      - 'scripts/generate_storybook_assets_free.py'
-      - 'styles/hybrid-storybook/example/src/main.js'
-      - '.github/workflows/storybook-free-concept.yml'
+      - 'styles/hybrid-storybook/example/script.json'
 
 permissions:
   contents: read

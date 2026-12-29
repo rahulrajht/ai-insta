@@ -1,0 +1,87 @@
+{
+  "story_id": "may-pierstorff-mail-train",
+  "title": "The Girl Who Was Mailed To Grandma",
+  "language": "en",
+  "genre": "history",
+  "universe": "early-american-postal-history",
+  "visual_style": "deep-dive",
+  "duration_seconds": 52,
+  "characters": [
+    {
+      "id": "may-pierstorff",
+      "name": "May Pierstorff",
+      "appearance": "A five-year-old Idaho girl in 1914, small child proportions, dark wavy bobbed hair, simple cream wool coat with a modest collar, period-accurate early twentieth-century clothing, curious expressive face.",
+      "reference_prompt": "Premium cinematic 3D full-body character reference of May Pierstorff, a five-year-old Idaho girl in 1914, dark wavy bobbed hair, cream wool coat, historically grounded child proportions, neutral standing pose, front and three-quarter view."
+    },
+    {
+      "id": "railway-postal-clerk",
+      "name": "Railway postal clerk",
+      "appearance": "An adult male railway postal clerk in 1914, neat dark vest and white shirt, period tie, dark trousers, calm kind expression, early twentieth-century American workwear.",
+      "reference_prompt": "Premium cinematic 3D full-body character reference of an early twentieth-century American railway postal clerk, dark vest, white shirt, period tie, dark trousers, historically grounded 1914 appearance."
+    }
+  ],
+  "locations": [
+    {
+      "id": "idaho-mail-route",
+      "name": "Idaho post office and railway mail car",
+      "prompt": "Historically accurate 1914 Idaho small-town post office opening into a railway mail car, wooden counters, canvas mail sacks, brass fittings, period steam train details, cinematic documentary realism."
+    }
+  ],
+  "props": [],
+  "scenes": [
+    {
+      "id": "mailing-the-child",
+      "visual_prompt": "A historically grounded 1914 Idaho post office interior, May Pierstorff standing beside her father at the wooden counter as the unusual parcel-post idea is discussed, no readable signs or text.",
+      "characters": ["may-pierstorff"],
+      "location": "idaho-mail-route",
+      "action": "The child looks up curiously while the adults discuss the journey.",
+      "camera": "Wide establishing shot, gentle cinematic push-in",
+      "mood": "Curious, warm historical discovery"
+    },
+    {
+      "id": "stamps-on-coat",
+      "visual_prompt": "Close cinematic view in a 1914 post office of postage stamps being carefully attached to the sleeve of a small cream wool coat, May visible in frame, period details.",
+      "characters": ["may-pierstorff"],
+      "location": "idaho-mail-route",
+      "action": "A postal worker carefully places stamps on the child's coat.",
+      "camera": "Intimate medium close-up, shallow depth of field",
+      "mood": "Surprising but gentle"
+    },
+    {
+      "id": "weight-limit",
+      "visual_prompt": "A 1914 postal clerk at a wooden counter checking a large brass balance scale and old paper parcel records while May waits nearby, no legible writing.",
+      "characters": ["may-pierstorff", "railway-postal-clerk"],
+      "location": "idaho-mail-route",
+      "action": "The clerk checks the parcel weight against the period limit.",
+      "camera": "Three-quarter medium shot, focus shift from scale to faces",
+      "mood": "Documentary, quietly astonishing"
+    },
+    {
+      "id": "mail-train-journey",
+      "visual_prompt": "May seated safely inside a historically accurate 1914 railway mail car beside a kind railway postal clerk, canvas mail sacks and brass mail racks, countryside passing outside the window.",
+      "characters": ["may-pierstorff", "railway-postal-clerk"],
+      "location": "idaho-mail-route",
+      "action": "The train carries May toward her grandmother's town.",
+      "camera": "Cinematic interior wide shot with visible window depth",
+      "mood": "Warm adventurous journey"
+    },
+    {
+      "id": "grandma-arrival",
+      "visual_prompt": "A small 1914 Idaho home porch where May arrives at her grandmother's front door with the railway postal clerk, warm late-afternoon light, period-accurate rural setting.",
+      "characters": ["may-pierstorff", "railway-postal-clerk"],
+      "location": "idaho-mail-route",
+      "action": "The clerk escorts May safely to the front door.",
+      "camera": "Wide emotional arrival shot, gentle dolly-in",
+      "mood": "Relief and warmth"
+    },
+    {
+      "id": "ban-on-mailing-people",
+      "visual_prompt": "A cinematic historical still life inside an early twentieth-century post office: a closed parcel hatch, canvas mail sacks, a railway timetable board with no readable text, and a small child's coat hanging nearby, symbolizing the end of mailing people.",
+      "characters": [],
+      "location": "idaho-mail-route",
+      "action": "The postal service changes its rules after the unusual journey.",
+      "camera": "Slow dramatic close-up, layered depth",
+      "mood": "Reflective historical conclusion"
+    }
+  ]
+}

@@ -37,6 +37,7 @@ jobs:
           CHROME: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           node --check src/character-rig.js
+          node tools/validate-character-assets.mjs assets/characters/raja-sher-singh/rig.example.json
           node --input-type=module -e "import fs from 'node:fs'; import { validateRigManifest } from './src/character-rig.js'; const m=JSON.parse(fs.readFileSync('assets/characters/raja-sher-singh/rig.example.json','utf8')); const errors=validateRigManifest(m); if(errors.length) throw new Error(errors.join('; ')); console.log('Character rig manifest schema OK');"
           node tools/capture.mjs check
           node tools/capture.mjs sheet review/contact.jpg 2 3

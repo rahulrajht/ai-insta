@@ -1,6 +1,6 @@
 {
   "title": "The Girl Who Was Mailed To Grandma",
-  "voice": "nakul",
+  "voice": "hf_alpha",
   "speed": 1,
   "lead": 0.3,
   "outro": 1.2,
@@ -14,78 +14,59 @@
   ],
   "lines": [
     {
-      "text": "Zara socho, saal tha unnis sau chaudah.",
-      "tts_text": "ज़रा सोचो, साल था उन्नीस सौ चौदह।"
+      "text": "Zara socho, saal tha unnis sau chaudah."
     },
     {
-      "text": "Idaho, America mein ek family apni beti May ko grandma se milwana chahti thi.",
-      "tts_text": "आइडाहो, अमेरिका में एक परिवार अपनी बेटी मे को दादी से मिलवाना चाहता था।"
+      "text": "Idaho, America mein ek family apni beti May ko grandma se milwana chahti thi."
     },
     {
-      "text": "Lekin train ka ticket kaafi mehenga tha.",
-      "tts_text": "लेकिन ट्रेन का टिकट काफ़ी महँगा था।"
+      "text": "Lekin train ka ticket kaafi mehenga tha."
     },
     {
-      "text": "Tab uske parents ne ek ajeeb idea socha.",
-      "tts_text": "तब उसके माता-पिता ने एक अजीब आइडिया सोचा।"
+      "text": "Tab uske parents ne ek ajeeb idea socha."
     },
     {
-      "text": "Unhone paanch saal ki May ko post office se parcel ki tarah bhej diya.",
-      "tts_text": "उन्होंने पाँच साल की मे को पोस्ट ऑफ़िस से पार्सल की तरह भेज दिया।"
+      "text": "Unhone paanch saal ki May ko post office se parcel ki tarah bhej diya."
     },
     {
-      "text": "Haan, ek bachchi ko mail se bhejna!",
-      "tts_text": "हाँ, एक बच्ची को डाक से भेजना!"
+      "text": "Haan, ek bachchi ko mail se bhejna!"
     },
     {
-      "text": "Us waqt parcel post service nayi nayi shuru hui thi.",
-      "tts_text": "उस वक़्त पार्सल पोस्ट सर्विस नई-नई शुरू हुई थी।"
+      "text": "Us waqt parcel post service nayi nayi shuru hui thi."
     },
     {
-      "text": "Aur rules mein aisa karne par seedha ban nahi tha.",
-      "tts_text": "और नियमों में ऐसा करने पर सीधा प्रतिबंध नहीं था।"
+      "text": "Aur rules mein aisa karne par seedha ban nahi tha."
     },
     {
-      "text": "Clerk ne May ka weight check kiya.",
-      "tts_text": "क्लर्क ने मे का वज़न चेक किया।"
+      "text": "Clerk ne May ka weight check kiya."
     },
     {
-      "text": "Woh thi forty-eight point five pounds, fifty-pound limit se thodi kam.",
-      "tts_text": "वह थी अड़तालीस दशमलव पाँच पाउंड, पचास पाउंड की सीमा से थोड़ी कम।"
+      "text": "Woh thi forty-eight point five pounds, fifty-pound limit se thodi kam."
     },
     {
-      "text": "Uske coat par fifty-three cents ke stamps lagaye gaye.",
-      "tts_text": "उसके कोट पर तिरपन सेंट के टिकट लगाए गए।"
+      "text": "Uske coat par fifty-three cents ke stamps lagaye gaye."
     },
     {
-      "text": "Phir May ko railway mail car mein bithaya gaya.",
-      "tts_text": "फिर मे को रेलवे मेल कार में बिठाया गया।"
+      "text": "Phir May ko railway mail car mein bithaya gaya."
     },
     {
-      "text": "Saath mein ek postal clerk tha, jo uska relative bhi tha.",
-      "tts_text": "साथ में एक पोस्टल क्लर्क था, जो उसका रिश्तेदार भी था।"
+      "text": "Saath mein ek postal clerk tha, jo uska relative bhi tha."
     },
     {
-      "text": "Train ne lagbhag tihattar miles ka safar tay kiya.",
-      "tts_text": "ट्रेन ने लगभग तिहत्तर मील का सफ़र तय किया।"
+      "text": "Train ne lagbhag tihattar miles ka safar tay kiya."
     },
     {
-      "text": "Aur May safely apni grandma ke ghar pahunch gayi.",
-      "tts_text": "और मे सुरक्षित अपनी दादी के घर पहुँच गई।"
+      "text": "Aur May safely apni grandma ke ghar pahunch gayi."
     },
     {
-      "text": "Is incident ke baad logon ko mail karna ban kar diya gaya.",
-      "tts_text": "इस घटना के बाद लोगों को डाक से भेजना प्रतिबंधित कर दिया गया।"
+      "text": "Is incident ke baad logon ko mail karna ban kar diya gaya."
     },
     {
-      "text": "Lekin ek surprising baat aaj bhi hai.",
-      "tts_text": "लेकिन एक हैरान करने वाली बात आज भी है।"
+      "text": "Lekin ek surprising baat aaj bhi hai."
     },
     {
-      "text": "Baby chicks ko aaj bhi post se bhej sakte ho, par apni chhoti behen ko nahi!",
-      "tts_text": "बेबी चिक्स को आज भी डाक से भेज सकते हो, पर अपनी छोटी बहन को नहीं!"
+      "text": "Baby chicks ko aaj bhi post se bhej sakte ho, par apni chhoti behen ko nahi!"
     }
   ],
-  "lang": "hi",
-  "tts_engine": "mithi-v1-edge"
+  "lang": "hi"
 }

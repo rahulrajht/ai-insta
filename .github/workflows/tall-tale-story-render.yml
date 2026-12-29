@@ -84,6 +84,7 @@ jobs:
           data.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
           print(f"Created {image_path} and {data}")
           PY
+          python -m json.tool data/story-assets.json >/dev/null
 
       - name: Verify generated assets load and render in Chrome
         working-directory: styles/tall-tale/example

@@ -107,9 +107,39 @@ def chug(d=2.0, **_):
 def stampit(**_):
     t = tt(0.18); x = np.sin(2 * np.pi * 95 * t) * env(len(t), 0.001, 10) + bp(noise(0.18), 1500, 5000) * env(len(t), 0.001, 14) * 0.6; return x * 0.9
 
-FX = dict(ding=ding, chirp=chirp, chug=chug, stamp=stampit, inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
+def roomtone(d=2.0, **_):
+    x = bp(noise(d), 110, 650)
+    wobble = 0.75 + 0.25 * np.sin(2 * np.pi * tt(d) * 0.23)
+    return x / (np.abs(x).max() + 1e-9) * wobble * 0.22
+
+def wind(d=2.0, **_):
+    t = tt(d); x = lp(noise(d), 780)
+    swell = 0.22 + 0.78 * np.sin(np.pi * np.clip(t / max(d, 0.01), 0, 1)) ** 1.4
+    return x / (np.abs(x).max() + 1e-9) * swell * 0.38
+
+def birds(d=2.0, **_):
+    x = np.zeros(int(d * SR))
+    for st in np.arange(0.18, d - 0.08, 0.72):
+        dur = min(0.11, d - st)
+        if dur <= 0: continue
+        chirp = sweep(2100, 3400, dur) * env(int(dur * SR), 0.004, 5)
+        i = int(st * SR); x[i:i + len(chirp)] += chirp[:len(x) - i] * 0.24
+    return lp(x, 4700)
+
+def street(d=2.0, **_):
+    t = tt(d); x = lp(noise(d), 420)
+    passby = 0.35 + 0.65 * np.sin(np.pi * np.clip(t / max(d, 0.01), 0, 1))
+    return x / (np.abs(x).max() + 1e-9) * passby * 0.3
+
+def trainrumble(d=2.0, **_):
+    t = tt(d)
+    low = np.sin(2 * np.pi * 48 * t) * 0.55 + np.sin(2 * np.pi * 73 * t) * 0.22
+    rattle = bp(noise(d), 90, 900) * (0.35 + 0.15 * np.sin(2 * np.pi * 3.2 * t))
+    return lp(low + rattle, 1100) * 0.42
+
+FX = dict(roomtone=roomtone, wind=wind, birds=birds, street=street, trainrumble=trainrumble, ding=ding, chirp=chirp, chug=chug, stamp=stampit, inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
           sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
-LEVEL = dict(ding=-17, chirp=-19, chug=-20, stamp=-12, inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
+LEVEL = dict(roomtone=-31, wind=-27, birds=-28, street=-29, trainrumble=-25, ding=-17, chirp=-19, chug=-20, stamp=-12, inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
              thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17)
 
 

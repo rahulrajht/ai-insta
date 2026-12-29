@@ -1,4 +1,4 @@
-name: Render real story video with FLUX and existing Kokoro Hindi TTS
+name: Render native animated story video with existing Kokoro Hindi TTS
 
 on:
   push:
@@ -16,21 +16,14 @@ on:
         required: true
         default: "examples/story-mailed-girl.json"
         type: string
-      max_images:
-        description: "Maximum new FLUX images (1-10)"
-        required: true
-        default: "10"
-        type: string
       voice_model:
-        description: "Existing Kokoro Hindi voice to use"
+        description: "Existing Kokoro voice to use"
         required: true
         default: "hf_alpha"
         type: choice
         options:
           - hf_alpha
           - hf_beta
-          - hm_omega
-          - hm_psi
 
 permissions:
   contents: read
@@ -44,14 +37,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-
-      - name: Validate Cloudflare credentials
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID repository secret"; exit 1; }
-          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret"; exit 1; }
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -90,71 +75,6 @@ jobs:
           python scripts/words.py styles/tall-tale/example --lang hi
           test -s styles/tall-tale/example/data/words.json
 
-      - name: Prepare story image jobs
-        env:
-          STORY_FILE: ${{ github.event.inputs.story_file || 'examples/story-mailed-girl.json' }}
-        run: |
-          test -f "$STORY_FILE" || { echo "::error::Story file not found: $STORY_FILE"; exit 1; }
-          python -m json.tool "$STORY_FILE" >/dev/null
-          python scripts/story_to_assets.py --input "$STORY_FILE" --out build/story-assets
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          manifest = json.loads(Path("build/story-assets/image-jobs.json").read_text())
-          print("Story:", manifest["story"]["title"])
-          print("Visual style:", manifest["story"]["visual_style"])
-          script = json.loads(Path("styles/tall-tale/example/script.json").read_text())
-          if manifest["story"]["title"].strip() != script["title"].strip():
-              raise SystemExit(
-                  "Story mismatch: image story title does not match Tall Tale script title: "
-                  + manifest["story"]["title"] + " != " + script["title"]
-              )
-          print("Matched renderer script:", script["title"])
-          print("Required images:", len(manifest["jobs"]))
-          for job in manifest["jobs"]:
-              print("-", job["id"], "(", job["asset_type"], ")")
-          PY
-
-      - name: Generate actual images with Cloudflare FLUX
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          MAX_IMAGES: ${{ github.event.inputs.max_images || '10' }}
-        run: |
-          python scripts/generate_images.py --input build/story-assets/image-jobs.json --out assets --max-images "$MAX_IMAGES"
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from PIL import Image
-          manifest = json.loads(Path("build/story-assets/image-jobs.json").read_text())
-          missing = []
-          invalid = []
-          for job in manifest["jobs"]:
-              path = Path("assets") / job["output_path"]
-              if not path.is_file():
-                  missing.append(str(path))
-                  continue
-              try:
-                  with Image.open(path) as image:
-                      image.verify()
-                  with Image.open(path) as image:
-                      if image.width < 512 or image.height < 512:
-                          invalid.append(f"{path} (too small: {image.size})")
-              except Exception as exc:
-                  invalid.append(f"{path} ({exc})")
-          if missing or invalid:
-              raise SystemExit(
-                  "Refusing to render. Missing: " + ", ".join(missing)
-                  + "; invalid: " + ", ".join(invalid)
-              )
-          print(f"Verified {len(manifest['jobs'])} decodable generated image files.")
-          PY
-
-      - name: Attach generated scene plates to Tall Tale
-        run: |
-          python scripts/attach_story_assets.py --manifest build/story-assets/image-jobs.json --assets-root assets --project styles/tall-tale/example
-          python -m json.tool styles/tall-tale/example/data/story-assets.json >/dev/null
-
       - name: Install Chrome
         id: chrome
         uses: browser-actions/setup-chrome@v2
@@ -169,7 +89,7 @@ jobs:
           CHROME_NO_SANDBOX: "1"
           SOFTWARE_GL: "1"
           QS: "&res=0.35&aa=0&shadow=256"
-          EXPECT_STORY_ASSETS: "1"
+          EXPECT_NATIVE_ANIMATION: "1"
         run: |
           node tools/capture.mjs check
 
@@ -245,14 +165,11 @@ jobs:
           name: real-story-video-${{ github.run_number }}
           path: |
             styles/tall-tale/example/renders/real-story-${{ github.run_number }}.mp4
-            styles/tall-tale/example/data/story-assets.json
             styles/tall-tale/example/data/narration.wav
             styles/tall-tale/example/data/mix.wav
             styles/tall-tale/example/data/lines.json
             styles/tall-tale/example/data/words.json
             styles/tall-tale/example/renders/qa-contact-sheet.jpg
             styles/tall-tale/example/renders/qa-frames/
-            assets/universes/
-            assets/stories/
           if-no-files-found: error
           retention-days: 14

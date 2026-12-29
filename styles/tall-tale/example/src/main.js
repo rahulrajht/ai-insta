@@ -6,7 +6,6 @@ import { T, L, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { makeEngine, RES, AA } from './core/engine.js';
 import { buildShots } from './shots.js';
-import { loadStoryAssets, buildStoryPlateShots, drawStoryPlate } from './story-assets.js';
 
 const cv = document.getElementById('cv'), GL = document.getElementById('gl');
 setCtx(cv.getContext('2d'));
@@ -19,8 +18,6 @@ function draw(t) {
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
   const blit = () => ctx.drawImage(GL, 0, 0, W, H);
   ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
-  // Explicitly mapped generated story plates replace the 3D frame; captions stay on top.
-  drawStoryPlate(ctx, OP.storyAssets, sh.id, W, H, d > 0 ? lt / d : 0);
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.4));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
@@ -31,14 +28,26 @@ function draw(t) {
   try {
     await document.fonts.load('900 100px Inter'); await document.fonts.load('800 100px Inter');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
-    OP.storyAssets = await loadStoryAssets();
     await loadTiming();
     buildCaptions(script);
     GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
-    const storyPlateShots = buildStoryPlateShots(OP.storyAssets, script, L);
-    const { shots, cues } = storyPlateShots || buildShots(E);
+    // Always render the native Three.js scene graph: rigged toon characters, animated props and camera work.
+    // Generated FLUX scene plates are intentionally not composited over the animation.
+    const { shots, cues } = buildShots(E);
     shots.sort((a, b) => a.at - b.at);
+    const ambient = {
+      S01: 'street', S02: 'roomtone', S03: 'birds', S04: 'roomtone', S05: 'street',
+      S06: 'birds', S07: 'wind', S08: 'roomtone', S09: 'street', S10: 'roomtone',
+      S11: 'roomtone', S12: 'roomtone', S13: 'roomtone', S14: 'roomtone', S15: 'roomtone',
+      S16: 'trainrumble', S17: 'trainrumble', S18: 'birds', S19: 'roomtone', S20: 'birds', S21: 'roomtone'
+    };
+    shots.forEach((shot, i) => {
+      const type = ambient[shot.id];
+      const end = i < shots.length - 1 ? shots[i + 1].at : T.dur;
+      if (type && end - shot.at > 0.25) cues.push({ t: shot.at, type, dur: end - shot.at, gain: 0.75 });
+    });
+    OP.animationMode = 'native-3d';
     OP._shots = shots; OP.script = script;
     OP.duration = () => T.dur;
     OP.draw = draw;

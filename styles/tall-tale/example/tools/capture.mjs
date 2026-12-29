@@ -80,12 +80,12 @@ else {
     const dur = await P.ev('OP.duration()');
     if (mode === 'check') {
       console.log(`duration ${dur.toFixed(2)} s`);
-      if (process.env.EXPECT_STORY_ASSETS === '1') {
-        const state = await P.ev('({enabled: !!OP.storyAssets?.enabled, scenes: OP.storyAssets?.sceneIds?.length || 0, shots: OP.shots().length, lines: OP.script?.lines?.length || 0})');
-        if (!state.enabled || state.scenes < 1 || state.shots !== state.lines) {
-          throw new Error('Generated story asset smoke test failed: ' + JSON.stringify(state));
+      if (process.env.EXPECT_NATIVE_ANIMATION === '1') {
+        const state = await P.ev('({mode: OP.animationMode, shots: OP.shots().length, cues: OP.cues().length, lines: OP.script?.lines?.length || 0})');
+        if (state.mode !== 'native-3d' || state.shots < state.lines || state.cues < 20) {
+          throw new Error('Native animation QA failed: ' + JSON.stringify(state));
         }
-        console.log(`story assets: ${state.scenes} scene plate(s), ${state.shots} timed shots`);
+        console.log(`native 3D animation: ${state.shots} timed shots, ${state.cues} sound cues`);
       }
       for (const s of await P.ev('OP.shots()')) console.log(`${s.id.padEnd(5)} ${s.at.toFixed(2).padStart(6)} → ${s.end.toFixed(2).padStart(6)}  (${(s.end - s.at).toFixed(2)} s)  ${s.note}`);
       console.log('captions:'); for (const c of await P.ev('OP.captions()')) console.log(`  ${c.s.toFixed(2).padStart(6)}–${c.e.toFixed(2).padEnd(6)} ${c.text}`);

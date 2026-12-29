@@ -16,8 +16,18 @@ export const L = (i) => { const l = T.lines[i]; if (!l) throw new Error(`no line
 export const Le = (i) => { const l = T.lines[i]; if (!l) throw new Error(`no line ${i}`); return l.end; };
 export function Wd(word, line, which = 's') {
   const n = norm(word);
-  const hit = T.words.find((w) => (line == null || w.line === line) && norm(w.w).startsWith(n));
-  if (!hit) throw new Error(`word "${word}" not found${line != null ? ` in line ${line}` : ''}`);
+  // Whisper/forced-alignment JSON may serialize line indexes as strings ("0")
+  // while shot definitions use numbers (0). Normalize before comparing.
+  const sameLine = (w) => line == null || Number(w.line) === Number(line);
+  const local = T.words.find((w) => sameLine(w) && norm(w.w).startsWith(n));
+  // If alignment segmentation split/merged a line, recover the matching token
+  // from the full transcript instead of crashing the whole render. Keep the
+  // original line-local match as the preferred (most accurate) result.
+  const hit = local || T.words.find((w) => norm(w.w).startsWith(n));
+  if (!hit) {
+    const sample = T.words.slice(0, 24).map((w) => ({ w: w.w, line: w.line }));
+    throw new Error(`word "${word}" not found (requested line ${line}); first aligned tokens: ${JSON.stringify(sample)}`);
+  }
   return hit[which];
 }
 export const lineWords = (i) => T.words.filter((w) => w.line === i);

@@ -37,10 +37,14 @@ def fetch(name, prompt, out_dir, width, height, timeout):
         raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
     if not (data.startswith(b"\xff\xd8\xff") or data.startswith(b"\x89PNG\r\n\x1a\n")):
         raise RuntimeError("endpoint response was not a valid JPEG/PNG image")
-    ext = ".png" if data.startswith(b"\x89PNG") else ".jpg"
-    target = out_dir / (name + ext)
-    target.write_bytes(data)
-    print(f"[OK] {target} ({len(data)} bytes)", flush=True)
+    target = out_dir / (name + ".jpg")
+    if data.startswith(b"\x89PNG"):
+        from PIL import Image
+        import io
+        Image.open(io.BytesIO(data)).convert("RGB").save(target, "JPEG", quality=92, optimize=True)
+    else:
+        target.write_bytes(data)
+    print(f"[OK] {target} ({target.stat().st_size} bytes)", flush=True)
     return target
 
 def key_magenta(source, target):

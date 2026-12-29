@@ -1,0 +1,53 @@
+{
+ "duration": 20.878,
+ "cues": [
+  {
+   "t": 0.15,
+   "type": "wind_gust",
+   "dur": 3.2
+  },
+  {
+   "t": 5.353,
+   "type": "boom",
+   "gain": 0.5
+  },
+  {
+   "t": 6.003,
+   "type": "window_on"
+  },
+  {
+   "t": 6.603,
+   "type": "heartbeat",
+   "gain": 0.8
+  },
+  {
+   "t": 11.333,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 11.683,
+   "type": "door_creak",
+   "dur": 2
+  },
+  {
+   "t": 12.333,
+   "type": "mirror_sting",
+   "gain": 0.78
+  },
+  {
+   "t": 13.733,
+   "type": "door_slam"
+  },
+  {
+   "t": 16.406,
+   "type": "boom",
+   "gain": 0.5
+  },
+  {
+   "t": 19.006,
+   "type": "final_sting",
+   "gain": 0.85
+  }
+ ]
+}

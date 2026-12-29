@@ -19,6 +19,10 @@
     "kuan": {
       "voice": "hf_alpha",
       "speed": 0.88
+    },
+    "dada": {
+      "voice": "hm_psi",
+      "speed": 0.92
     }
   },
   "characters": {

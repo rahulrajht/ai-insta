@@ -21,6 +21,16 @@ on:
         required: true
         default: "10"
         type: string
+      voice_model:
+        description: "Kokoro Hindi voice to use"
+        required: true
+        default: "hm_psi"
+        type: choice
+        options:
+          - hm_psi
+          - hf_beta
+          - hf_alpha
+          - hm_omega
 
 permissions:
   contents: read
@@ -57,7 +67,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.faceless-shorts/kokoro
-          key: kokoro-v1.0-onnx-hindi-hm-omega-v1
+          key: kokoro-v1.0-onnx-hindi-voice-pack-v2
 
       - name: Install image, voice and FFmpeg dependencies
         run: |
@@ -72,7 +82,8 @@ jobs:
 
       - name: Generate Hindi-Hinglish narration
         run: |
-          python scripts/voice.py styles/tall-tale/example --voice hm_omega --lang hi
+          VOICE_MODEL="${{ github.event.inputs.voice_model || 'hm_psi' }}"
+          python scripts/voice.py styles/tall-tale/example --voice "$VOICE_MODEL" --lang hi
           test -s styles/tall-tale/example/data/narration.wav
           test -s styles/tall-tale/example/data/lines.json
 

@@ -1,0 +1,116 @@
+name: Tall Tale Story Asset Browser Render
+
+on:
+  push:
+    branches:
+      - feature/cloudflare-flux-image-engine
+    paths:
+      - "styles/tall-tale/example/**"
+      - ".github/workflows/tall-tale-story-render.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/cloudflare-flux-image-engine
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Set up Python and fixture image support
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install image fixture dependency and FFmpeg
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Create deterministic generated-scene fixture
+        working-directory: styles/tall-tale/example
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+
+          root = Path(".")
+          image_path = root / "assets/story/scene-smoke.jpg"
+          image_path.parent.mkdir(parents=True, exist_ok=True)
+          image = Image.new("RGB", (720, 1280))
+          pixels = image.load()
+          for y in range(image.height):
+              for x in range(image.width):
+                  glow = max(0, 1 - (((x - 360) / 520) ** 2 + ((y - 420) / 720) ** 2) ** 0.5)
+                  pixels[x, y] = (int(18 + 65 * glow), int(24 + 75 * glow), int(42 + 110 * glow))
+          draw = ImageDraw.Draw(image)
+          draw.ellipse((230, 250, 490, 510), fill=(235, 190, 120))
+          draw.rectangle((260, 480, 460, 1040), fill=(48, 68, 96))
+          image.save(image_path, quality=88)
+
+          manifest = {
+              "version": 1,
+              "story": {"id": "ci-smoke", "title": "Generated plate render smoke test"},
+              "assets": [{
+                  "id": "scene-smoke",
+                  "asset_type": "scene",
+                  "project_path": "assets/story/scene-smoke.jpg",
+                  "status": "fixture"
+              }],
+              "shot_map": {}
+          }
+          data = root / "data/story-assets.json"
+          data.parent.mkdir(parents=True, exist_ok=True)
+          data.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+          print(f"Created {image_path} and {data}")
+          PY
+
+      - name: Verify generated assets load and render in Chrome
+        working-directory: styles/tall-tale/example
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          QS: "&res=0.35&aa=0&shadow=256"
+          EXPECT_STORY_ASSETS: "1"
+        run: |
+          node tools/capture.mjs check
+
+      - name: Render MP4 using generated scene plates
+        working-directory: styles/tall-tale/example
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          SOFTWARE_GL: "1"
+          QS: "&res=0.35&aa=0&shadow=256"
+          FPS: "12"
+        run: |
+          node tools/capture.mjs video renders/story-assets-smoke.mp4 --draft
+          test -s renders/story-assets-smoke.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -show_entries format=duration,size -of default=noprint_wrappers=1 renders/story-assets-smoke.mp4
+
+      - name: Upload browser-rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: tall-tale-story-assets-smoke
+          path: styles/tall-tale/example/renders/story-assets-smoke.mp4
+          if-no-files-found: error
+          retention-days: 7

@@ -89,11 +89,13 @@ export function createHorrorRenderer(W, H) {
       if (a.reflection) {
         // A reflection is painted inside the well-water ellipse, mirrored and vertically compressed.
         ctx.save();
-        ctx.beginPath(); ctx.ellipse(535, 1360, 136, 31, 0, 0, Math.PI * 2); ctx.clip();
-        ctx.translate(0, 1740.8); ctx.scale(1, -0.28);
-        ctx.globalAlpha *= 0.5;
+        ctx.beginPath(); ctx.ellipse(535, 1360, 148, 39, 0, 0, Math.PI * 2); ctx.clip();
+        // Mirror the character across the waterline and compress the reflection into the
+        // elliptical water surface. The face remains visible inside the opening, not on the bank.
+        ctx.translate(0, 1496); ctx.scale(1, -0.1);
+        ctx.globalAlpha *= 0.64;
         drawCharacter(ctx, spec, {
-          x, y: 1360, scale: (a.scale ?? 1) * 0.56, facing: a.facing || 'right',
+          x, y: 1360, scale: (a.scale ?? 1) * 0.72, facing: a.facing || 'right',
           action: 'idle', phase: 0, expression: expr,
           look: a.look || [0, 0], headTurn: a.headTurn ?? 0, headTilt: a.headTilt ?? 0,
           talk: talkEnv(t, isTalk), blink: blink(t, idx * 1.3 + 0.4),

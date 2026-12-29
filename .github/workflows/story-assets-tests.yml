@@ -5,6 +5,7 @@ on:
     paths:
       - "scripts/story_to_assets.py"
       - "scripts/generate_images.py"
+      - "scripts/attach_story_assets.py"
       - "schemas/**"
       - "examples/story-*.json"
       - "tests/**"
@@ -13,6 +14,7 @@ on:
     paths:
       - "scripts/story_to_assets.py"
       - "scripts/generate_images.py"
+      - "scripts/attach_story_assets.py"
       - "schemas/**"
       - "examples/story-*.json"
       - "tests/**"
@@ -31,7 +33,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python scripts
-        run: python -m py_compile scripts/story_to_assets.py scripts/generate_images.py tests/test_story_to_assets.py
+        run: python -m py_compile scripts/story_to_assets.py scripts/generate_images.py scripts/attach_story_assets.py tests/test_story_to_assets.py tests/test_attach_story_assets.py
       - name: Run generic genre and universe tests
         run: python -m unittest discover -s tests -v
       - name: Validate example JSON

@@ -37,7 +37,7 @@ export function buildShots(E){
   const cuesFor=(at,d,i)=>{CUES.push({t:Math.max(0,at+.08),type:'whoosh',gain:.28});CUES.push({t:Math.max(0,at+.22),type:i%3===0?'birds':i%3===1?'roomtone':'wind',dur:Math.max(.3,d-.2),gain:.22});};
   lines.forEach((line,i)=>{
     const at=Math.max(0,+line.start),end=Math.min(T.dur,+line.end),duration=Math.max(.15,end-at);
-    const text=String(line.text||''); const mood=moodFor(text), setting=settingFor(text), seed=hash(text+i);
+    const text=String(line.text||''); const mood=moodFor(text), setting=settingFor(text), seed=hash(text+i); const night=/रात|अंधेर|night|dark/i.test(text);
     const active=cast[i%cast.length], other=cast[(i+1)%cast.length];
     const worldKey=setting==='interior'?(i%2?'warmInterior':'interior'):setting==='town'?(night?'nightTown':'town'):setting==='nature'?'nature':'open';
     const activeWorld=worlds[worldKey];
@@ -48,7 +48,6 @@ export function buildShots(E){
       const k=smooth(lt/Math.max(.1,d));
       // Each timed narration line gets a distinct camera move, pose, and stage treatment.
       cam.position.copy(from).lerp(to,k);cam.lookAt(target.x,target.y,target.z);
-      const night=/रात|अंधेर|night|dark/i.test(text);
       if(activeWorld.sun?.key) activeWorld.sun.key.intensity=night?.55:1.25;
       const activeScene=activeWorld.scene;
       activeScene.background=new THREE.Color(night?'#18233E':setting==='interior'?'#D8B58C':setting==='nature'?'#A8D5E8':'#8CC8E8');
@@ -65,7 +64,6 @@ export function buildShots(E){
         p.set({mood:focus?mood:'neutral',talk:focus?.55+.45*Math.abs(Math.sin(t*10)):0,blink:(Math.sin(t*2.7+j*4)> .985)?1:0,legs:focus&&duration>1.2?'walk':'stand',phase,armL:focus?[25+Math.sin(t*4)*18,-18]:[8,4],armR:focus?[35+Math.cos(t*3)*20,12]:[8,4],bob:focus?Math.sin(t*5)*5:0,lean:focus?Math.sin(k*Math.PI)*4:0});
         const pivot=actor.children[0]; if(pivot) pivot.rotation.y=Math.atan2(cam.position.x-actor.position.x,cam.position.z-actor.position.z)-actor.rotation.y;
         const bob=focus?Math.sin(t*5)*.08:0; if(pivot)pivot.position.y=bob;
-      });
       });
       const sceneProp=propsByWorld[worldKey];
       sceneProp.visible=/पत्र|चिट्ठी|डाक|पार्सल|खत|box|letter|mail|parcel|किताब|book|ticket|टिकट|पैसा|cash|सूटकेस|suitcase/i.test(text);

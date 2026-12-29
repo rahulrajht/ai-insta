@@ -5,7 +5,7 @@ import { W, H, setCtx, ctx, clamp } from './core/lib.js';
 import { T, L, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { makeEngine, RES, AA } from './core/engine.js';
-import { buildShots } from './shots.js';
+import { buildShots } from './dynamic-shots.js';
 
 const cv = document.getElementById('cv'), GL = document.getElementById('gl');
 setCtx(cv.getContext('2d'));
@@ -47,7 +47,7 @@ function draw(t) {
       const end = i < shots.length - 1 ? shots[i + 1].at : T.dur;
       if (type && end - shot.at > 0.25) cues.push({ t: shot.at, type, dur: end - shot.at, gain: 0.75 });
     });
-    OP.animationMode = 'native-3d';
+    OP.animationMode = 'native-3d'; OP.rendererMode = 'story-dynamic';
     OP._shots = shots; OP.script = script;
     OP.duration = () => T.dur;
     OP.draw = draw;

@@ -81,8 +81,8 @@ else {
     if (mode === 'check') {
       console.log(`duration ${dur.toFixed(2)} s`);
       if (process.env.EXPECT_NATIVE_ANIMATION === '1') {
-        const state = await P.ev('({mode: OP.animationMode, shots: OP.shots().length, cues: OP.cues().length, lines: OP.script?.lines?.length || 0})');
-        if (state.mode !== 'native-3d' || state.shots < state.lines || state.cues < 20) {
+        const state = await P.ev('({mode: OP.animationMode, renderer: OP.rendererMode, shots: OP.shots().length, cues: OP.cues().length, lines: OP.script?.lines?.length || 0})');
+        if (state.mode !== 'native-3d' || state.renderer !== 'story-dynamic' || state.shots !== state.lines || state.cues < state.shots * 2) {
           throw new Error('Native animation QA failed: ' + JSON.stringify(state));
         }
         console.log(`native 3D animation: ${state.shots} timed shots, ${state.cues} sound cues`);

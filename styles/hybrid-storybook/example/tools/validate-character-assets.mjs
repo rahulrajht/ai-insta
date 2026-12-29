@@ -27,7 +27,7 @@ for(const p of manifest.parts||[]){
  if(!Array.isArray(p.pivot)||p.pivot.length!==2||!p.pivot.every(Number.isFinite))fail((p.id||'?')+' pivot must be [x,y]');
  const file=path.resolve(base,p.src);
  if(!file.startsWith(base+path.sep)){fail('part path escapes character asset folder: '+p.src);continue}
- if(!fs.existsSync(file)){(strict?fail:warnings).call(null,'missing '+p.src);continue}
+ if(!fs.existsSync(file)){if(strict)fail('missing '+p.src);else warnings.push('missing '+p.src);continue}
  found++;
  const b=fs.readFileSync(file);
  if(b.length<26||b.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'){fail(p.src+' is not a valid PNG');continue}

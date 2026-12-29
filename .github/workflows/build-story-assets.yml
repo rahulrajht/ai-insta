@@ -34,17 +34,20 @@ jobs:
           python-version: "3.11"
 
       - name: Validate story and prepare image jobs
+        env:
+          STORY_FILE: ${{ inputs.story_file }}
         run: |
-          python -m json.tool "${{ inputs.story_file }}" >/dev/null
-          python scripts/story_to_assets.py --input "${{ inputs.story_file }}" --out build/story-assets
+          python -m json.tool "$STORY_FILE" >/dev/null
+          python scripts/story_to_assets.py --input "$STORY_FILE" --out build/story-assets
           cat build/story-assets/story-metadata.json
 
       - name: Generate missing universe and story images
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MAX_IMAGES: ${{ inputs.max_images }}
         run: |
-          python scripts/generate_images.py --input build/story-assets/image-jobs.json --out assets --max-images "${{ inputs.max_images }}"
+          python scripts/generate_images.py --input build/story-assets/image-jobs.json --out assets --max-images "$MAX_IMAGES"
 
       - name: Persist reusable reference and story assets
         run: |

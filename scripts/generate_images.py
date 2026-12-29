@@ -108,15 +108,18 @@ def main():
     jobs = load_jobs(args)
     if not jobs:
         raise SystemExit("No image jobs found.")
-    if len(jobs) > args.max_images:
-        raise SystemExit(f"Manifest has {len(jobs)} jobs; run cap is {args.max_images} (maximum 10).")
     root = Path(args.out)
-    failures = 0
-    for index, (entry, prompt, relative) in enumerate(jobs, 1):
+    missing = [(entry, prompt, relative) for entry, prompt, relative in jobs if not (root / relative).exists()]
+    reused = len(jobs) - len(missing)
+    if len(missing) > args.max_images:
+        raise SystemExit(f"Manifest has {len(missing)} missing assets to generate; run cap is {args.max_images} (maximum 10). Existing assets ({reused}) will be reused automatically.")
+    for entry, prompt, relative in jobs:
         target = root / relative
         if target.exists():
             print(f"[REUSE] {target} already exists; not overwriting.")
-            continue
+    failures = 0
+    for index, (entry, prompt, relative) in enumerate(missing, 1):
+        target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         print(f"[{index}/{len(jobs)}] Generating {entry.get('id', relative.stem)} -> {target}", flush=True)
         try:
@@ -126,7 +129,7 @@ def main():
         except RuntimeError as exc:
             failures += 1
             print(f"[FAIL] {entry.get('id', relative.stem)}: {exc}", file=sys.stderr)
-    print(f"Finished: {len(jobs) - failures}/{len(jobs)} job(s) successful.")
+    print(f"Finished: {len(missing) - failures} generated, {reused} reused, {len(jobs)} total.")
     if failures:
         raise SystemExit(1)
 

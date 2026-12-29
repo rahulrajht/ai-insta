@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-insta.local/schemas/story.schema.json",
+  "title": "AI-Insta Story",
+  "type": "object",
+  "required": ["title", "genre", "visual_style", "scenes"],
+  "properties": {
+    "story_id": {"type":"string","pattern":"^[a-zA-Z0-9_-]+$"},
+    "title": {"type":"string","minLength":1},
+    "language": {"type":"string","default":"hi"},
+    "genre": {"type":"string","minLength":1,"description":"Universe key, e.g. horror, mythology, comedy, history, science."},
+    "universe": {"type":"string","description":"Optional persistent universe key; defaults to genre."},
+    "visual_style": {"type":"string","description":"Independent artwork treatment, e.g. night-file, tall-tale, deep-dive-3d."},
+    "duration_seconds": {"type":"integer","minimum":5,"maximum":180},
+    "characters": {"type":"array","items":{"$ref":"#/$defs/character"},"default":[]},
+    "locations": {"type":"array","items":{"$ref":"#/$defs/asset"},"default":[]},
+    "props": {"type":"array","items":{"$ref":"#/$defs/asset"},"default":[]},
+    "scenes": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/scene"}}
+  },
+  "$defs": {
+    "character": {
+      "type":"object","required":["id","name","appearance","reference_prompt"],
+      "properties":{
+        "id":{"type":"string","pattern":"^[a-zA-Z0-9_-]+$"},
+        "name":{"type":"string"},
+        "description":{"type":"string"},
+        "appearance":{"type":"string","description":"Canonical identity description; keep stable between stories."},
+        "reference_prompt":{"type":"string"},
+        "reuse":{"type":"boolean","default":true}
+      },
+      "additionalProperties":true
+    },
+    "asset": {
+      "type":"object","required":["id","name","prompt"],
+      "properties":{"id":{"type":"string","pattern":"^[a-zA-Z0-9_-]+$"},"name":{"type":"string"},"prompt":{"type":"string"}},
+      "additionalProperties":true
+    },
+    "scene": {
+      "type":"object","required":["id","visual_prompt"],
+      "properties":{
+        "id":{"type":"string","pattern":"^[a-zA-Z0-9_-]+$"},
+        "visual_prompt":{"type":"string"},
+        "characters":{"type":"array","items":{"type":"string"}},
+        "location":{"type":"string"},
+        "props":{"type":"array","items":{"type":"string"}},
+        "action":{"type":"string"},
+        "camera":{"type":"string"},
+        "mood":{"type":"string"}
+      },
+      "additionalProperties":true
+    }
+  },
+  "additionalProperties":true
+}

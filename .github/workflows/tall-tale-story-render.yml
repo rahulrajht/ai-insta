@@ -78,7 +78,6 @@ jobs:
 
       - name: Generate Hindi narration with existing Kokoro engine
         env:
-          FACELESS_HOME: ~/.faceless-shorts
           KOKORO_VOICE: ${{ github.event.inputs.voice_model || 'hf_alpha' }}
         run: |
           python scripts/voice.py styles/tall-tale/example --lang hi --voice "$KOKORO_VOICE"

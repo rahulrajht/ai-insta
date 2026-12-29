@@ -8,7 +8,24 @@ const ctx = cv.getContext('2d');
 const OP = (window.OP = { ready: false });
 
 function buildTimeline(script, timing) {
-  // Bind each scene to its narration lines cleanly (supports explicit scene duration overrides too)
+  // Optional narration-locked micro-shots: every shot is timed to a fraction of one spoken line.
+  if (Array.isArray(script.shots) && script.shots.length) {
+    const byId = new Map(script.scenes.map((s) => [s.id, s]));
+    const timeline = script.shots.map((shot, index) => {
+      const line = timing.lines[shot.lineIndex];
+      if (!line) throw new Error(`Shot ${shot.id || index} references missing line ${shot.lineIndex}`);
+      const span = Math.max(0.01, line.end - line.start);
+      const at = line.start + span * (shot.from ?? 0);
+      const end = line.start + span * (shot.to ?? 1);
+      const base = byId.get(shot.scene);
+      if (!base) throw new Error(`Shot ${shot.id || index} references missing scene ${shot.scene}`);
+      return { id: shot.id || `SHOT_${index + 1}`, at, end, scene: { ...base, ...(shot.overrides || {}), shotId: shot.id || `SHOT_${index + 1}` } };
+    }).sort((a, b) => a.at - b.at);
+    for (let i = 0; i < timeline.length - 1; i++) timeline[i].end = timeline[i + 1].at;
+    timeline[timeline.length - 1].end = timing.duration;
+    return timeline;
+  }
+  // Backward-compatible scene-level timing for existing stories.
   const timeline = [];
   let cursor = 0;
   script.scenes.forEach((sc, idx) => {

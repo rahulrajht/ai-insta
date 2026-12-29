@@ -1,0 +1,16 @@
+{
+  "scenes": [
+    {
+      "id": "himalayan-cabin-establishing",
+      "visual_prompt": "Photorealistic cinematic film still, a solitary weathered wooden cabin deep in a dense Himalayan pine forest during a violent monsoon at blue hour, warm amber light glowing through two small windows, rain-slick timber, wet pine needles, layered mountain mist, realistic atmospheric perspective, natural physically based lighting, subtle anamorphic lens character, rich but restrained cinematic color grade, exceptionally detailed textures, no people, no text, no logo, square frame, cabin centered with generous safe space around all edges."
+    },
+    {
+      "id": "muddy-footprints",
+      "visual_prompt": "Photorealistic cinematic close-up film still of fresh muddy human footprints leading through wet dark soil and pine needles toward an isolated Himalayan forest cabin at night, raindrops splashing in tiny puddles, shallow depth of field, moody cold moonlight with a faint warm cabin glow in the distant background, realistic ground texture, suspense thriller cinematography, no visible person, no text, no logo, square frame, important footprints centered with generous safe space."
+    },
+    {
+      "id": "cabin-window",
+      "visual_prompt": "Photorealistic cinematic film still viewed from outside an old Himalayan forest cabin window at night, rain droplets sharply visible on glass, inside a dim warm tungsten lamp illuminates an empty wooden room and an old chair, dark pine forest reflected subtly in the glass, atmospheric horror-thriller mood without gore, physically realistic reflections and lighting, detailed wood and glass textures, no text, no logo, square frame, window centered with generous safe space."
+    }
+  ]
+}

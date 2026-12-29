@@ -1,0 +1,67 @@
+name: Generate and render free storybook concept
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/character-rig-pipeline
+    paths:
+      - 'scripts/generate_storybook_assets_free.py'
+      - 'styles/hybrid-storybook/example/src/main.js'
+      - '.github/workflows/storybook-free-concept.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  concept-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Install render dependencies
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Prepare Hybrid Storybook project
+        run: |
+          bash scripts/new_video.sh hybrid-storybook storybook-free-concept --dir "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/storybook-free-concept/assets/scenes"
+      - name: Generate free concept artwork (no API key)
+        run: |
+          python scripts/generate_storybook_assets_free.py \
+            --out "$RUNNER_TEMP/storybook-free-concept/assets/scenes" \
+            --max-images 4 --wait-seconds 50
+      - name: Validate generated assets and render MP4
+        working-directory: ${{ runner.temp }}/storybook-free-concept
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          FPS: '12'
+        run: |
+          node tools/capture.mjs check
+          node tools/capture.mjs sheet review/contact.jpg 1 4
+          node tools/capture.mjs video renders/storybook-free-concept.mp4 --draft
+          test -s renders/storybook-free-concept.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/storybook-free-concept.mp4
+      - name: Upload concept MP4 and artwork
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-free-concept-output
+          path: |
+            ${{ runner.temp }}/storybook-free-concept/renders/storybook-free-concept.mp4
+            ${{ runner.temp }}/storybook-free-concept/review/contact.jpg
+            ${{ runner.temp }}/storybook-free-concept/assets/scenes/
+          if-no-files-found: error
+          retention-days: 7

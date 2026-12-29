@@ -41,7 +41,7 @@ jobs:
         run: |
           node --input-type=module --check < styles/tall-tale/example/src/story-assets.js
           node --input-type=module --check < styles/tall-tale/example/src/main.js
-          node --experimental-default-type=module tests/test_tall_tale_story_assets.mjs
+          node tests/test_tall_tale_story_assets.mjs
       - name: Validate example JSON
         run: |
           python -m json.tool examples/story-horror.json >/dev/null

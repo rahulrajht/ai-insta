@@ -81,7 +81,7 @@ jobs:
           }
           data = root / "data/story-assets.json"
           data.parent.mkdir(parents=True, exist_ok=True)
-          data.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+          data.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
           print(f"Created {image_path} and {data}")
           PY
 

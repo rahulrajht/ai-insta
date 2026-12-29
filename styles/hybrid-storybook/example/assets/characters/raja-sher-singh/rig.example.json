@@ -132,7 +132,8 @@
         0,
         0
       ],
-      "z": 52
+      "z": 52,
+      "visibleWhen": "not-talk"
     },
     {
       "id": "mouth-talk-1",

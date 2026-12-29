@@ -16,7 +16,7 @@ function tree(x,y,s,phase=0){ctx.save();ctx.translate(x,y);ctx.scale(s,s);stroke
 function house(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);path([[-160,0],[-160,-220],[0,-350],[165,-220],[165,0]],'#e9b77b','#654638',12);ctx.fillStyle='#bd694c';ctx.beginPath();ctx.moveTo(-190,-210);ctx.lineTo(0,-410);ctx.lineTo(195,-210);ctx.closePath();ctx.fill();ctx.strokeStyle='#654638';ctx.lineWidth=15;ctx.stroke();ctx.fillStyle='#6c4939';ctx.fillRect(-38,-130,76,130);ctx.fillStyle='#b9d4cb';ctx.fillRect(75,-180,48,55);ctx.restore();}
 function background(place,t,sceneId){
  const plate=sceneImages[sceneId];
- if(plate){ctx.save();const z=1.025+Math.sin(t*.12)*.006;ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);ctx.drawImage(plate,0,0,W,H);ctx.restore();return;}
+ if(plate){ctx.save();const z=1.025+Math.sin(t*.12)*.006;ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);ctx.drawImage(plate,0,0,W,H);ctx.restore();return true;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,place==='forest'?'#a8c7b0':'#b9d8d1');g.addColorStop(.52,'#f0d7a8');g.addColorStop(1,'#d5a875');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  // distant hills
  blob(210,1040,520,310,'#9ab58a',11);blob(850,1020,560,340,'#789b75',12);blob(540,1130,700,250,'#c2c98c',13);

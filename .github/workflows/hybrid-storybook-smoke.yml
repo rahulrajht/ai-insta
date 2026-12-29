@@ -44,6 +44,12 @@ jobs:
         run: |
           node --check src/character-rig.js
           node tools/validate-character-assets.mjs assets/characters/raja-sher-singh/rig.example.json
+          if node tools/validate-character-assets.mjs assets/characters/raja-sher-singh/rig.example.json --strict; then
+            echo 'ERROR: strict production validation unexpectedly accepted the example-only manifest.'
+            exit 1
+          else
+            echo 'Strict production gate correctly rejects missing production PNG artwork.'
+          fi
           node --input-type=module -e "import fs from 'node:fs'; import { validateRigManifest } from './src/character-rig.js'; const m=JSON.parse(fs.readFileSync('assets/characters/raja-sher-singh/rig.example.json','utf8')); const errors=validateRigManifest(m); if(errors.length) throw new Error(errors.join('; ')); console.log('Character rig manifest schema OK');"
           node tools/capture.mjs check
           node tools/capture.mjs sheet review/contact.jpg 2 3

@@ -67,3 +67,15 @@ Input format:
 - Existing images are not overwritten.
 - HTTP errors, timeouts, and quota errors are reported; there is no silent paid fallback.
 - This script uses only the Python standard library.
+
+
+## Run in GitHub Actions (laptop can stay off)
+
+A manual workflow is included at `.github/workflows/generate-scene-images.yml`.
+
+1. In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+2. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository secrets. Never paste the token into chat or commit it.
+3. Open **Actions → Generate FLUX scene images → Run workflow**.
+4. Download the `flux-scene-images` artifact from the completed run. The artifact is retained for 7 days.
+
+This workflow generates only the three sample scenes in `examples/flux-scenes-test.json`. It does not run automatically and does not enable Cloudflare paid billing. If the daily free allocation is exhausted, the job fails instead of switching to paid usage.

@@ -2,6 +2,12 @@ name: Generate FLUX scene images
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate_images.py'
+      - 'examples/flux-scenes-test.json'
+      - '.github/workflows/generate-scene-images.yml'
 
 permissions:
   contents: read

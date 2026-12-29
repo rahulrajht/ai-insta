@@ -32,3 +32,10 @@ and `bash scripts/selftest.sh` (prints "SELFTEST PASSED"). Start a session and p
 **Licenses:** the code, stories, drawings and sound are original and free to use in your videos. Inter font: SIL Open Font
 License 1.1. Installed on first use: Kokoro-82M (Apache-2.0) via kokoro-onnx (MIT), faster-whisper + Whisper small.en (MIT),
 numpy, scipy.
+
+
+## AI image generation (new, optional)
+
+A replaceable still-image provider is available via Cloudflare Workers AI + FLUX.1 Schnell. It turns per-scene visual prompts into JPEG files under `assets/scenes/`; it does not silently switch on paid billing. See [IMAGE_ENGINE.md](IMAGE_ENGINE.md) and `scripts/generate_images.py`.
+
+The Cloudflare Free plan currently documents a daily Workers AI neuron allocation. Keep the account on Free for testing and check the official pricing page before batch jobs. The first implementation is deliberately capped at 3 images per run and does not yet invoke the video animation provider.

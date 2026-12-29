@@ -15,9 +15,9 @@ export async function loadCharacterRig(url='assets/characters/raja-sher-singh/ri
  const response=await fetch(manifestUrl,{cache:'no-store'});
  if(!response.ok) throw new Error(`Character rig manifest missing: ${url} (${response.status})`);
  const manifest=await response.json();
- if(manifest.version!==1||!Array.isArray(manifest.parts)||!manifest.parts.length) throw new Error('Invalid character rig manifest: expected version 1 and non-empty parts');
+ const manifestErrors=validateRigManifest(manifest);
+ if(manifestErrors.length) throw new Error('Invalid character rig manifest: '+manifestErrors.join('; '));
  const parts=await Promise.all(manifest.parts.map(async part=>{
-  if(!part.id||!part.src||!Array.isArray(part.pivot)||part.pivot.length!==2) throw new Error('Each rig part needs id, src and [x,y] pivot');
   const image=new Image(); image.src=new URL(part.src,manifestUrl).href;
   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error(`Could not load character layer: ${part.src}`))});
   return {...part,image};
@@ -57,9 +57,19 @@ export function drawCharacterRig(ctx,rig,{x,y,scale=1,time=0,action='idle'}={}){
 export function validateRigManifest(manifest){
  const errors=[];
  if(manifest?.version!==1)errors.push('version must be 1');
- if(!manifest?.canvas||!Number.isFinite(manifest.canvas.width)||!Number.isFinite(manifest.canvas.height))errors.push('canvas width and height must be numbers');
+ const cw=manifest?.canvas?.width,ch=manifest?.canvas?.height;
+ if(!Number.isInteger(cw)||!Number.isInteger(ch)||cw<1||ch<1)errors.push('canvas width and height must be positive integers');
  if(!Array.isArray(manifest?.parts)||!manifest.parts.length)errors.push('parts must be a non-empty array');
  const ids=new Set();
- for(const p of manifest.parts||[]){if(!p.id||ids.has(p.id))errors.push('part ids must be present and unique');ids.add(p.id);if(!p.src)errors.push(`part ${p.id||'?'} is missing src`);if(!Array.isArray(p.pivot)||p.pivot.length!==2||!p.pivot.every(Number.isFinite))errors.push(`part ${p.id||'?'} needs a two-number pivot`)}
+ for(const p of manifest?.parts||[]){
+  if(!p.id||ids.has(p.id))errors.push('part ids must be present and unique');
+  ids.add(p.id);
+  if(!p.src)errors.push(`part ${p.id||'?'} is missing src`);
+  if(!Array.isArray(p.pivot)||p.pivot.length!==2||!p.pivot.every(Number.isFinite))errors.push(`part ${p.id||'?'} needs a two-number pivot`);
+  else if(Number.isInteger(cw)&&Number.isInteger(ch)&&(p.pivot[0]<0||p.pivot[1]<0||p.pivot[0]>cw||p.pivot[1]>ch))errors.push(`part ${p.id||'?'} pivot is outside the canvas`);
+  if(p.position!==undefined&&(!Array.isArray(p.position)||p.position.length!==2||!p.position.every(Number.isFinite)))errors.push(`part ${p.id||'?'} position must be [x,y]`);
+  if(p.z!==undefined&&!Number.isFinite(p.z))errors.push(`part ${p.id||'?'} z must be a finite number`);
+  if(p.visibleWhen!==undefined&&!['blink','not-blink','not-talk','talk','talk-a','talk-b'].includes(p.visibleWhen))errors.push(`part ${p.id||'?'} has an unsupported visibleWhen state`);
+ }
  return errors;
 }

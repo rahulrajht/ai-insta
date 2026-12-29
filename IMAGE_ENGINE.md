@@ -23,7 +23,7 @@ Cloudflare currently documents 10,000 Workers AI Neurons/day on the Free plan. U
 
 1. Create/sign in to a Cloudflare account: https://dash.cloudflare.com/
 2. Find the account ID in the dashboard.
-3. Create an API token scoped only to the account's Workers AI run permission. Do not use a Global API Key.
+3. Create an API token scoped to the account's **Workers AI Read** permission (least privilege for the `/accounts/{account_id}/ai/*` endpoint). Do not grant Workers Scripts, Workers Edit, or Billing permissions. Do not use a Global API Key.
 4. In Git Bash, set credentials for the current terminal only:
 
    ```bash

@@ -9,7 +9,8 @@ word-synced captions, animation, sound effects and music, rendered to MP4. No AI
 3. **Inside Out**: flat 2D x-ray explainers. Example: *What if you swallow gum?*
 4. **Stick Story**: stick-figure survival steps. Example: *What if the power went out for 3 days?*
 5. **Paper Atlas**: history in cut paper and maps. Example: *How one bakery burned down London*.
-6. **Tall Tale 3D**: funny true stories, flat 2D cartoon people in a sunny 3D world. Example: *The girl who was mailed to grandma*.\n7. **Hybrid Storybook 2D**: hand-painted-style layered backgrounds with expressive 2D cartoon characters, parallax and camera animation. CPU-first Canvas 2D; no WebGL or GPU.
+6. **Tall Tale 3D**: funny true stories, flat 2D cartoon people in a sunny 3D world. Example: *The girl who was mailed to grandma*.
+7. **Hybrid Storybook 2D**: hand-painted-style layered backgrounds with expressive 2D cartoon characters, parallax and camera animation. CPU-first Canvas 2D; no WebGL or GPU.
 
 **How it works**
 script.json → Kokoro voice (local, free) → Whisper word timings (local, free) → shots drawn in code, each cut and caption

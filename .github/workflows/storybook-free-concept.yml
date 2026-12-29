@@ -43,7 +43,7 @@ jobs:
         run: |
           python scripts/generate_storybook_assets_free.py \
             --out "$RUNNER_TEMP/storybook-free-concept/assets/scenes" \
-            --max-images 4 --wait-seconds 50
+            --max-images 5 --wait-seconds 50
       - name: Validate generated assets and render MP4
         working-directory: ${{ runner.temp }}/storybook-free-concept
         env:

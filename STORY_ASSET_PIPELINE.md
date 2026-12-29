@@ -65,3 +65,19 @@ python -m unittest discover -s tests -v
 ```
 
 Tests exercise independent universes, stable character-reference paths, invalid scene-character references, and safe asset packaging paths. They do not consume Cloudflare quota.
+
+
+## Tall Tale generated-scene rendering
+
+The Tall Tale renderer now optionally reads `data/story-assets.json`. If it finds
+generated `scene` assets, it builds a generic timed shot list from the supplied
+`script.json` narration lines and distributes the scene plates across those
+lines. The renderer applies a restrained Ken Burns push-in, then draws the
+existing word-synced captions over the image. Kokoro, Whisper timing, audio mix,
+and FFmpeg capture remain unchanged.
+
+This is a practical image-to-video fallback, not full character animation:
+characters inside generated scene plates are still images. Persistent character
+references are packaged for future cut-out/rig work, but are not yet animated
+independently. If no scene assets are present, the original style-specific
+procedural renderer runs unchanged.

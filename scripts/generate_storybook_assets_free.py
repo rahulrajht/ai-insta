@@ -51,12 +51,26 @@ def remove_magenta(source,target):
  for y in range(im.height):
   for x in range(im.width):
    r,g,b,a=px[x,y]
-   # Distance-based chroma key with a soft edge to retain anti-aliased contours.
    chroma=min(r,b)-g
    dominance=min(r,b)-max(g, min(r,b)*0.72)
    if r>125 and b>115 and g<145 and chroma>45 and dominance>15:
     strength=max(0.0,min(1.0,(chroma-28)/95,(min(r,b)-g-20)/100))
     px[x,y]=(r,g,b,int(a*(1-strength)))
+ # Image models sometimes ignore the requested flat chroma background.
+ # Fall back to local CPU segmentation instead of shipping an opaque rectangle.
+ if im.getchannel("A").getextrema()[0] == 255:
+  try:
+   from rembg import remove, new_session
+   print("[INFO] Chroma key not detected; running local CPU background segmentation...",flush=True)
+   session=new_session("u2netp",providers=["CPUExecutionProvider"])
+   with open(source,"rb") as f: original=f.read()
+   cutout=remove(original,session=session,alpha_matting=True)
+   im=Image.open(io.BytesIO(cutout)).convert("RGBA")
+  except Exception as exc:
+   raise RuntimeError(f"Character background removal failed; refusing opaque sprite: {exc}") from exc
+ alpha=im.getchannel("A")
+ if alpha.getextrema()[0] == 255:
+  raise RuntimeError("Character cutout still has no transparent pixels after segmentation")
  im.save(target,"PNG",optimize=True)
  print(f"[OK] transparent reusable Raja sprite: {target} ({target.stat().st_size} bytes)",flush=True)
 
@@ -85,7 +99,7 @@ def main():
   "limitations":["best-effort anonymous service","Sana model may ignore prompt details","768x768-area output cap","provider mark may appear on source images"],
   "assets":[name for name,_ in SCENES[:a.max_images]],
   "character":"../characters/raja-sher-singh.png",
-  "mode":"environment-only scene plates plus one shared chroma-keyed character sprite",
+  "mode":"environment-only scene plates plus one shared transparent character sprite (chroma key with CPU segmentation fallback)",
   "animation_note":"shared sprite supports camera, body sway, bounce and pose timing; independent limb animation requires authored layered artwork"
  }
  (out/"generation-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")

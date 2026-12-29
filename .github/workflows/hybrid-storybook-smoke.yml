@@ -39,5 +39,7 @@ jobs:
         if: always()
         with:
           name: hybrid-storybook-smoke-output
-          path: ${{ runner.temp }}/hybrid-smoke/review/
+          path: |
+            ${{ runner.temp }}/hybrid-smoke/review/
+            ${{ runner.temp }}/hybrid-smoke/renders/hybrid-smoke.mp4
           if-no-files-found: ignore

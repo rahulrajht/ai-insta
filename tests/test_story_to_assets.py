@@ -23,11 +23,13 @@ class StoryManifestTests(unittest.TestCase):
         self.assertEqual(data["story"]["universe"], "horror")
         self.assertTrue(any(x["output_path"] == "universes/horror/characters/mysterious-conductor/reference.jpg" for x in data["jobs"]))
         self.assertTrue(any(x["asset_type"] == "scene" for x in data["jobs"]))
+        self.assertTrue(any("Night File 3D" in x["visual_prompt"] for x in data["jobs"]))
 
     def test_mythology_is_separate_universe_and_style(self):
         data = self.run_example("story-mythology.json")
         self.assertEqual(data["story"]["universe"], "indian-mythology")
         self.assertEqual(data["story"]["visual_style"], "paper-atlas")
+        self.assertTrue(any("historical cut-paper illustration" in x["visual_prompt"] for x in data["jobs"]))
         self.assertTrue(all("horror" not in x["output_path"] for x in data["jobs"]))
 
     def test_scene_rejects_unknown_character(self):

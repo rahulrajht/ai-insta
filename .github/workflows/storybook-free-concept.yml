@@ -7,6 +7,9 @@ on:
       - feature/character-rig-pipeline
     paths:
       - 'styles/hybrid-storybook/example/script.json'
+      - 'styles/hybrid-storybook/example/src/main.js'
+      - 'scripts/generate_storybook_assets_free.py'
+      - '.github/workflows/storybook-free-concept.yml'
 
 permissions:
   contents: read

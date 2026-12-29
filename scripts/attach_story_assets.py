@@ -61,6 +61,8 @@ def main():
         "version": 1,
         "story": story,
         "assets": attached,
+        # Optional explicit mapping from existing renderer shot IDs to scene asset IDs.
+        "shot_map": manifest.get("shot_map", {}),
         "renderer_contract": {
             "character_reference": "Load once per character ID and reuse the same canonical reference/cutout across every scene.",
             "scene": "Use as a scene plate/background; keep captions and narration in the existing renderer.",

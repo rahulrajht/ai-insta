@@ -293,9 +293,61 @@ export function drawEnvironment(ctx, envName, W, H, t, tex, {
     ctx.fillStyle = water; ctx.beginPath(); ctx.ellipse(535, 1360, 155, 40, 0, 0, TAU); ctx.fill();
     ctx.strokeStyle = 'rgba(210,231,245,0.35)'; ctx.lineWidth = 3;
     for (let i = 0; i < 16; i++) { const q = i * TAU / 16; const x = 535 + Math.cos(q) * 190; const y = 1368 + Math.sin(q) * 57; ctx.beginPath(); ctx.ellipse(x, y, 28, 13, q, 0, TAU); ctx.stroke(); }
-    // Final supernatural hand rises out of the water on local shot time.
-    const reveal = handRevealAt == null ? 0 : Math.max(0, Math.min(1, (localTime - handRevealAt) / 1.15));
-    if (reveal > 0) { const hy = 1370 - reveal * 105; ctx.save(); ctx.globalAlpha = reveal; ctx.strokeStyle = '#D6D8D2'; ctx.lineCap = 'round'; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(535, 1390); ctx.quadraticCurveTo(526, hy + 48, 535, hy); ctx.stroke(); ctx.lineWidth = 8; for (let f = 0; f < 4; f++) { ctx.beginPath(); ctx.moveTo(535 + (f - 1.5) * 7, hy + 4); ctx.lineTo(530 + (f - 1.5) * 12, hy - 27 - (f % 2) * 8); ctx.stroke(); } ctx.restore(); }
+    // Moving water: expanding, fading rings are anchored to the well opening.
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(535, 1360, 155, 40, 0, 0, TAU); ctx.clip();
+    for (let r = 0; r < 4; r++) {
+      const phase = ((t * 0.72 + r * 0.24) % 1);
+      const rx = 18 + phase * 118;
+      ctx.strokeStyle = `rgba(190,222,242,${(0.28 * (1 - phase)).toFixed(3)})`;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(535, 1360, rx, 7 + rx * 0.17, 0, 0, TAU); ctx.stroke();
+    }
+    ctx.restore();
+
+    // A hand with palm, separated fingers and a tapered forearm emerges from below the water.
+    const reveal = handRevealAt == null ? 0 : Math.max(0, Math.min(1, (localTime - handRevealAt) / 1.05));
+    if (reveal > 0) {
+      const rise = reveal * reveal * (3 - 2 * reveal);
+      const wristY = 1395 - rise * 125;
+      const palmY = wristY - 28;
+      ctx.save();
+      ctx.globalAlpha = reveal;
+      // Forearm disappears naturally behind the near inner edge of the well.
+      ctx.fillStyle = '#BFC9C9';
+      ctx.strokeStyle = '#53616A';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(518, 1432); ctx.quadraticCurveTo(510, 1402, 514, wristY);
+      ctx.quadraticCurveTo(535, wristY + 10, 556, wristY);
+      ctx.quadraticCurveTo(560, 1404, 552, 1432); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Palm silhouette and curled fingers.
+      ctx.beginPath();
+      ctx.moveTo(514, palmY + 13);
+      ctx.quadraticCurveTo(504, palmY - 5, 512, palmY - 20);
+      ctx.quadraticCurveTo(519, palmY - 31, 527, palmY - 18);
+      ctx.lineTo(531, palmY - 45);
+      ctx.quadraticCurveTo(537, palmY - 56, 543, palmY - 43);
+      ctx.lineTo(545, palmY - 24);
+      ctx.lineTo(551, palmY - 39);
+      ctx.quadraticCurveTo(559, palmY - 47, 562, palmY - 34);
+      ctx.lineTo(558, palmY - 13);
+      ctx.quadraticCurveTo(574, palmY - 27, 578, palmY - 12);
+      ctx.quadraticCurveTo(578, palmY + 15, 557, palmY + 26);
+      ctx.quadraticCurveTo(532, palmY + 32, 514, palmY + 13);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Cold wet highlights and waterline droplets.
+      ctx.strokeStyle = 'rgba(238,247,250,0.82)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(520, palmY - 13); ctx.quadraticCurveTo(526, palmY - 27, 529, palmY - 18); ctx.stroke();
+      ctx.fillStyle = 'rgba(205,230,245,0.75)';
+      for (let i = 0; i < 5; i++) {
+        const dx = 505 + i * 15;
+        const dy = 1390 - rise * 18 + Math.sin(t * 5 + i) * 4;
+        ctx.beginPath(); ctx.ellipse(dx, dy, 2.5, 5, 0, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    }
     ctx.restore();
     drawFogLayer(ctx, t, 1220, { alpha: 0.14 * fogDensity, speed: fogSpeed * 0.72, col: '150,180,205' });
   } else if (envName === 'banyan_shrine') {

@@ -9,6 +9,9 @@ import json
 import re
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+STYLE_PRESETS = ROOT / "styles" / "image-style-presets.json"
+
 
 def slug(value):
     value = re.sub(r"[^a-zA-Z0-9_-]+", "-", str(value or "")).strip("-_").lower()
@@ -39,6 +42,12 @@ def main():
     universe = slug(story.get("universe") or genre)
     style = slug(require_text(story, "visual_style", "story"))
     story_id = slug(story.get("story_id") or source.stem)
+    presets = json.loads(STYLE_PRESETS.read_text(encoding="utf-8"))
+    preset = presets.get(style)
+    if not preset:
+        supported = ", ".join(sorted(presets))
+        raise SystemExit(f"Unknown visual_style {style!r}. Supported styles: {supported}")
+    art_direction = preset["art_direction"]
     characters = story.get("characters", [])
     locations = story.get("locations", [])
     props = story.get("props", [])

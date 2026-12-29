@@ -6,7 +6,7 @@ on:
       story_file:
         description: "Story JSON path in the repository"
         required: true
-        default: "examples/story-horror.json"
+        default: "examples/story-mailed-girl.json"
         type: string
       max_images:
         description: "Maximum new FLUX images (1-10)"

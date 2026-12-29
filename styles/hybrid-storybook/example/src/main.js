@@ -77,7 +77,7 @@ function draw(t){
  if(scene.action==='reveal'){// mysterious bicycle silhouette behind hero
    ctx.save();ctx.translate(770,1350);ctx.strokeStyle='#49382f';ctx.lineWidth=17;ctx.beginPath();ctx.arc(-70,0,68,0,Math.PI*2);ctx.arc(90,0,68,0,Math.PI*2);ctx.stroke();stroke([[-70,0],[0,-105],[90,0],[-5,0],[0,-105],[35,-115]],'#49382f',16);ctx.restore();
  }
- if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':scene.action==='surprise'?'surprised':scene.action==='wink'?'wave':scene.action==='listen'?'talk':'idle'}); else missingArtwork();
+ if(characterRig) drawCharacterRig(ctx,characterRig,{x:540,y:1480,scale:1.05,time:t,action:scene.action==='intro'?'walk':scene.action==='surprise'?'surprised':scene.action==='wink'?'wave':scene.action==='talk'?'talk':'idle'}); else missingArtwork();
  ctx.restore();
  const fadeIn=ease(local/.35),fadeOut=ease((dur-local)/.3);ctx.globalAlpha=Math.min(fadeIn,fadeOut);caption(scene.caption,t);ctx.globalAlpha=1;
 }

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hybrid Storybook</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#171b18;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{height:100vh;width:auto;max-width:100vw;object-fit:contain;display:block}
+body.capture canvas{height:auto;width:auto}
+#play{position:fixed;bottom:5vh;padding:14px 30px;border:2px solid #f8e8c8;border-radius:40px;background:#d58c4b;color:#fff;font:700 20px system-ui;letter-spacing:.08em}
+</style></head><body><canvas id="cv" width="1080" height="1920"></canvas><button id="play" hidden>▶ PLAY STORY</button>
+<script>if(location.search.includes('capture'))document.body.className='capture'</script><script type="module" src="src/main.js"></script></body></html>

@@ -1,0 +1,45 @@
+name: Hybrid Storybook 2D Smoke Test
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/hybrid-storybook-2d
+    paths:
+      - 'styles/hybrid-storybook/**'
+      - '.github/workflows/hybrid-storybook-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Create sample project
+        run: bash scripts/new_video.sh hybrid-storybook hybrid-smoke --dir "$RUNNER_TEMP"
+      - name: Validate scene renderer
+        working-directory: ${{ runner.temp }}/hybrid-smoke
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          node tools/capture.mjs check
+          node tools/capture.mjs sheet review/contact.jpg 2 3
+          node tools/capture.mjs video renders/hybrid-smoke.mp4 --draft
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-storybook-smoke-output
+          path: |
+            ${{ runner.temp }}/hybrid-smoke/review/
+            ${{ runner.temp }}/hybrid-smoke/renders/hybrid-smoke.mp4
+          if-no-files-found: ignore
